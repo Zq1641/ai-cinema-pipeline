@@ -94,6 +94,28 @@ Agent（+ CINEDANCE HIGGSFIELD SKILL.md）：最后总装……
 
 **优势**：交付的是"剪辑意图"——每镜回答"为何在此处、前后咬合什么"，而不是一堆视觉形容词。剪辑师第一次拿到 AI 管线能直接开剪的单子。
 
+##### 📌 实战案例：《遗忘者》THE FORGOTTEN —— 一个上午，一句话到 16 集美剧剧本
+
+<p align="center"><img src="assets/case-forgotten.svg" alt="《遗忘者》实战案例" width="100%" /></p>
+
+这是作者用 screenplay skill 做的一次**真实全流程测试**：一个上午的时间，从一个想法出发，完整走完 S0→S5（输入识别 → 20+ 问深访 → 结构建模 → 逻辑压力测试 → 二创打磨 → 六层自查），交付一部 **16 集限定剧、约 880 分钟、121 个场景、四线叙事、4.1 万字** 的 Word 终稿剧本。
+
+| | |
+|---|---|
+| **片名** | 《遗忘者》THE FORGOTTEN · 第一季 16 集限定剧 |
+| **类型** | 科幻惊悚 × 烧脑悬疑 × 爱情悲剧 × 政治惊悚 |
+| **体量** | 约 880 分钟（16 集 × 约 55 分钟）· 121 场 · 4.1 万字 |
+| **结构** | 主线（逃亡 + 真相揭露）+ 三条副线（人物弧光 / 身份觉醒 / 反派组织 / 宏观政治） |
+| **人物** | 9 位主要角色：失忆神经科学家 × 被植入记忆的调查记者 × 侦探 × CEO 反派 × 总统候选人…… |
+| **故事弧** | 第一集《遗忘》（废弃商场醒来，时钟停在 10:35）→ 第十六集《真相》（克隆体备份 + 全球记忆组织续写钩子） |
+| **主题** | "爱不需要被信任才真实——但没有信任的爱，是一辈子的遗憾。" |
+
+16 集目录：遗忘 → 遇见 → 逃亡 → 真相 → 父亲 → 艾拉 → 媒体 → Vanguard → 钢铁 → 掠夺 → 媒体觉醒 → 揭露 → 对决 → 爱 → 余波 → 真相。
+
+📄 **样片剧本下载**：[`examples/Forgotten_Series_Final_CN.docx`](examples/Forgotten_Series_Final_CN.docx)（134KB，Word 终稿，亲手打开验证"这真是 skill 写出来的"）。© Pony，欢迎阅读下载，改编请联系作者。
+
+> 这就是 screenplay 的意义：市面 80% 项目死在"没剧本"——而它一个上午交出了一部限定剧。想象一下它为你的项目开工的样子。⭐ https://github.com/Zq1641/ai-cinema-pipeline
+
 #### ③ LIRA —— 美术指导 + 选角导演 📌 Higgsfield AI 原创
 
 > 📌 **Attribution**: LIRA SKILL 原创属于 [Higgsfield AI](https://higgsfield.ai)，本系统经许可集成扩展。全文见 `LIRA SKILL.md`。
@@ -290,7 +312,7 @@ Agent (+CINEDANCE HIGGSFIELD SKILL.md): final assembly…
 
 <p align="center"><img src="assets/pipeline.svg" alt="six crafts pipeline" width="100%" /></p>
 
-1. **screenplay** (Pony-original) — Hollywood five-mentor system × 5 stages × 6-layer self-check. From a spark to a shootable `.docx`. Starts where 80% of projects die: "no script".
+1. **screenplay** (Pony-original) — Hollywood five-mentor system × 5 stages × 6-layer self-check. From a spark to a shootable `.docx`. Starts where 80% of projects die: "no script". 📌 **Case study**: [*THE FORGOTTEN* — 16-episode limited series, ~880 min, 121 scenes, 41k words, written in one morning](examples/Forgotten_Series_Final_CN.docx) — full Word script in-repo, open it and verify.
 2. **PONY cinecut-plan** (Pony-original) — commercial editing battle-plan. Sole deliverable ONE XLSX (7 sheets, 29-col master). 1–15s hard cap, duration diversity, ≥95% coverage, cut-points the editor stitches from.
 3. **LIRA** (📌 Higgsfield-original) — master image-prompt optimizer. 4-D + fixed model routing (Soul 2.0 / Soul Cinema / NBP first for retouch / Seedream textures). Soul ID locks faces across shots.
 4. **ACTING** (📌 Higgsfield-original) — performance director. Axiom: acting = behavior under pressure, not displayed emotion. Five pillars, 150–220-word master profile, eye life, scale-4+ gate. Cures flat faces and dead-fish eyes.
@@ -298,6 +320,7 @@ Agent (+CINEDANCE HIGGSFIELD SKILL.md): final assembly…
 6. **cine-score-composer** (Pony-original) — composer + sound architect. 11-question Spotting SOP ("what must this NEVER sound like" first), 5-dim script analysis, 4 dictionaries + emotion map. 7-chapter Score Brief + Suno/Udio pack.
 
 <p align="center"><img src="assets/screenplay.svg" alt="screenplay mentors stages" width="100%" /></p>
+<p align="center"><img src="assets/case-forgotten.svg" alt="THE FORGOTTEN case study" width="100%" /></p>
 <p align="center"><img src="assets/cinecut.svg" alt="cinecut loop and sheets" width="100%" /></p>
 <p align="center"><img src="assets/crafts.svg" alt="art performance director composer" width="100%" /></p>
 <p align="center"><img src="assets/workflow.svg" alt="three tracks workflow" width="100%" /></p>
@@ -305,6 +328,8 @@ Agent (+CINEDANCE HIGGSFIELD SKILL.md): final assembly…
 ### Workflow: three tracks, one editing bench
 
 screenplay locks → PONY segments → LIRA / ACTING / score run **in parallel** → CINEDANCE assembles → generate (video + music) → human editor stitches on PONY cut-points. Iron rules: Word change (beyond polish) forces re-segmenting; @TAGs identical everywhere or the film drifts.
+
+📌 **Proof it works**: [*THE FORGOTTEN*](examples/Forgotten_Series_Final_CN.docx) — the author's real one-morning test of the screenplay skill: one idea → 16-episode limited series (~880 min, 121 scenes, 41k-word Word script). Download and read it. © Pony; contact the author for adaptations.
 
 ### Honest limits
 

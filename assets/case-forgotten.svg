@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="1200" height="420" fill="#0a0a0f"/>
+  <text x="60" y="55" font-size="20" letter-spacing="4" fill="#e8b34b" font-weight="700">CASE STUDY · 《遗忘者》THE FORGOTTEN · SCREENPLAY 实战</text>
+  <text x="60" y="115" font-size="40" fill="#f5f1e8" font-weight="800">一个上午，从一句话到 16 集美剧剧本。</text>
+  <g font-size="19" text-anchor="middle">
+    <rect x="60" y="150" width="200" height="90" rx="12" fill="#141310" stroke="#3a3226" stroke-width="2"/>
+    <text x="160" y="188" fill="#e8b34b" font-weight="700" font-size="30">16</text>
+    <text x="160" y="216" font-size="16" fill="#a39e93">集限定剧 · 约880 分钟</text>
+    <rect x="280" y="150" width="200" height="90" rx="12" fill="#141310" stroke="#3a3226" stroke-width="2"/>
+    <text x="380" y="188" fill="#e8b34b" font-weight="700" font-size="30">121</text>
+    <text x="380" y="216" font-size="16" fill="#a39e93">场景 · 四线叙事</text>
+    <rect x="500" y="150" width="200" height="90" rx="12" fill="#141310" stroke="#3a3226" stroke-width="2"/>
+    <text x="600" y="188" fill="#e8b34b" font-weight="700" font-size="30">4.1 万</text>
+    <text x="600" y="216" font-size="16" fill="#a39e93">字 · Word 终稿</text>
+    <rect x="720" y="150" width="420" height="90" rx="12" fill="none" stroke="#e8b34b" stroke-width="2"/>
+    <text x="930" y="188" fill="#e8b34b" font-weight="700" font-size="22">科幻惊悚 × 烧脑悬疑</text>
+    <text x="930" y="216" font-size="16" fill="#e8b34b">爱情悲剧 × 政治惊悚</text>
+  </g>
+  <text x="60" y="290" font-size="20" fill="#f5f1e8" font-style="italic">“爱不需要被信任才真实——但没有信任的爱，是一辈子的遗憾。”</text>
+  <text x="60" y="320" font-size="17" fill="#a39e93">第一集：遗忘（商场醒来 · 时钟停在 10:35）→ 第十六集：真相（M.K. + Global Memory Initiative 续写钩子）</text>
+  <g font-size="19" font-weight="700">
+    <rect x="60" y="345" width="300" height="52" rx="10" fill="#e8b34b"/>
+    <text x="210" y="379" text-anchor="middle" fill="#0a0a0f">📄 样片剧本下载 .docx</text>
+  </g>
+  <text x="380" y="379" font-size="16" fill="#a39e93">examples/Forgotten_Series_Final_CN.docx · © Pony，欢迎阅读，改编请联系</text>
+</svg>
