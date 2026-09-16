@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="1200" height="460" fill="#0a0a0f"/>
+  <text x="60" y="55" font-size="20" letter-spacing="4" fill="#e8b34b" font-weight="700">② PONY CINECUT-PLAN · 剪辑台的作战地图（唯一交付 XLSX 七表）</text>
+  <g font-size="19" font-weight="700" text-anchor="middle">
+    <rect x="60" y="90" width="330" height="110" rx="12" fill="#141310" stroke="#4a90d9" stroke-width="2"/>
+    <text x="225" y="130" fill="#4a90d9">A · 严读</text>
+    <text x="225" y="160" font-size="16" font-weight="400" fill="#f5f1e8">全量元素清单 F001…</text>
+    <text x="225" y="184" font-size="16" font-weight="400" fill="#a39e93">零遗漏建账</text>
+    <rect x="435" y="90" width="330" height="110" rx="12" fill="#141310" stroke="#4a90d9" stroke-width="2"/>
+    <text x="600" y="130" fill="#4a90d9">B · 严写</text>
+    <text x="600" y="160" font-size="16" font-weight="400" fill="#f5f1e8">选公式 D/E → 分镜定剪辑点</text>
+    <text x="600" y="184" font-size="16" font-weight="400" fill="#a39e93">1–15s · 相邻镜剪辑点咬合</text>
+    <rect x="810" y="90" width="330" height="110" rx="12" fill="#141310" stroke="#4a90d9" stroke-width="2"/>
+    <text x="975" y="130" fill="#4a90d9">C · 严查（九项）</text>
+    <text x="975" y="160" font-size="16" font-weight="400" fill="#f5f1e8">覆盖率 ≥95% / 时长 ≥95%</text>
+    <text x="975" y="184" font-size="16" font-weight="400" fill="#a39e93">挂科即回炉，不许硬交付</text>
+  </g>
+  <g font-size="17" text-anchor="middle">
+    <rect x="60" y="230" width="145" height="60" rx="10" fill="none" stroke="#3a3226" stroke-width="2"/>
+    <text x="132" y="256" fill="#f5f1e8">分镜总表 29 列</text>
+    <text x="132" y="278" font-size="14" fill="#a39e93">双栏 elaboration</text>
+    <rect x="220" y="230" width="145" height="60" rx="10" fill="none" stroke="#3a3226" stroke-width="2"/>
+    <text x="292" y="256" fill="#f5f1e8">人物 / 场景</text>
+    <text x="292" y="278" font-size="14" fill="#a39e93">外观 @TAG</text>
+    <rect x="380" y="230" width="145" height="60" rx="10" fill="none" stroke="#3a3226" stroke-width="2"/>
+    <text x="452" y="256" fill="#f5f1e8">道具产品</text>
+    <text x="452" y="278" font-size="14" fill="#a39e93">品牌元素(TVC)</text>
+    <rect x="540" y="230" width="145" height="60" rx="10" fill="none" stroke="#3a3226" stroke-width="2"/>
+    <text x="612" y="256" fill="#f5f1e8">镜间转场表</text>
+    <text x="612" y="278" font-size="14" fill="#a39e93">首尾帧咬合</text>
+    <rect x="700" y="230" width="180" height="60" rx="10" fill="none" stroke="#3a3226" stroke-width="2"/>
+    <text x="790" y="256" fill="#f5f1e8">分组总览 + 完整性声明</text>
+    <text x="790" y="278" font-size="14" fill="#a39e93">剪辑意图说明书</text>
+    <rect x="895" y="230" width="245" height="60" rx="10" fill="none" stroke="#e8b34b" stroke-width="2"/>
+    <text x="1017" y="256" fill="#e8b34b">防懒惰：时长 ≥3 值</text>
+    <text x="1017" y="278" font-size="14" fill="#e8b34b">单值 &lt;40% · 覆盖 ≥95%</text>
+  </g>
+  <text x="60" y="335" font-size="18" fill="#f5f1e8">用法：剧本 + 类型/时长/画幅/平台/BPM → 收 1 个 XLSX；剪辑按“剪辑点（首帧/尾帧/剪辑类型/匹配物）”直接拼接。</text>
+  <text x="60" y="365" font-size="17" fill="#a39e93">公式库：电影 D1–D16 + TVC E1–E18；相邻镜禁同景别同角度；省略理由必须写 [类型:导演逻辑:影响范围] 并挂 F 编号。</text>
+  <text x="60" y="415" font-size="18" fill="#e8b34b">优势：交付的是“剪辑意图”——每镜回答“为何在此处、前后咬合什么”，而不是一堆视觉形容词。</text>
+</svg>

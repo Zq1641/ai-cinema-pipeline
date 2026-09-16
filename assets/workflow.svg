@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="1200" height="480" fill="#0a0a0f"/>
+  <text x="60" y="55" font-size="20" letter-spacing="4" fill="#e8b34b" font-weight="700">WORKFLOW · 三轨并行 → 剪辑台汇合</text>
+  <g font-size="18" font-weight="700" text-anchor="middle">
+    <rect x="60" y="90" width="340" height="70" rx="12" fill="#141310" stroke="#e8b34b" stroke-width="2"/>
+    <text x="230" y="120" fill="#f5f1e8">Step 0–2 · 编剧 → 剪辑</text>
+    <text x="230" y="146" font-size="15" font-weight="400" fill="#a39e93">一句话 → .docx → .xlsx 七表</text>
+  </g>
+  <g font-size="17" text-anchor="middle">
+    <rect x="60" y="190" width="340" height="150" rx="12" fill="#141310" stroke="#7cb342" stroke-width="2"/>
+    <text x="230" y="220" fill="#7cb342" font-weight="700">视觉线 🎥</text>
+    <text x="230" y="248" font-size="16" fill="#f5f1e8">LIRA 参考图 + Soul ID</text>
+    <text x="230" y="274" font-size="16" fill="#f5f1e8">ACTING 表演段落</text>
+    <text x="230" y="300" font-size="16" fill="#f5f1e8">CINEDANCE 英文 prompt</text>
+    <text x="230" y="324" font-size="14" fill="#a39e93">Seedance 2.5 / Kling / H3 生成</text>
+    <rect x="430" y="190" width="340" height="150" rx="12" fill="#141310" stroke="#ff7043" stroke-width="2"/>
+    <text x="600" y="220" fill="#ff7043" font-weight="700">音频线 🎵</text>
+    <text x="600" y="248" font-size="16" fill="#f5f1e8">11 问沟通 → 配乐方案</text>
+    <text x="600" y="274" font-size="16" fill="#f5f1e8">Suno / Udio prompt 包</text>
+    <text x="600" y="300" font-size="16" fill="#f5f1e8">分段生成 + 90s 拼接</text>
+    <text x="600" y="324" font-size="14" fill="#a39e93">AUDIO 层回填 CINEDANCE</text>
+    <rect x="800" y="190" width="340" height="150" rx="12" fill="none" stroke="#e8b34b" stroke-width="2"/>
+    <text x="970" y="220" fill="#e8b34b" font-weight="700">剪辑台汇合 ✂️</text>
+    <text x="970" y="248" font-size="16" fill="#f5f1e8">按 PONY 剪辑点拼接</text>
+    <text x="970" y="274" font-size="16" fill="#f5f1e8">声画对位 + 字幕压制</text>
+    <text x="970" y="300" font-size="16" fill="#f5f1e8">成片 + 配乐终版 🎞️</text>
+    <text x="970" y="324" font-size="14" fill="#a39e93">人类剪辑师最后一棒</text>
+  </g>
+  <text x="60" y="390" font-size="18" fill="#f5f1e8">铁律：screenplay 定稿 → PONY 才能分镜；PONY 出表 → LIRA / ACTING / 作曲三轨并行；CINEDANCE 最后总装。</text>
+  <text x="60" y="420" font-size="17" fill="#a39e93">版本铁律：剧本 Word 一改（非纯润色），PONY 必须重排；@TAG 改名 = 全管线漂移，禁止。</text>
+  <text x="60" y="450" font-size="17" fill="#e8b34b">15 秒品牌片实测：5 镜 + 4 运镜转场 + 5 参考图 + 5 配乐 stem，3–5 天交付。</text>
+</svg>

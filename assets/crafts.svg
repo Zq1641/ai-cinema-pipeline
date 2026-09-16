@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="1200" height="560" fill="#0a0a0f"/>
+  <text x="60" y="50" font-size="20" letter-spacing="4" fill="#e8b34b" font-weight="700">③④⑤⑥ · 四格：美术 × 表演 × 导演 × 作曲</text>
+  <g font-size="19" font-weight="700">
+    <rect x="40" y="75" width="550" height="210" rx="12" fill="#141310" stroke="#7cb342" stroke-width="2"/>
+    <text x="70" y="112" fill="#7cb342">③ LIRA · 美术资产线 ☆ Higgsfield 原创</text>
+    <text x="70" y="142" font-size="16" font-weight="400" fill="#f5f1e8">4-D：解构 → 诊断 → 开发 → 交付 + 选型矩阵定生死：</text>
+    <text x="70" y="168" font-size="15" font-weight="400" fill="#a39e93">人物卡 Soul 2.0 / 场景 Soul Cinema / 道具 NBP·GPT2</text>
+    <text x="70" y="192" font-size="15" font-weight="400" fill="#a39e93">修图永远 NBP 先行 · 肤物质感 Seedream 4.5</text>
+    <text x="70" y="216" font-size="15" font-weight="400" fill="#f5f1e8">Soul ID 锁跨图一致性 · 手术刀式单改 + 全量保留</text>
+    <text x="70" y="242" font-size="15" font-weight="400" fill="#e8b34b">用法：@TAG + 外貌 → 参考图 + Soul ID（@SCENE/@HERO）</text>
+    <rect x="610" y="75" width="550" height="210" rx="12" fill="#141310" stroke="#ab47bc" stroke-width="2"/>
+    <text x="640" y="112" fill="#ab47bc">④ ACTING · 灵魂注入 ☆ Higgsfield 原创</text>
+    <text x="640" y="142" font-size="16" font-weight="400" fill="#f5f1e8">公理：表演 = 压力下的行为，不是情绪展示。</text>
+    <text x="640" y="168" font-size="15" font-weight="400" fill="#a39e93">五支柱：目标 / 障碍 stakes / 策略 / 节拍 / 潜文本</text>
+    <text x="640" y="192" font-size="15" font-weight="400" fill="#a39e93">人物小传 150–220 词 · 眼神有生命（微扫视/眨眼率）</text>
+    <text x="640" y="216" font-size="15" font-weight="400" fill="#f5f1e8">只写可观察的肉身行为：“下唇轻颤、重重咽一下”</text>
+    <text x="640" y="242" font-size="15" font-weight="400" fill="#e8b34b">专治：面瘫脸 · 假笑 · 死鱼眼 · 木偶感（目标 4 级+）</text>
+  </g>
+  <g font-size="19" font-weight="700">
+    <rect x="40" y="305" width="550" height="210" rx="12" fill="#141310" stroke="#ef6c00" stroke-width="2"/>
+    <text x="70" y="342" fill="#ef6c00">⑤ CINEDANCE · 终执导演 ☆ Higgsfield 原创</text>
+    <text x="70" y="372" font-size="16" font-weight="400" fill="#f5f1e8">12 段英文终 prompt：场景 / 引用 / 机位 / 首帧 / 光学…</text>
+    <text x="70" y="398" font-size="15" font-weight="400" fill="#a39e93">FOV 只用度数 47°/84°/107° · 首帧占满 · 物理锁 · 灯光锁</text>
+    <text x="70" y="424" font-size="15" font-weight="400" fill="#f5f1e8">D2 风险诊断 18 项 · 静默自查后只交英文 prompt</text>
+    <text x="70" y="450" font-size="15" font-weight="400" fill="#e8b34b">用法：分镜 elaboration + @TAG + 表演段落 → 可投喂 prompt</text>
+    <rect x="610" y="305" width="550" height="210" rx="12" fill="#141310" stroke="#ff7043" stroke-width="2"/>
+    <text x="640" y="342" fill="#ff7043">⑥ SCORE · 作曲 + 声音建筑（Pony 原创）</text>
+    <text x="640" y="372" font-size="16" font-weight="400" fill="#f5f1e8">11 问 SOP：先问“绝不能像什么”（反参照），砍掉 80% 弯路</text>
+    <text x="640" y="398" font-size="15" font-weight="400" fill="#a39e93">3 轮 Spotting + 5 维剧本分析 + 四词典一映射表</text>
+    <text x="640" y="424" font-size="15" font-weight="400" fill="#f5f1e8">交付：七章 Score Brief + Suno/Udio 英文 prompt 包</text>
+    <text x="640" y="450" font-size="15" font-weight="400" fill="#e8b34b">铁律：强制 instrumental · ≥4 分钟拆 90s 段拼接</text>
+  </g>
+</svg>

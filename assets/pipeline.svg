@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="1200" height="560" fill="#0a0a0f"/>
+  <text x="60" y="55" font-size="20" letter-spacing="4" fill="#e8b34b" font-weight="700">SIX CRAFTS · ONE PIPELINE · 六工种接力</text>
+  <g font-size="21" font-weight="700" text-anchor="middle">
+    <rect x="40" y="100" width="160" height="170" rx="14" fill="#141310" stroke="#e91e63" stroke-width="2"/>
+    <text x="120" y="150" fill="#e91e63">① 编剧</text>
+    <text x="120" y="182" font-size="17" fill="#f5f1e8">screenplay</text>
+    <text x="120" y="208" font-size="15" font-weight="400" fill="#a39e93">五导师体系</text>
+    <text x="120" y="232" font-size="15" font-weight="400" fill="#a39e93">交付 .docx</text>
+    <rect x="225" y="100" width="160" height="170" rx="14" fill="#141310" stroke="#4a90d9" stroke-width="2"/>
+    <text x="305" y="150" fill="#4a90d9">② 剪辑</text>
+    <text x="305" y="182" font-size="17" fill="#f5f1e8">cinecut-plan</text>
+    <text x="305" y="208" font-size="15" font-weight="400" fill="#a39e93">三阶段闭环</text>
+    <text x="305" y="232" font-size="15" font-weight="400" fill="#a39e93">交付 .xlsx 七表</text>
+    <rect x="410" y="100" width="160" height="170" rx="14" fill="#141310" stroke="#7cb342" stroke-width="2"/>
+    <text x="490" y="150" fill="#7cb342">③ 美术</text>
+    <text x="490" y="182" font-size="17" fill="#f5f1e8">LIRA ☆</text>
+    <text x="490" y="208" font-size="15" font-weight="400" fill="#a39e93">选型矩阵</text>
+    <text x="490" y="232" font-size="15" font-weight="400" fill="#a39e93">Soul ID 锁脸</text>
+    <rect x="595" y="100" width="160" height="170" rx="14" fill="#141310" stroke="#ab47bc" stroke-width="2"/>
+    <text x="675" y="150" fill="#ab47bc">④ 表演</text>
+    <text x="675" y="182" font-size="17" fill="#f5f1e8">ACTING ☆</text>
+    <text x="675" y="208" font-size="15" font-weight="400" fill="#a39e93">五支柱</text>
+    <text x="675" y="232" font-size="15" font-weight="400" fill="#a39e93">治“死鱼眼”</text>
+    <rect x="780" y="100" width="160" height="170" rx="14" fill="#141310" stroke="#ef6c00" stroke-width="2"/>
+    <text x="860" y="150" fill="#ef6c00">⑤ 导演</text>
+    <text x="860" y="182" font-size="17" fill="#f5f1e8">CINEDANCE ☆</text>
+    <text x="860" y="208" font-size="15" font-weight="400" fill="#a39e93">12 段架构</text>
+    <text x="860" y="232" font-size="15" font-weight="400" fill="#a39e93">英文终 prompt</text>
+    <rect x="965" y="100" width="195" height="170" rx="14" fill="#141310" stroke="#ff7043" stroke-width="2"/>
+    <text x="1062" y="150" fill="#ff7043">⑥ 作曲</text>
+    <text x="1062" y="182" font-size="17" fill="#f5f1e8">score-composer</text>
+    <text x="1062" y="208" font-size="15" font-weight="400" fill="#a39e93">11 问 SOP</text>
+    <text x="1062" y="232" font-size="15" font-weight="400" fill="#a39e93">Suno/Udio 包</text>
+  </g>
+  <g font-size="17" fill="#e8b34b" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">
+    <text x="212" y="185">→</text>
+    <text x="397" y="185">→</text>
+    <text x="582" y="185">→</text>
+    <text x="767" y="185">→</text>
+    <text x="952" y="185">→</text>
+  </g>
+  <g font-size="19">
+    <rect x="40" y="310" width="1120" height="90" rx="12" fill="#141310" stroke="#3a3226" stroke-width="2"/>
+    <text x="70" y="350" fill="#f5f1e8">统一 @TAG 协议串起全管线：同一 @TAG 在六个 Skill 里一字不差，否则跨镜人物 / 道具必漂移。</text>
+    <text x="70" y="380" fill="#a39e93" font-size="17">☆ = Higgsfield AI 原创（LIRA / ACTING / CINEDANCE），其余三 Skill 与管线架构为 Pony 原创。</text>
+  </g>
+  <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="18">
+    <rect x="40" y="425" width="1120" height="80" rx="12" fill="#141310" stroke="#3a3226" stroke-width="2"/>
+    <text x="70" y="460" fill="#39d98a">灵感一句话 → Word 剧本 → XLSX 分镜 → 参考图/表演/配乐（三轨并行）→ 英文分镜 prompt → 生成 → 剪辑台汇合 🎞️</text>
+    <text x="70" y="488" fill="#a39e93" font-size="16">Seedance 2.5 / Kling / H3 · Soul 2.0 / Soul Cinema / NBP · Suno / Udio</text>
+  </g>
+</svg>
