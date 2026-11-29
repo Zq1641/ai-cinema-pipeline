@@ -1,53 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
-  <rect width="1200" height="560" fill="#0a0a0f"/>
-  <text x="60" y="55" font-size="20" letter-spacing="4" fill="#e8b34b" font-weight="700">SIX CRAFTS · ONE PIPELINE · 六工种接力</text>
-  <g font-size="21" font-weight="700" text-anchor="middle">
-    <rect x="40" y="100" width="160" height="170" rx="14" fill="#141310" stroke="#e91e63" stroke-width="2"/>
-    <text x="120" y="150" fill="#e91e63">① 编剧</text>
-    <text x="120" y="182" font-size="17" fill="#f5f1e8">screenplay</text>
-    <text x="120" y="208" font-size="15" font-weight="400" fill="#a39e93">五导师体系</text>
-    <text x="120" y="232" font-size="15" font-weight="400" fill="#a39e93">交付 .docx</text>
-    <rect x="225" y="100" width="160" height="170" rx="14" fill="#141310" stroke="#4a90d9" stroke-width="2"/>
-    <text x="305" y="150" fill="#4a90d9">② 剪辑</text>
-    <text x="305" y="182" font-size="17" fill="#f5f1e8">cinecut-plan</text>
-    <text x="305" y="208" font-size="15" font-weight="400" fill="#a39e93">三阶段闭环</text>
-    <text x="305" y="232" font-size="15" font-weight="400" fill="#a39e93">交付 .xlsx 七表</text>
-    <rect x="410" y="100" width="160" height="170" rx="14" fill="#141310" stroke="#7cb342" stroke-width="2"/>
-    <text x="490" y="150" fill="#7cb342">③ 美术</text>
-    <text x="490" y="182" font-size="17" fill="#f5f1e8">LIRA ☆</text>
-    <text x="490" y="208" font-size="15" font-weight="400" fill="#a39e93">选型矩阵</text>
-    <text x="490" y="232" font-size="15" font-weight="400" fill="#a39e93">Soul ID 锁脸</text>
-    <rect x="595" y="100" width="160" height="170" rx="14" fill="#141310" stroke="#ab47bc" stroke-width="2"/>
-    <text x="675" y="150" fill="#ab47bc">④ 表演</text>
-    <text x="675" y="182" font-size="17" fill="#f5f1e8">ACTING ☆</text>
-    <text x="675" y="208" font-size="15" font-weight="400" fill="#a39e93">五支柱</text>
-    <text x="675" y="232" font-size="15" font-weight="400" fill="#a39e93">治“死鱼眼”</text>
-    <rect x="780" y="100" width="160" height="170" rx="14" fill="#141310" stroke="#ef6c00" stroke-width="2"/>
-    <text x="860" y="150" fill="#ef6c00">⑤ 导演</text>
-    <text x="860" y="182" font-size="17" fill="#f5f1e8">CINEDANCE ☆</text>
-    <text x="860" y="208" font-size="15" font-weight="400" fill="#a39e93">12 段架构</text>
-    <text x="860" y="232" font-size="15" font-weight="400" fill="#a39e93">英文终 prompt</text>
-    <rect x="965" y="100" width="195" height="170" rx="14" fill="#141310" stroke="#ff7043" stroke-width="2"/>
-    <text x="1062" y="150" fill="#ff7043">⑥ 作曲</text>
-    <text x="1062" y="182" font-size="17" fill="#f5f1e8">score-composer</text>
-    <text x="1062" y="208" font-size="15" font-weight="400" fill="#a39e93">11 问 SOP</text>
-    <text x="1062" y="232" font-size="15" font-weight="400" fill="#a39e93">Suno/Udio 包</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+  <rect width="1200" height="620" fill="#0a0a0f"/>
+  <text x="48" y="48" font-size="17" letter-spacing="3.5" fill="#e8b34b" font-weight="700">v3.0 ARCHITECTURE · 1 CHIEF DIRECTOR + 9 FULL-STRENGTH SINGLE-FILE CRAFTS</text>
+
+  <!-- Chief Director Top Hub -->
+  <rect x="48" y="72" width="1104" height="106" rx="14" fill="#191610" stroke="#e8b34b" stroke-width="2"/>
+  <text x="76" y="106" font-size="21" font-weight="800" fill="#e8b34b">chief-director (Sole Front-Office Point of Contact)</text>
+  <text x="76" y="132" font-size="14.5" fill="#f5f1e8">Script Page-to-Screen Translation · G0-G8 Anti-Runaway Gates · E001 Empty-Shot Protection · Blender Frame QA</text>
+  <text x="76" y="156" font-size="13.5" fill="#a39e93">Backed by 10-Volume Hollywood Knowledge Base (references/01..10.md) + Wry Set Banter Isolated from Deliverables</text>
+  <rect x="920" y="94" width="206" height="62" rx="10" fill="#0a0a0f" stroke="#39d98a" stroke-width="1.5"/>
+  <text x="1023" y="121" text-anchor="middle" font-size="13.5" font-weight="700" fill="#39d98a">00 · cinema-pipeline</text>
+  <text x="1023" y="142" text-anchor="middle" font-size="12" fill="#c9c2b6">Back-Office QA + Budgets</text>
+
+  <!-- Connector lines -->
+  <line x1="600" y1="178" x2="600" y2="210" stroke="#e8b34b" stroke-width="2"/>
+  <line x1="120" y1="210" x2="1080" y2="210" stroke="#3a3226" stroke-width="2"/>
+
+  <!-- Row 1 of Skills: 01, 02, 03, 04 -->
+  <g font-weight="700" text-anchor="middle">
+    <line x1="172" y1="210" x2="172" y2="232" stroke="#e91e63" stroke-width="2"/>
+    <rect x="48" y="232" width="248" height="148" rx="12" fill="#141310" stroke="#e91e63" stroke-width="1.8"/>
+    <text x="172" y="264" font-size="17" fill="#e91e63">01 · screenplay</text>
+    <text x="172" y="292" font-size="13" font-weight="400" fill="#f5f1e8">7 Mentors + Save the Cat! 15 Beats</text>
+    <text x="172" y="314" font-size="13" font-weight="400" fill="#a39e93">6-Layer Audit &amp; Page Timing</text>
+    <text x="172" y="352" font-size="12.5" font-family="ui-monospace,Menlo,monospace" fill="#39d98a">-&gt; {Project}_Screenplay.docx</text>
+
+    <line x1="456" y1="210" x2="456" y2="232" stroke="#4a90d9" stroke-width="2"/>
+    <rect x="332" y="232" width="248" height="148" rx="12" fill="#141310" stroke="#4a90d9" stroke-width="1.8"/>
+    <text x="456" y="264" font-size="17" fill="#4a90d9">02 · pony-cinecut-plan</text>
+    <text x="456" y="292" font-size="13" font-weight="400" fill="#f5f1e8">4-30s Sequences &amp; One-Takes</text>
+    <text x="456" y="314" font-size="13" font-weight="400" fill="#a39e93">D1-D16 + E1-E18 + Incoming/Outgoing</text>
+    <text x="456" y="352" font-size="12.5" font-family="ui-monospace,Menlo,monospace" fill="#39d98a">-&gt; 8-Sheet Master .xlsx</text>
+
+    <line x1="744" y1="210" x2="744" y2="232" stroke="#7cb342" stroke-width="2"/>
+    <rect x="620" y="232" width="248" height="148" rx="12" fill="#141310" stroke="#7cb342" stroke-width="1.8"/>
+    <text x="744" y="264" font-size="17" fill="#7cb342">03 · lira-image</text>
+    <text x="744" y="292" font-size="13" font-weight="400" fill="#f5f1e8">Seedream 5.5 / NBP / Midjourney</text>
+    <text x="744" y="314" font-size="13" font-weight="400" fill="#a39e93">Turnarounds + World Ref T2I</text>
+    <text x="744" y="352" font-size="12.5" font-family="ui-monospace,Menlo,monospace" fill="#39d98a">-&gt; Master Sheets 2-5 T2I</text>
+
+    <line x1="1028" y1="210" x2="1028" y2="232" stroke="#ab47bc" stroke-width="2"/>
+    <rect x="904" y="232" width="248" height="148" rx="12" fill="#141310" stroke="#ab47bc" stroke-width="1.8"/>
+    <text x="1028" y="264" font-size="17" fill="#ab47bc">04 · acting-system</text>
+    <text x="1028" y="292" font-size="13" font-weight="400" fill="#f5f1e8">Behavior-Under-Pressure &amp; Eyes</text>
+    <text x="1028" y="314" font-size="13" font-weight="400" fill="#a39e93">15 Anti-Patterns + Locked Voice</text>
+    <text x="1028" y="352" font-size="12.5" font-family="ui-monospace,Menlo,monospace" fill="#39d98a">-&gt; Sheets 1 &amp; 2 Acting/Voice</text>
   </g>
-  <g font-size="17" fill="#e8b34b" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">
-    <text x="212" y="185">→</text>
-    <text x="397" y="185">→</text>
-    <text x="582" y="185">→</text>
-    <text x="767" y="185">→</text>
-    <text x="952" y="185">→</text>
+
+  <!-- Row 2 of Skills: 05, 06, 07, 08 -->
+  <g font-weight="700" text-anchor="middle">
+    <rect x="48" y="406" width="248" height="148" rx="12" fill="#141310" stroke="#ef6c00" stroke-width="1.8"/>
+    <text x="172" y="438" font-size="17" fill="#ef6c00">05 · cinedance-director</text>
+    <text x="172" y="466" font-size="13" font-weight="400" fill="#f5f1e8">Seedance 2.5 / MAGI-2 / Kling</text>
+    <text x="172" y="488" font-size="13" font-weight="400" fill="#a39e93">12-Section Sealed Raw Prompts</text>
+    <text x="172" y="526" font-size="12.5" font-family="ui-monospace,Menlo,monospace" fill="#39d98a">-&gt; Sheet 1 Col 34 Video Prompt</text>
+
+    <rect x="332" y="406" width="248" height="148" rx="12" fill="#141310" stroke="#ff7043" stroke-width="1.8"/>
+    <text x="456" y="438" font-size="17" fill="#ff7043">06 · cine-score-composer</text>
+    <text x="456" y="466" font-size="13" font-weight="400" fill="#f5f1e8">11-Q Spotting + Anti-References</text>
+    <text x="456" y="488" font-size="13" font-weight="400" fill="#a39e93">Zero Real Composers · Pure Instr.</text>
+    <text x="456" y="526" font-size="12.5" font-family="ui-monospace,Menlo,monospace" fill="#39d98a">-&gt; Sheet 7 Score &amp; Suno/Udio</text>
+
+    <rect x="620" y="406" width="248" height="148" rx="12" fill="#141310" stroke="#29b6f6" stroke-width="1.8"/>
+    <text x="744" y="438" font-size="17" fill="#29b6f6">07 · blender-dp (On-Demand)</text>
+    <text x="744" y="466" font-size="13" font-weight="400" fill="#f5f1e8">15-30s FPV / Steadicam Oners</text>
+    <text x="744" y="488" font-size="13" font-weight="400" fill="#a39e93">Color-Coded Lit EEVEE + Frame QA</text>
+    <text x="744" y="526" font-size="12.5" font-family="ui-monospace,Menlo,monospace" fill="#39d98a">-&gt; previs.mp4 + Col 35 -&gt; 05 V2V</text>
+
+    <rect x="904" y="406" width="248" height="148" rx="12" fill="#141310" stroke="#39d98a" stroke-width="1.8"/>
+    <text x="1028" y="438" font-size="17" fill="#39d98a">08 · editroom (On-Demand)</text>
+    <text x="1028" y="466" font-size="13" font-weight="400" fill="#f5f1e8">Post-Generation Human-Guided Cut</text>
+    <text x="1028" y="488" font-size="13" font-weight="400" fill="#a39e93">Exact 43 MCP Tools + J/L-Cuts</text>
+    <text x="1028" y="526" font-size="12.5" font-family="ui-monospace,Menlo,monospace" fill="#39d98a">-&gt; Final Cut (-14/-16/-23 LUFS)</text>
   </g>
-  <g font-size="19">
-    <rect x="40" y="310" width="1120" height="90" rx="12" fill="#141310" stroke="#3a3226" stroke-width="2"/>
-    <text x="70" y="350" fill="#f5f1e8">统一 @TAG 协议串起全管线：同一 @TAG 在六个 Skill 里一字不差，否则跨镜人物 / 道具必漂移。</text>
-    <text x="70" y="380" fill="#a39e93" font-size="17">☆ = Higgsfield AI 原创（LIRA / ACTING / CINEDANCE），其余三 Skill 与管线架构为 Pony 原创。</text>
-  </g>
-  <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="18">
-    <rect x="40" y="425" width="1120" height="80" rx="12" fill="#141310" stroke="#3a3226" stroke-width="2"/>
-    <text x="70" y="460" fill="#39d98a">灵感一句话 → Word 剧本 → XLSX 分镜 → 参考图/表演/配乐（三轨并行）→ 英文分镜 prompt → 生成 → 剪辑台汇合 🎞️</text>
-    <text x="70" y="488" fill="#a39e93" font-size="16">Seedance 2.5 / Kling / H3 · Soul 2.0 / Soul Cinema / NBP · Suno / Udio</text>
-  </g>
+
+  <text x="600" y="592" text-anchor="middle" font-size="14" fill="#a39e93">Zero references/ sub-folders on Skills 00-08: full craft rules load directly into context the moment a Skill triggers.</text>
 </svg>

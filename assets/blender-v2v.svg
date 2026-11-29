@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+  <rect width="1200" height="480" fill="#0a0a0f"/>
+  <text x="48" y="48" font-size="17" letter-spacing="3.5" fill="#e8b34b" font-weight="700">ON-DEMAND HERO ONE-TAKE PREVIS · COLOR-CODED LIT BLENDER EEVEE -&gt; SEEDANCE 2.5 V2V</text>
+  <text x="48" y="76" font-size="14.5" fill="#a39e93">Standard shots go straight to Seedance 2.5. For 15-30s FPV drone fly-throughs &amp; Steadicam scene transitions, trigger Blender EEVEE.</text>
+
+  <!-- Step 1 -->
+  <rect x="48" y="110" width="256" height="220" rx="12" fill="#141310" stroke="#4a90d9" stroke-width="1.8"/>
+  <text x="68" y="142" font-size="15" font-weight="700" fill="#4a90d9">Step 1-2 · Refs &amp; Plan</text>
+  <text x="68" y="170" font-size="13" fill="#f5f1e8">Gather 1+ Scene Reference</text>
+  <text x="68" y="190" font-size="13" fill="#f5f1e8">images (or Sheet 3 plates).</text>
+  <text x="68" y="220" font-size="13" fill="#a39e93">Pair 1-2 classic cinema camera</text>
+  <text x="68" y="240" font-size="13" fill="#a39e93">references + 36mm/FOV beats.</text>
+  <text x="68" y="280" font-size="13" font-weight="700" fill="#e8b34b">Wait for user greenlight</text>
+  <text x="68" y="300" font-size="12.5" fill="#a39e93">before building 3D scene.</text>
+
+  <text x="319" y="224" font-size="22" fill="#e8b34b" text-anchor="middle">-&gt;</text>
+
+  <!-- Step 2 -->
+  <rect x="334" y="110" width="256" height="220" rx="12" fill="#141310" stroke="#29b6f6" stroke-width="1.8"/>
+  <text x="354" y="142" font-size="15" font-weight="700" fill="#29b6f6">Step 3 · Lit EEVEE Render</text>
+  <text x="354" y="170" font-size="13" fill="#ff6b6b" font-weight="700">No unlit grey clay renders!</text>
+  <text x="354" y="194" font-size="13" fill="#f5f1e8">Force BLENDER_EEVEE_NEXT</text>
+  <text x="354" y="214" font-size="13" fill="#f5f1e8">with high-contrast semantic</text>
+  <text x="354" y="234" font-size="13" fill="#f5f1e8">colors &amp; motivated key/rim</text>
+  <text x="354" y="254" font-size="13" fill="#f5f1e8">lighting (24fps, exact FOV).</text>
+  <text x="354" y="294" font-size="12.5" font-family="ui-monospace,Menlo,monospace" fill="#39d98a">Output: previs_SXX.mp4</text>
+
+  <text x="605" y="224" font-size="22" fill="#e8b34b" text-anchor="middle">-&gt;</text>
+
+  <!-- Step 3 -->
+  <rect x="620" y="110" width="256" height="220" rx="12" fill="#141310" stroke="#ab47bc" stroke-width="1.8"/>
+  <text x="640" y="142" font-size="15" font-weight="700" fill="#ab47bc">Step 4-5 · Visual Frame QA</text>
+  <text x="640" y="170" font-size="13" fill="#f5f1e8">Chief Director extracts start,</text>
+  <text x="640" y="190" font-size="13" fill="#f5f1e8">mid, beat &amp; end frames and</text>
+  <text x="640" y="210" font-size="13" fill="#f5f1e8">inspects via read_file.</text>
+  <text x="640" y="242" font-size="13" fill="#a39e93">Verifies readable silhouettes,</text>
+  <text x="640" y="262" font-size="13" fill="#a39e93">zero prop clipping, and</text>
+  <text x="640" y="282" font-size="13" fill="#a39e93">exact user sync before lock.</text>
+
+  <text x="891" y="224" font-size="22" fill="#e8b34b" text-anchor="middle">-&gt;</text>
+
+  <!-- Step 4 -->
+  <rect x="906" y="110" width="246" height="220" rx="12" fill="#141310" stroke="#39d98a" stroke-width="1.8"/>
+  <text x="926" y="142" font-size="15" font-weight="700" fill="#39d98a">Step 6 · V2V 4-Piece Kit</text>
+  <text x="926" y="172" font-size="13" fill="#f5f1e8">1. previs_SXX.mp4 ref</text>
+  <text x="926" y="196" font-size="13" fill="#f5f1e8">2. Locked V2V Prompt</text>
+  <text x="926" y="220" font-size="13" fill="#f5f1e8">3. Photoreal @TAG Stills</text>
+  <text x="926" y="244" font-size="13" fill="#f5f1e8">4. Optional Voice/SFX Ref</text>
+  <text x="926" y="284" font-size="12.5" fill="#e8b34b">validate_video_prompt.py</text>
+  <text x="926" y="302" font-size="12.5" fill="#a39e93">blocks any FOV drift (&gt; +/-8 deg)</text>
+
+  <!-- Bottom Banner -->
+  <rect x="48" y="358" width="1104" height="90" rx="12" fill="#141310" stroke="#3a3226" stroke-width="1.5"/>
+  <text x="72" y="392" font-size="15" font-weight="700" fill="#e8b34b">Why This Turns 20-30s One-Takes Into Your Film's Showstopper:</text>
+  <text x="72" y="420" font-size="14" fill="#f5f1e8">FPV drone passes through doorways and Steadicam scene transitions hold exact 3D camera timing while replacing 100% of</text>
+  <text x="72" y="440" font-size="14" fill="#a39e93">blockout geometry with your Seedream 5.5 / Nano Banana Pro / Midjourney photoreal character and location assets.</text>
+</svg>

@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0a0a0f"/>
-      <stop offset="0.5" stop-color="#2a1f0d"/>
+      <stop offset="0.52" stop-color="#261b0b"/>
       <stop offset="1" stop-color="#0a0a0f"/>
     </linearGradient>
     <pattern id="film" width="60" height="40" patternUnits="userSpaceOnUse">
@@ -14,27 +14,38 @@
   </defs>
   <rect width="1200" height="480" fill="url(#bg)"/>
   <rect width="1200" height="480" fill="url(#film)"/>
-  <text x="80" y="92" font-size="20" letter-spacing="4" fill="#e8b34b" font-weight="700">PONY ATELIER · AI CINEMA PIPELINE</text>
-  <text x="80" y="172" font-size="54" fill="#f5f1e8" font-weight="800">从一句话灵感，</text>
-  <text x="80" y="236" font-size="54" fill="#f5f1e8" font-weight="800">到可交付的成片 + 配乐。</text>
-  <text x="80" y="282" font-size="21" fill="#a39e93">六个 Skill 接力：编剧 → 剪辑 → 美术 → 表演 → 导演 → 作曲</text>
-  <g font-size="22" font-weight="700">
-    <rect x="80" y="318" width="230" height="56" rx="10" fill="#e8b34b"/>
-    <text x="195" y="354" text-anchor="middle" fill="#0a0a0f">★ Star on GitHub</text>
-    <rect x="326" y="318" width="300" height="56" rx="10" fill="none" stroke="#e8b34b" stroke-width="2"/>
-    <text x="476" y="354" text-anchor="middle" fill="#f5f1e8">复制 .md 即用 · 6 Skills</text>
+
+  <text x="72" y="84" font-size="18" letter-spacing="4" fill="#e8b34b" font-weight="700">PONY ATELIER · AI CINEMA PIPELINE v3.0</text>
+  <text x="72" y="156" font-size="52" fill="#f5f1e8" font-weight="800">From a One-Line Spark</text>
+  <text x="72" y="218" font-size="52" fill="#f5f1e8" font-weight="800">to a Shippable Master Film.</text>
+  <text x="72" y="266" font-size="19" fill="#c9c2b6">1 Chief Director Front-Office (10-Vol KB) + 9 Single-File Crafts</text>
+  <text x="72" y="294" font-size="17" fill="#a39e93">4-30s Sequences &amp; One-Takes · Pure Raw Footage · Lit Blender EEVEE · 43-Tool Editroom</text>
+
+  <g font-size="18" font-weight="700">
+    <rect x="72" y="330" width="215" height="52" rx="10" fill="#e8b34b"/>
+    <text x="179" y="362" text-anchor="middle" fill="#0a0a0f">10 Skills · Zero Install</text>
+    <rect x="303" y="330" width="235" height="52" rx="10" fill="none" stroke="#e8b34b" stroke-width="2"/>
+    <text x="420" y="362" text-anchor="middle" fill="#f5f1e8">EN + ZH Bilingual Full Stack</text>
   </g>
+
   <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
-    <rect x="700" y="80" width="420" height="320" rx="12" fill="#141310" stroke="#3a3226" stroke-width="2"/>
-    <circle cx="728" cy="108" r="7" fill="#ff6b6b"/>
-    <circle cx="752" cy="108" r="7" fill="#e8b34b"/>
-    <circle cx="776" cy="108" r="7" fill="#39d98a"/>
-    <text x="728" y="155" font-size="18" fill="#e8b34b">① screenplay → .docx 剧本</text>
-    <text x="728" y="190" font-size="18" fill="#e8b34b">② cinecut-plan → .xlsx 分镜表</text>
-    <text x="728" y="225" font-size="18" fill="#39d98a">③ LIRA → 参考图 + Soul ID</text>
-    <text x="728" y="260" font-size="18" fill="#39d98a">④ ACTING → 表演文本 / ⑤ 导演</text>
-    <text x="728" y="295" font-size="18" fill="#f5f1e8">⑤ CINEDANCE → 英文分镜 prompt</text>
-    <text x="728" y="330" font-size="18" fill="#f5f1e8">⑥ score → Suno/Udio 配乐包 🎬</text>
-    <text x="728" y="370" font-size="17" fill="#a39e93">Not faster — more controllable</text>
+    <rect x="650" y="64" width="486" height="352" rx="14" fill="#141310" stroke="#3a3226" stroke-width="2"/>
+    <circle cx="678" cy="92" r="6.5" fill="#ff6b6b"/>
+    <circle cx="700" cy="92" r="6.5" fill="#e8b34b"/>
+    <circle cx="722" cy="92" r="6.5" fill="#39d98a"/>
+    <text x="748" y="97" font-size="13" fill="#a39e93">chief-director :: G0-G8 relay</text>
+    <line x1="670" y1="114" x2="1116" y2="114" stroke="#2a241b" stroke-width="1"/>
+
+    <text x="676" y="146" font-size="15" fill="#e8b34b">[00+CD] Chief Director + 10-Vol KB + QA Engine</text>
+    <text x="676" y="176" font-size="15" fill="#f5f1e8">[01]    Screenplay         -&gt; Screenplay.docx</text>
+    <text x="676" y="206" font-size="15" fill="#f5f1e8">[02]    Cinecut (4-30s)    -&gt; 8-Sheet 35-Col .xlsx</text>
+    <text x="676" y="236" font-size="15" fill="#39d98a">[03-04] LIRA + Acting      -&gt; Sheets 2-5 T2I &amp; Voice</text>
+    <text x="676" y="266" font-size="15" fill="#4a90d9">[07]    Blender EEVEE Previs (On-Demand 15-30s Oner)</text>
+    <text x="676" y="296" font-size="15" fill="#f5f1e8">[05-06] Cinedance + Score  -&gt; Raw Seedance 2.5 + Suno</text>
+    <text x="676" y="326" font-size="15" fill="#ff7043">[08]    Editroom MCP       -&gt; 43-Tool Cut &amp; -14 LUFS</text>
+
+    <line x1="670" y1="348" x2="1116" y2="348" stroke="#2a241b" stroke-width="1"/>
+    <text x="676" y="378" font-size="14" fill="#39d98a">Strict 2-File Delivery: 1 .docx + 1 Master .xlsx</text>
+    <text x="676" y="400" font-size="13" fill="#a39e93">11 Python Validators · Zero Baked Transitions</text>
   </g>
 </svg>

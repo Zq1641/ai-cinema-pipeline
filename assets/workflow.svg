@@ -1,32 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
-  <rect width="1200" height="480" fill="#0a0a0f"/>
-  <text x="60" y="55" font-size="20" letter-spacing="4" fill="#e8b34b" font-weight="700">WORKFLOW · 三轨并行 → 剪辑台汇合</text>
-  <g font-size="18" font-weight="700" text-anchor="middle">
-    <rect x="60" y="90" width="340" height="70" rx="12" fill="#141310" stroke="#e8b34b" stroke-width="2"/>
-    <text x="230" y="120" fill="#f5f1e8">Step 0–2 · 编剧 → 剪辑</text>
-    <text x="230" y="146" font-size="15" font-weight="400" fill="#a39e93">一句话 → .docx → .xlsx 七表</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+  <rect width="1200" height="500" fill="#0a0a0f"/>
+  <text x="48" y="48" font-size="17" letter-spacing="3.5" fill="#e8b34b" font-weight="700">G0-G8 HUMAN-IN-THE-LOOP STAGE GATES &amp; 11 DETERMINISTIC PYTHON VALIDATORS</text>
+
+  <!-- Gate boxes row -->
+  <g text-anchor="middle">
+    <rect x="48" y="84" width="204" height="224" rx="12" fill="#141310" stroke="#e91e63" stroke-width="1.8"/>
+    <text x="150" y="114" font-size="16" font-weight="800" fill="#e91e63">G0-G1 · Script</text>
+    <text x="150" y="142" font-size="13" fill="#f5f1e8">Lock tone, runtime &amp; aspect</text>
+    <text x="150" y="164" font-size="13" fill="#a39e93">12-step visual translation</text>
+    <text x="150" y="186" font-size="13" fill="#a39e93">Export Screenplay.docx</text>
+    <rect x="66" y="218" width="168" height="32" rx="6" fill="#2a1219" stroke="#e91e63"/>
+    <text x="150" y="239" font-size="12.5" font-weight="700" fill="#ff9bb9">STOP · GATE 1 SIGN-OFF</text>
+    <text x="150" y="286" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#39d98a">export_screenplay_docx.py</text>
+
+    <rect x="273" y="84" width="204" height="224" rx="12" fill="#141310" stroke="#4a90d9" stroke-width="1.8"/>
+    <text x="375" y="114" font-size="16" font-weight="800" fill="#4a90d9">G2 · Storyboard</text>
+    <text x="375" y="142" font-size="13" fill="#f5f1e8">4-30s flexible sequences</text>
+    <text x="375" y="164" font-size="13" fill="#a39e93">Protect E001.. empty shots</text>
+    <text x="375" y="186" font-size="13" fill="#a39e93">Pitch 15-30s Blender shots</text>
+    <rect x="291" y="218" width="168" height="32" rx="6" fill="#102033" stroke="#4a90d9"/>
+    <text x="375" y="239" font-size="12.5" font-weight="700" fill="#8cc5ff">STOP · GATE 2 SIGN-OFF</text>
+    <text x="375" y="286" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#39d98a">validate_master --stage g2</text>
+
+    <rect x="498" y="84" width="204" height="224" rx="12" fill="#141310" stroke="#7cb342" stroke-width="1.8"/>
+    <text x="600" y="114" font-size="16" font-weight="800" fill="#7cb342">G3 · Parallel Craft</text>
+    <text x="600" y="142" font-size="13" fill="#f5f1e8">Sheets 2-5 T2I prompts</text>
+    <text x="600" y="164" font-size="13" fill="#a39e93">Acting + Locked Voices</text>
+    <text x="600" y="186" font-size="13" fill="#a39e93">Sheet 7 Safe Score Brief</text>
+    <rect x="516" y="218" width="168" height="32" rx="6" fill="#1a2611" stroke="#7cb342"/>
+    <text x="600" y="239" font-size="12.5" font-weight="700" fill="#bfe88a">STOP · GENERATE STILLS</text>
+    <text x="600" y="286" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#39d98a">validate_master --stage g3</text>
+
+    <rect x="723" y="84" width="204" height="224" rx="12" fill="#141310" stroke="#ef6c00" stroke-width="1.8"/>
+    <text x="825" y="114" font-size="16" font-weight="800" fill="#ef6c00">G4 · Raw Prompts</text>
+    <text x="825" y="142" font-size="13" fill="#f5f1e8">Assemble Seedance 2.5</text>
+    <text x="825" y="164" font-size="13" fill="#a39e93">Optional Blender V2V</text>
+    <text x="825" y="186" font-size="13" fill="#a39e93">Zero fade/dissolve/black</text>
+    <rect x="741" y="218" width="168" height="32" rx="6" fill="#2b1808" stroke="#ef6c00"/>
+    <text x="825" y="239" font-size="12.5" font-weight="700" fill="#ffb877">GATE 4 · 2-FILE HANDOFF</text>
+    <text x="825" y="286" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#39d98a">validate_master --stage g4</text>
+
+    <rect x="948" y="84" width="204" height="224" rx="12" fill="#141310" stroke="#39d98a" stroke-width="1.8"/>
+    <text x="1050" y="114" font-size="16" font-weight="800" fill="#39d98a">G5-G8 · Post Cut</text>
+    <text x="1050" y="142" font-size="13" fill="#f5f1e8">Ask after clips are rendered</text>
+    <text x="1050" y="164" font-size="13" fill="#a39e93">Manual NLE OR Editroom</text>
+    <text x="1050" y="186" font-size="13" fill="#a39e93">4-track mix &amp; LUFS export</text>
+    <rect x="966" y="218" width="168" height="32" rx="6" fill="#0d261b" stroke="#39d98a"/>
+    <text x="1050" y="239" font-size="12.5" font-weight="700" fill="#89f5c1">ON-DEMAND EDITROOM</text>
+    <text x="1050" y="286" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#39d98a">validate_edit_plan.py</text>
   </g>
-  <g font-size="17" text-anchor="middle">
-    <rect x="60" y="190" width="340" height="150" rx="12" fill="#141310" stroke="#7cb342" stroke-width="2"/>
-    <text x="230" y="220" fill="#7cb342" font-weight="700">视觉线 🎥</text>
-    <text x="230" y="248" font-size="16" fill="#f5f1e8">LIRA 参考图 + Soul ID</text>
-    <text x="230" y="274" font-size="16" fill="#f5f1e8">ACTING 表演段落</text>
-    <text x="230" y="300" font-size="16" fill="#f5f1e8">CINEDANCE 英文 prompt</text>
-    <text x="230" y="324" font-size="14" fill="#a39e93">Seedance 2.5 / Kling / H3 生成</text>
-    <rect x="430" y="190" width="340" height="150" rx="12" fill="#141310" stroke="#ff7043" stroke-width="2"/>
-    <text x="600" y="220" fill="#ff7043" font-weight="700">音频线 🎵</text>
-    <text x="600" y="248" font-size="16" fill="#f5f1e8">11 问沟通 → 配乐方案</text>
-    <text x="600" y="274" font-size="16" fill="#f5f1e8">Suno / Udio prompt 包</text>
-    <text x="600" y="300" font-size="16" fill="#f5f1e8">分段生成 + 90s 拼接</text>
-    <text x="600" y="324" font-size="14" fill="#a39e93">AUDIO 层回填 CINEDANCE</text>
-    <rect x="800" y="190" width="340" height="150" rx="12" fill="none" stroke="#e8b34b" stroke-width="2"/>
-    <text x="970" y="220" fill="#e8b34b" font-weight="700">剪辑台汇合 ✂️</text>
-    <text x="970" y="248" font-size="16" fill="#f5f1e8">按 PONY 剪辑点拼接</text>
-    <text x="970" y="274" font-size="16" fill="#f5f1e8">声画对位 + 字幕压制</text>
-    <text x="970" y="300" font-size="16" fill="#f5f1e8">成片 + 配乐终版 🎞️</text>
-    <text x="970" y="324" font-size="14" fill="#a39e93">人类剪辑师最后一棒</text>
-  </g>
-  <text x="60" y="390" font-size="18" fill="#f5f1e8">铁律：screenplay 定稿 → PONY 才能分镜；PONY 出表 → LIRA / ACTING / 作曲三轨并行；CINEDANCE 最后总装。</text>
-  <text x="60" y="420" font-size="17" fill="#a39e93">版本铁律：剧本 Word 一改（非纯润色），PONY 必须重排；@TAG 改名 = 全管线漂移，禁止。</text>
-  <text x="60" y="450" font-size="17" fill="#e8b34b">15 秒品牌片实测：5 镜 + 4 运镜转场 + 5 参考图 + 5 配乐 stem，3–5 天交付。</text>
+
+  <!-- Deterministic Checklist Box -->
+  <rect x="48" y="334" width="1104" height="134" rx="12" fill="#141310" stroke="#3a3226" stroke-width="1.5"/>
+  <text x="72" y="366" font-size="16" font-weight="700" fill="#e8b34b">Automated Script Guardrails Enforced Before Delivery:</text>
+  <text x="72" y="394" font-size="13.5" fill="#f5f1e8">· check_prompt_budget.py: Enforces 2026 EN/ZH budgets, zero Higgsfield leaks, zero baked fade/dissolve/black directives</text>
+  <text x="72" y="418" font-size="13.5" fill="#f5f1e8">· validate_master_xlsx.py &amp; validate_continuity.py: Enforces 4-30s pacing, DROPPED_PROP blocks, E001 coverage, safe scores</text>
+  <text x="72" y="442" font-size="13.5" fill="#f5f1e8">· validate_previs_spec.py &amp; validate_edit_plan.py: Blocks unlit WORKBENCH clay &amp; verifies all 43 Editroom MCP tool schemas</text>
 </svg>

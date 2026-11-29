@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+  <rect width="1200" height="440" fill="#0a0a0f"/>
+  <text x="48" y="48" font-size="17" letter-spacing="3.5" fill="#e8b34b" font-weight="700">2026 MODEL ROUTING · FLEXIBLE 4-30s SEGMENTS · PURE RAW FOOTAGE DISCIPLINE</text>
+
+  <!-- 3 Pillars -->
+  <rect x="48" y="80" width="352" height="320" rx="14" fill="#141310" stroke="#7cb342" stroke-width="1.8"/>
+  <text x="72" y="116" font-size="18" font-weight="800" fill="#7cb342">Stills &amp; Asset Turnarounds (03)</text>
+  <text x="72" y="148" font-size="14" font-weight="700" fill="#f5f1e8">Photoreal &amp; Surgical Precision:</text>
+  <text x="72" y="170" font-size="13.5" fill="#c9c2b6">Seedream 5.5 · Nano Banana Pro (NB2)</text>
+  <text x="72" y="204" font-size="14" font-weight="700" fill="#f5f1e8">High-Concept Stylization:</text>
+  <text x="72" y="226" font-size="13.5" fill="#c9c2b6">Midjourney</text>
+  <text x="72" y="260" font-size="14" font-weight="700" fill="#f5f1e8">Detail Inpainting &amp; Multi-Ref:</text>
+  <text x="72" y="282" font-size="13.5" fill="#c9c2b6">GPT Image 2.6 · FLUX.2</text>
+  <line x1="72" y1="308" x2="376" y2="308" stroke="#2a241b"/>
+  <text x="72" y="336" font-size="13" fill="#39d98a">Every Sheet 2-5 row ships with a</text>
+  <text x="72" y="356" font-size="13" fill="#39d98a">universal high-detail T2I prompt.</text>
+  <text x="72" y="378" font-size="12.5" fill="#a39e93">EN 450-1,100 chars | ZH 250-550 chars</text>
+
+  <rect x="424" y="80" width="352" height="320" rx="14" fill="#141310" stroke="#ef6c00" stroke-width="1.8"/>
+  <text x="448" y="116" font-size="18" font-weight="800" fill="#ef6c00">Video Prompt Execution (05)</text>
+  <text x="448" y="148" font-size="14" font-weight="700" fill="#f5f1e8">Primary 30s Audio-Visual Engine:</text>
+  <text x="448" y="170" font-size="13.5" fill="#c9c2b6">Seedance 2.5 (12-Section Full Spec)</text>
+  <text x="448" y="204" font-size="14" font-weight="700" fill="#f5f1e8">Cross-Platform Compatible:</text>
+  <text x="448" y="226" font-size="13.5" fill="#c9c2b6">MAGI-2 · Kling 4.0 · MiniMax H3</text>
+  <text x="448" y="248" font-size="13.5" fill="#c9c2b6">Veo 3.1 · Sora 2 · Runway Gen-4.5</text>
+  <line x1="448" y1="308" x2="752" y2="308" stroke="#2a241b"/>
+  <text x="448" y="336" font-size="13" fill="#39d98a">4-30s Sequences &amp; One-Takes ONLY.</text>
+  <text x="448" y="356" font-size="13" fill="#39d98a">Zero baked fades/blacks/dissolves.</text>
+  <text x="448" y="378" font-size="12.5" fill="#a39e93">EN 1,500-2,800 chars | ZH 900-1,800</text>
+
+  <rect x="800" y="80" width="352" height="320" rx="14" fill="#141310" stroke="#ff7043" stroke-width="1.8"/>
+  <text x="824" y="116" font-size="18" font-weight="800" fill="#ff7043">Score, Voice &amp; Post Cut (04/06/08)</text>
+  <text x="824" y="148" font-size="14" font-weight="700" fill="#f5f1e8">AI Score &amp; Foley Layers:</text>
+  <text x="824" y="170" font-size="13.5" fill="#c9c2b6">Suno v4.5/v5/v5.5 · Udio v1.5/v2</text>
+  <text x="824" y="204" font-size="14" font-weight="700" fill="#f5f1e8">Locked Character Voice &amp; Acting:</text>
+  <text x="824" y="226" font-size="13.5" fill="#c9c2b6">Physical subtext + Voice lock (100-190 ch)</text>
+  <text x="824" y="260" font-size="14" font-weight="700" fill="#f5f1e8">Final Assembly &amp; LUFS Mastering:</text>
+  <text x="824" y="282" font-size="13.5" fill="#c9c2b6">Editroom 43-Tool MCP / Human NLE</text>
+  <line x1="824" y1="308" x2="1128" y2="308" stroke="#2a241b"/>
+  <text x="824" y="336" font-size="13" fill="#39d98a">11-Q Spotting + Zero Real Composer</text>
+  <text x="824" y="356" font-size="13" fill="#39d98a">Names + Mandatory Silence Spots.</text>
+  <text x="824" y="378" font-size="12.5" fill="#a39e93">Loudness: -14 Web / -16 Mobile / -23</text>
+</svg>

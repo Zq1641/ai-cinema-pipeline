@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+  <rect width="1200" height="500" fill="#0a0a0f"/>
+  <text x="48" y="48" font-size="17" letter-spacing="3.5" fill="#e8b34b" font-weight="700">2-FILE CLEAN DELIVERY · {Project}_AI_Production_Master.xlsx (8 SHEETS · 35 COLS)</text>
+  <text x="48" y="76" font-size="14.5" fill="#a39e93">All scattered JSON/TXT stubs are eliminated. A project delivers strictly 1 Screenplay (.docx) + 1 Unified Master Workbook (.xlsx).</text>
+
+  <!-- Left: 2-File Output Box -->
+  <rect x="48" y="102" width="330" height="360" rx="14" fill="#141310" stroke="#e8b34b" stroke-width="2"/>
+  <text x="72" y="138" font-size="18" font-weight="800" fill="#e8b34b">Project Folder Output</text>
+
+  <rect x="72" y="160" width="282" height="72" rx="10" fill="#0a0a0f" stroke="#e91e63" stroke-width="1.5"/>
+  <text x="90" y="188" font-size="15" font-weight="700" fill="#f5f1e8">1. {Project}_Screenplay.docx</text>
+  <text x="90" y="212" font-size="12.5" fill="#a39e93">Hollywood Courier New · Page Timed</text>
+
+  <rect x="72" y="248" width="282" height="84" rx="10" fill="#0a0a0f" stroke="#39d98a" stroke-width="1.5"/>
+  <text x="90" y="276" font-size="15" font-weight="700" fill="#f5f1e8">2. {Project}_AI_Production</text>
+  <text x="110" y="296" font-size="15" font-weight="700" fill="#f5f1e8">_Master.xlsx</text>
+  <text x="90" y="318" font-size="12.5" fill="#39d98a">8-Sheet 35-Col Single Source of Truth</text>
+
+  <rect x="72" y="348" width="282" height="92" rx="10" fill="#0a0a0f" stroke="#3a3226" stroke-dasharray="5,4"/>
+  <text x="90" y="376" font-size="13.5" font-weight="700" fill="#c9c2b6">Optional Standalone Add-ons:</text>
+  <text x="90" y="398" font-size="12.5" fill="#a39e93">· PROJECT-MEMO.md (only if requested)</text>
+  <text x="90" y="418" font-size="12.5" fill="#a39e93">· previs_SXX.mp4 (on-demand Blender)</text>
+
+  <!-- Right: 8 Sheets Grid -->
+  <g font-size="13">
+    <rect x="404" y="102" width="364" height="80" rx="10" fill="#141310" stroke="#4a90d9" stroke-width="1.5"/>
+    <text x="422" y="128" font-size="14.5" font-weight="700" fill="#4a90d9">Sheet 1 · Shot_Plan_And_Prompts (35 Cols)</text>
+    <text x="422" y="150" fill="#f5f1e8">4-30s timecodes, Incoming/Outgoing continuity,</text>
+    <text x="422" y="168" fill="#a39e93">Acting (33), Raw Video Prompt (34), Blender (35)</text>
+
+    <rect x="788" y="102" width="364" height="80" rx="10" fill="#141310" stroke="#7cb342" stroke-width="1.5"/>
+    <text x="806" y="128" font-size="14.5" font-weight="700" fill="#7cb342">Sheet 2 · Characters_And_T2I</text>
+    <text x="806" y="150" fill="#f5f1e8">@TAG, scars/wardrobe, Acting Master Profile,</text>
+    <text x="806" y="168" fill="#a39e93">Locked Voice Spec &amp; Detailed T2I Prompt (450+ chars)</text>
+
+    <rect x="404" y="196" width="364" height="80" rx="10" fill="#141310" stroke="#7cb342" stroke-width="1.5"/>
+    <text x="422" y="222" font-size="14.5" font-weight="700" fill="#7cb342">Sheet 3 · Locations_And_T2I</text>
+    <text x="422" y="244" fill="#f5f1e8">Time of day, lighting mood, spatial topology,</text>
+    <text x="422" y="262" fill="#a39e93">and ready-to-generate Location T2I Prompt</text>
+
+    <rect x="788" y="196" width="364" height="80" rx="10" fill="#141310" stroke="#7cb342" stroke-width="1.5"/>
+    <text x="806" y="222" font-size="14.5" font-weight="700" fill="#7cb342">Sheet 4 · Props_Vehicles_And_T2I</text>
+    <text x="806" y="244" fill="#f5f1e8">Hand props/vehicles, cross-scene wear evolution,</text>
+    <text x="806" y="262" fill="#a39e93">and multi-angle Asset T2I Prompt</text>
+
+    <rect x="404" y="290" width="364" height="80" rx="10" fill="#141310" stroke="#ab47bc" stroke-width="1.5"/>
+    <text x="422" y="316" font-size="14.5" font-weight="700" fill="#ab47bc">Sheet 5 · Brand_Visuals_And_T2I</text>
+    <text x="422" y="338" fill="#f5f1e8">Logos, signage, typography, packaging rules,</text>
+    <text x="422" y="356" fill="#a39e93">and Brand Asset T2I Prompt</text>
+
+    <rect x="788" y="290" width="364" height="80" rx="10" fill="#141310" stroke="#29b6f6" stroke-width="1.5"/>
+    <text x="806" y="316" font-size="14.5" font-weight="700" fill="#29b6f6">Sheet 6 · Edit_Seams_And_Rhythm</text>
+    <text x="806" y="338" fill="#f5f1e8">Human post-cut specs: cut points, 180 deg axis,</text>
+    <text x="806" y="356" fill="#a39e93">and J-Cut / L-Cut audio offsets (Editroom ready)</text>
+
+    <rect x="404" y="384" width="364" height="80" rx="10" fill="#141310" stroke="#ff7043" stroke-width="1.5"/>
+    <text x="422" y="410" font-size="14.5" font-weight="700" fill="#ff7043">Sheet 7 · Score_And_Audio_Prompts</text>
+    <text x="422" y="432" fill="#f5f1e8">Anti-references, Silence Spots, Foley beds,</text>
+    <text x="422" y="450" fill="#a39e93">and pure instrumental Suno/Udio prompts (0 names)</text>
+
+    <rect x="788" y="384" width="364" height="80" rx="10" fill="#141310" stroke="#e8b34b" stroke-width="1.5"/>
+    <text x="806" y="410" font-size="14.5" font-weight="700" fill="#e8b34b">Sheet 8 · Script_Coverage_Audit</text>
+    <text x="806" y="432" fill="#f5f1e8">Tracks 100% of F001.. story beats and</text>
+    <text x="806" y="450" fill="#a39e93">E001.. empty atmospheric shots from script</text>
+  </g>
+</svg>
