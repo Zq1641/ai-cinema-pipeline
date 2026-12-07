@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate film score briefs and Suno/Udio prompts for budget, instrumental lock, composer-name & Higgsfield safety."""
+"""Validate film score briefs and Suno/Udio prompts for detail floor (unlimited length), instrumental lock, composer-name & Higgsfield safety."""
 
 import argparse
 import importlib.util
@@ -62,8 +62,8 @@ def validate_json_brief(data: dict, platform: str, lang: str) -> dict:
                 f"[{pid}] Prompt contains real composer name(s) {hits}; replace with acoustic descriptors to avoid copyright rejection!"
             )
         bres = budget_mod.evaluate_budget(ptext, platform, lang)
-        if bres["status"] == "FAIL_OVER_CAP":
-            errors.append(f"[{pid}] Prompt exceeds character hard cap: {bres['char_count']} > {bres['hard_cap']}")
+        if bres["status"] == "FAIL_BRAND_LEAK":
+            errors.append(f"[{pid}] {bres['advice']}")
         elif bres["status"] != "PASS":
             warnings.append(f"[{pid}] {bres['advice']}")
 
@@ -100,15 +100,17 @@ def validate_md_brief(md_text: str, platform: str, lang: str) -> dict:
         if hits:
             errors.append(f"[Prompt #{idx}] Banned real composer name(s) detected {hits}!")
         bres = budget_mod.evaluate_budget(b, platform, lang)
-        if bres["status"] == "FAIL_OVER_CAP":
-            errors.append(f"[Prompt #{idx}] Exceeds platform hard cap ({bres['char_count']} > {bres['hard_cap']}).")
+        if bres["status"] == "FAIL_BRAND_LEAK":
+            errors.append(f"[Prompt #{idx}] {bres['advice']}")
+        elif bres["status"] != "PASS":
+            warnings.append(f"[Prompt #{idx}] {bres['advice']}")
 
     return {"passed": len(errors) == 0, "prompt_count": len(code_blocks), "errors": errors, "warnings": warnings}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Validate film score briefs and Suno/Udio prompts for copyright safety and character budget compliance."
+        description="Validate film score briefs and Suno/Udio prompts for copyright safety and detail completeness (unlimited length)."
     )
     parser.add_argument("brief", help="Path to Score Brief .json or .md file")
     parser.add_argument("--platform", default="suno", choices=["suno", "suno_compact", "udio"])

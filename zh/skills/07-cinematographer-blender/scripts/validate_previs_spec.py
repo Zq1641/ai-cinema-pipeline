@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Blender 3D Color-Coded Lit EEVEE Previs specification JSON (v3.0)."""
+"""Validate Blender 3D Color-Coded Lit EEVEE Previs specification JSON (v3.1)."""
 
 import argparse
 import json
@@ -111,7 +111,7 @@ def validate_previs(spec: dict, ledger_path: Path | None = None) -> dict:
     engine = str(spec.get("render_engine", "")).strip().upper()
     if engine == "BLENDER_WORKBENCH":
         errors.append(
-            f"[{sid}] v3.0 已禁止使用无光影纯灰 BLENDER_WORKBENCH（极易糊成一片）！请改用 BLENDER_EEVEE 或 BLENDER_EEVEE_NEXT 并布设分色材质与方向光。"
+            f"[{sid}] v3.1 已禁止使用无光影纯灰 BLENDER_WORKBENCH（极易糊成一片）！请改用 BLENDER_EEVEE 或 BLENDER_EEVEE_NEXT 并布设分色材质与方向光。"
         )
     elif engine == "CYCLES":
         warnings.append(f"[{sid}] 检测到慢速渲染器 CYCLES：容易触发 3 分钟超时，强烈建议改用低采样 BLENDER_EEVEE / BLENDER_EEVEE_NEXT。")

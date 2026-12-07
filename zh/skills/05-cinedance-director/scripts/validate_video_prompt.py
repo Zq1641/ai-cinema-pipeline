@@ -71,8 +71,6 @@ def lint_video_prompt(
 
     if budget_res["status"] == "FAIL_BRAND_LEAK":
         errors.append(budget_res["advice"])
-    elif budget_res["status"] == "FAIL_OVER_CAP":
-        errors.append(f"字数超限：{budget_res['char_count']} > 硬上限 {budget_res['hard_cap']}")
     elif budget_res["status"] != "PASS":
         warnings.append(budget_res["advice"])
 
@@ -150,7 +148,7 @@ def lint_video_prompt(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="校验视频生成提示词的字数、结构完整度、去 Higgsfield 净化、封口与预演对齐。")
+    parser = argparse.ArgumentParser(description="校验视频生成提示词的细节下限（不限字数）、结构完整度、去 Higgsfield 净化、封口与预演对齐。")
     parser.add_argument("--platform", required=True)
     parser.add_argument("--lang", default="zh", choices=["zh", "en"])
     parser.add_argument("--file", required=True)
@@ -172,7 +170,7 @@ def main() -> int:
     if args.json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
-        print(f"[{'PASS' if res['passed'] else 'FAIL'}] chars={res['budget']['char_count']}/{res['budget']['hard_cap']}")
+        print(f"[{'PASS' if res['passed'] else 'FAIL'}] chars={res['budget']['char_count']} (不限字数)")
         for e in res["errors"]:
             print("  ERROR:", e)
         for w in res["warnings"]:

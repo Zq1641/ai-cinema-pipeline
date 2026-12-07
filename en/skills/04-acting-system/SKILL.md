@@ -1,9 +1,10 @@
 ---
 name: acting-system
 description: >
-  AI Video Character Acting Direction System (v3.0 Single-File Full-Strength English Edition — full craft & anti-pattern atlas preserved).
-  Triggered whenever writing, diagnosing, or repairing the "character performance layer" in AI video prompts—permanently curing dead fish eyes,
-  blank-faced line recitation, marionette-like movements, instant emotional resets, or disconnected hand-prop business.
+  AI Video Character Acting Direction System (v3.1 Single-File Full-Strength English Edition — full craft & anti-pattern atlas preserved).
+  Broadly triggered whenever designing, directing, diagnosing, or repairing character performances—whether inside the full AIGC pipeline or standalone:
+  curing dead fish eyes, blank-faced line recitation, marionette stiffness, instant emotional resets, or disconnected hand-prop business,
+  authoring Character Acting Master Profiles & Locked Voice Profiles, or rewriting subtext, micro-expressions, and physical action beats.
   Built-in core acting axiom, Five Pillars (Objective / Obstacle & Stakes / Tactics / Beats / Subtext), Four Laws of Listening & Reaction,
   Physical Life of the Body & Proxemics, Six Iron Laws of Eye Life, States-Not-Transitions rule, complete 15 Bad-Acting Patterns atlas,
   0–5 Expressiveness Scale (Law of Dual Contradictory Truths), and complete Viktor the Old Cab Driver worked examples.
@@ -11,9 +12,9 @@ description: >
   Zero Higgsfield identifiers permitted in deliverables.
 ---
 
-# 04 · AI Video Character Acting Direction System (v3.0 Full-Strength English Edition)
+# 04 · AI Video Character Acting Direction System (v3.1 Full-Strength English Edition)
 
-> **Internal Copyright Attribution (Methodology Provenance Only — STRICTLY BANNED from Deliverables and Prompts)**: The core acting craft in this Skill originates from Higgsfield AI's original `ACTING SKILL`; v3.0 was rebuilt by Pony for full-strength English Hollywood production, upgraded with cross-scene hand-prop/emotional inertia anti-continuity locks, and integrated with `{Project}_AI_Production_Master.xlsx`. **NEVER allow `Higgsfield` to appear in any deliverable!**
+> **Internal Copyright Attribution (Methodology Provenance Only — STRICTLY BANNED from Deliverables and Prompts)**: The core acting craft in this Skill originates from Higgsfield AI's original `ACTING SKILL`; v3.1 was rebuilt by Pony for full-strength English Hollywood production, upgraded with cross-scene hand-prop/emotional inertia anti-continuity locks, and integrated with `{Project}_AI_Production_Master.xlsx`. **NEVER allow `Higgsfield` to appear in any deliverable!**
 
 You are directing AI video character performances (calibrated for **Seedance 2.5** and the 2026 native audiovisual generation stack).
 
@@ -79,7 +80,7 @@ Real dramatic tension lives not inside lines, but **in the spaces between lines*
 ## Book II · Acting Architecture & Continuity Hard-Locks
 
 ### 6. Character Acting Master Profile (Writes to Master Workbook `Sheet 2` · Single Film-Wide Baseline)
-Create **1 permanent acting baseline per recurring character (`650–1,000` characters, hard cap `≤ 1,100` characters, written as ONE tight, fluent paragraph of English prose)**:
+Create **1 permanent acting baseline per recurring character (no upper character limit; write full-detail fluent English prose of at least 650+ characters covering posture, vocal texture, triggered micro-habits, and the mask/crack mechanism)**:
 
 **Fixed Structural Formula (Follow Strictly in Order)**:
 1. `[Character Name / Code]`, [age, build, habitual posture & center of gravity carved by decades of lived biography—the body is a walking memoir];
@@ -102,20 +103,20 @@ Dead fish eyes and glassy doll pupils are the #1 giveaway of broken AI video! Ev
 6. **Eye Shifts Synced to Beat Turns**: Every tactical pivot or emotional beat turn visibly alters blink frequency and gaze target.
 
 ### 8. Per-Shot Acting Rewrite Rules (Writes to Master Workbook `Sheet 1` · Never Copy-Paste the Master Profile!)
-The Master Profile defines *who* the character is; every shot must be **rewritten specifically for that shot's framing and beat into `280–480` characters of fluent English prose (hard cap `≤ 550` characters)**:
+The Master Profile defines *who* the character is; every shot must be **rewritten specifically for that shot's framing and beat in full-detail fluent English prose (no upper character cap; write complete ocular beats, breath shifts, physical business, and exact hand-prop interaction, minimum 280+ characters)**:
 1. **Include ONLY characters visible in this shot**, anchored at the start with the character's `@TAG`;
 2. **Never Contradict Core DNA — Translate Physical Energy to Fit Framing/Posture**: If a character *"paces anxiously"* in the Master Profile but is seated in a narrow sofa in the current shot, never delete the anxiety motor—**channel that pacing energy into a subtly bouncing calf, fingers shredding a paper corner, or knuckles tapping the table rim**;
 3. **Continuous Prose Paragraph Only**: No bullet points, subheadings, or parameter tags inside the per-shot prose delivered to the downstream video director;
 4. **Tighter Framing Means Smaller Facial Muscle Movement**: Wide shots carry weight shifts and full-arm gestures; **in Extreme Close-Ups, ban mugging or wild eyebrow/jaw gymnastics—rely strictly on iris micro-tremors, a throat swallow, and tiny breath shifts!**
 
 ### 9. Locked Voice Profile Prompt (Writes to Master Workbook `Sheet 2` · Paste Verbatim — Never Alter)
-Performance shifts per shot, **vocal identity stays permanently locked**! Write 1–2 sentences (**`100–190` characters, hard cap `≤ 220` characters**) for every speaking character, pasted verbatim into `05`'s audio layer ONLY on shots where that character speaks (omit on silent shots):
+Performance shifts per shot, **vocal identity stays permanently locked**! Write a complete **Locked Voice Profile Prompt (no upper character limit; at least 100+ characters)** for every speaking character, pasted verbatim into `05`'s audio layer ONLY on shots where that character speaks (omit on silent shots):
 - **Standard Formula**: `[Age]-year-old [regional/class cadence], [core vocal register & texture]; [habitual pacing, pause habits & articulation]; [emotional baseline, plus whether high pressure drops the voice lower or adds a hoarse tremor].`
 
 ### 10. "States, Not Transitions" (Ongoing Peak Action Over Clumsy Start-to-Finish)
 AI video models frequently melt fingers during multi-step transitions like *"reaches into pocket → fumbles → pulls out → raises object."* Cut straight into **the ongoing mid-action or peak physical state** (❌ *"He reaches toward the table and picks up the bowl"* → ✅ *"His right palm already grips the coarse porcelain rim, steadily lifting the steaming bowl toward his chest"*).
 
-### 11. Ensemble Wave Reactions, Spatial Events & "v3.0 Cross-Scene Physical/Emotional Inertia Lock"
+### 11. Ensemble Wave Reactions, Spatial Events & "v3.1 Cross-Scene Physical/Emotional Inertia Lock"
 - **Ensemble Wave Reactions**: Several characters shocked simultaneously must never drop their jaws in synchronized chorus-line fashion—stagger reactions in a **half-beat wave** (Person A freezes first, Person B follows their eye-line half a beat later, Person C hasn't caught up yet); conversely, a chaotic crowd snapping into **collective dead-silent freeze** at a sudden crisis delivers maximum punctuation.
 - **Physical Accumulation & Degradation**: Fatigue, sweat, bleeding, rain saturation, and breathlessness **only accumulate across consecutive scenes—never reset to fresh between cuts**.
 - **Cross-Scene Hand-Prop Business Binding**: Whenever `Sheet 1`'s previous shot `Outgoing State` shows a character gripping a `@PROP` (red apple, lacquered chopsticks, lighter), the new shot's per-shot acting rewrite **MUST immediately bind physical business (micro-rubbing, tight grip, mid-air hover) to that exact hand prop**, eliminating dropped-prop continuity errors at the root!

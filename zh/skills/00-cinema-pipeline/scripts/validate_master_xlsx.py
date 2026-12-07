@@ -21,6 +21,9 @@ VALID_DIFFICULTIES = {"低", "中", "高"}
 ALLOWED_PLATFORMS = {"SD", "KL", "H3", "MG2", "VEO", "SR2", "RW4"}
 CONTINUOUS_RE = re.compile(r"(连续\s*0?s?|continuous|0s|无缝|即时)", re.I)
 PROP_TAG_RE = re.compile(r"@PROP_[A-Z0-9_]+")
+TAG_RE = re.compile(r"@[A-Z][A-Z0-9_]*")
+SEG_RANGE_RE = re.compile(r"S(\d{2,3})([a-z]?)\s*[-~–—至到]+\s*S(\d{2,3})([a-z]?)", re.I)
+SEG_SINGLE_RE = re.compile(r"\bS(\d{2,3}[a-z]?)\b", re.I)
 LEAKAGE_RE = re.compile(r"(上一场|上一镜|同前|如前所述|承接上镜|第\s*\d+\s*场)")
 BANNED_COMPOSERS = [
     "Hans Zimmer", "John Williams", "Howard Shore", "Danny Elfman",
@@ -34,6 +37,26 @@ BANNED_COMPOSERS = [
 
 def _split_tags(val: str) -> list[str]:
     return [t.strip() for t in re.split(r"[,，\s]+", val) if t.strip().startswith("@")]
+
+
+def _parse_seg_refs(seg_str: str, all_seg_ids: list[str]) -> set[str]:
+    if not seg_str or seg_str.strip().lower() in {"", "[none]", "none", "无", "-"}:
+        return set()
+    if re.search(r"(全片|\ball\b|\bfull\s*film\b)", seg_str, re.I):
+        return set(all_seg_ids)
+    matched: set[str] = set()
+    for m in SEG_RANGE_RE.finditer(seg_str):
+        lo, hi = sorted((int(m.group(1)), int(m.group(3))))
+        for sid in all_seg_ids:
+            sm = re.match(r"^S(\d{2,3})", sid, re.I)
+            if sm and lo <= int(sm.group(1)) <= hi:
+                matched.add(sid)
+    for m in SEG_SINGLE_RE.finditer(seg_str):
+        tok = f"S{m.group(1).upper()}"
+        for sid in all_seg_ids:
+            if sid.upper() == tok:
+                matched.add(sid)
+    return matched
 
 
 def _extract_hand_props_from_text(state_text: str) -> set[str]:
@@ -87,6 +110,8 @@ def validate_master_xlsx(
 
     durations: list[float] = []
     used_tags: set[str] = set()
+    seg_records: list[tuple[str, str, str, str, str]] = []
+    all_seg_ids: list[str] = []
     seg_ids_in_s1: set[str] = set()
     max_cap = 30.0 if allow_30s else 30.0
     prev_outgoing = ""
@@ -106,6 +131,7 @@ def validate_master_xlsx(
 
         seg_id = str(cells[0]).strip()
         seg_ids_in_s1.add(seg_id)
+        all_seg_ids.append(seg_id)
         timecode = str(cells[1]).strip()
         dur_raw = cells[2]
         scene_tag = str(cells[5]).strip()
@@ -118,6 +144,7 @@ def validate_master_xlsx(
         downgrade = str(cells[27]).strip()
         elaboration = str(cells[28]).strip()
         self_check = str(cells[29]).strip()
+        shot_cat = str(cells[31]).strip()
         acting_guide = str(cells[32]).strip()
         video_prompt = str(cells[33]).strip()
         blender_previs = str(cells[34]).strip()
@@ -192,13 +219,13 @@ def validate_master_xlsx(
                     errors.append(f"[{seg_id}] 视频提示词存在上下文泄露禁忌词 '{leak_m.group(0)}'！")
                 if "SD" in platform.upper() and len(video_prompt) < 400:
                     warnings.append(f"[{seg_id}] Seedance 2.5 视频提示词仅 {len(video_prompt)} 字，疑似退化为简化流水账，请对照 05 补齐 10–12 段细节。")
-                elif len(video_prompt) > 2500:
-                    errors.append(f"[{seg_id}] 视频提示词超 Seedance 中文硬上限 ({len(video_prompt)} > 2500)。")
             if acting_guide in {"", "[None]"} and "@HERO" in elem_tags:
                 warnings.append(f"[{seg_id}] 有角色出场但『镜内表演指导』为空。")
 
         used_tags.update(_split_tags(scene_tag))
         used_tags.update(_split_tags(elem_tags))
+        used_tags.update(t for t in TAG_RE.findall(video_prompt) if not t.startswith("@PREVIS_"))
+        seg_records.append((seg_id, scene_tag, elem_tags, shot_cat, video_prompt))
         prev_outgoing = outgoing_state
         prev_sid = seg_id
 
@@ -215,9 +242,14 @@ def validate_master_xlsx(
         if max_ratio >= 0.40:
             errors.append(f"单一时长占比过高：{max_ratio:.1%} >= 40%。")
 
-    # Cross-sheet @TAG orphan & T2I richness checks (Sheets 2-5)
+    # Cross-sheet @TAG orphan, multi-state lineage, top-down @MAP_* floorplan, @ROUTE_* blocking route & T2I checks (Sheets 2-5)
     defined_tags: set[str] = set()
-    t2i_col_map = {1: 7, 2: 5, 3: 4, 4: 3}  # 0-based T2I prompt column in Sheet 2..5
+    parent_map: dict[str, list[str]] = {}
+    map_tags: set[str] = set()
+    route_rows: list[tuple[int, str, str, str]] = []
+    loc_rows: list[tuple[int, str, str]] = []
+    t2i_col_map = {1: 7, 2: 5, 3: 4, 4: 3}      # 0-based T2I prompt column in Sheet 2..5
+    parent_col_map = {1: 11, 2: 8, 3: 7}        # 0-based Parent Asset @TAG column in Sheet 2..4
     for s_idx in range(1, 5):
         ws = wb.worksheets[s_idx]
         for r_idx, row in enumerate(list(ws.iter_rows(values_only=True))[1:], start=2):
@@ -228,15 +260,153 @@ def validate_master_xlsx(
                 continue
             if tag.startswith("@"):
                 defined_tags.add(tag)
+            p_idx = parent_col_map.get(s_idx)
+            parents: list[str] = []
+            if p_idx is not None and len(row) > p_idx and row[p_idx] is not None:
+                p_raw = str(row[p_idx]).strip()
+                if p_raw not in {"", "[None]", "无", "-"}:
+                    parents = [t for t in TAG_RE.findall(p_raw)]
+            if tag.startswith("@"):
+                parent_map[tag] = parents
+            t2i_val = ""
+            t2i_idx = t2i_col_map[s_idx]
+            if len(row) > t2i_idx and row[t2i_idx] is not None:
+                t2i_val = str(row[t2i_idx]).strip()
+            if s_idx == 2:
+                segs_str = str(row[6]).strip() if len(row) > 6 and row[6] is not None else ""
+                if tag.startswith("@MAP_"):
+                    map_tags.add(tag)
+                elif tag.startswith("@ROUTE_"):
+                    route_rows.append((r_idx, tag, t2i_val, segs_str))
+                elif tag.startswith("@LOC_"):
+                    loc_rows.append((r_idx, tag, t2i_val))
             if stage in {"g3", "g4"} and s_idx in {1, 2, 3}:
-                t2i_idx = t2i_col_map[s_idx]
-                t2i_val = str(row[t2i_idx] or "").strip() if len(row) > t2i_idx else ""
                 if t2i_val in {"", "[None]"} or len(t2i_val) < 80:
                     errors.append(
                         f"Sheet{s_idx+1} R{r_idx} ({tag}) 的『通用高细节文生图提示词』缺失或过短（当前 {len(t2i_val)} 字，要求 ≥80 字）。"
                     )
 
-    orphan_defined = defined_tags - used_tags
+    # Validate parent_tag links (no dangling refs, no cycles)
+    for tag, plist in parent_map.items():
+        for ptag in plist:
+            if ptag not in defined_tags:
+                errors.append(f"资产 {tag} 的『依赖基准TAG』引用了未定义资产 {ptag}！")
+            if ptag == tag:
+                errors.append(f"资产 {tag} 的『依赖基准TAG』禁止自引用。")
+
+    visit_state: dict[str, int] = {}  # 0=unvisited, 1=visiting, 2=done
+
+    def _has_cycle(node: str) -> bool:
+        st = visit_state.get(node, 0)
+        if st == 1:
+            return True
+        if st == 2:
+            return False
+        visit_state[node] = 1
+        for ptag in parent_map.get(node, []):
+            if ptag in defined_tags and _has_cycle(ptag):
+                return True
+        visit_state[node] = 2
+        return False
+
+    for tag in sorted(defined_tags):
+        if visit_state.get(tag, 0) == 0 and _has_cycle(tag):
+            errors.append(f"资产依赖链存在循环引用，请检查涉及 {tag} 的『依赖基准TAG』。")
+
+    # Mandatory top-down vertical floorplan (@MAP_*) & per-scene protagonist route (@ROUTE_*) coverage
+    def _resolve_map_ancestors(start_tag: str) -> set[str]:
+        found: set[str] = set()
+        seen: set[str] = set()
+        q = [start_tag]
+        while q:
+            cur = q.pop(0)
+            if cur in seen:
+                continue
+            seen.add(cur)
+            for ptag in parent_map.get(cur, []):
+                if ptag in map_tags:
+                    found.add(ptag)
+                if ptag in defined_tags:
+                    q.append(ptag)
+        return found
+
+    loc_to_maps: dict[str, set[str]] = {}
+    if loc_rows:
+        if not map_tags:
+            errors.append(
+                "Sheet3 存在场景资产(@LOC_*)但缺少强制『垂直俯视图(场景道具位置指示图)』@MAP_* 资产行！请为每个独立物理场景规划对应的 @MAP_<LOC> 俯视图。"
+            )
+        for r_idx, loc_tag, loc_t2i in loc_rows:
+            linked_maps = _resolve_map_ancestors(loc_tag)
+            loc_to_maps[loc_tag] = linked_maps
+            if map_tags and not linked_maps:
+                errors.append(
+                    f"Sheet3 R{r_idx} 场景 {loc_tag} 未在『依赖基准TAG』中绑定所属场景的垂直俯视图 @MAP_*（多场景需各自对应专属 @MAP_<LOC>）！"
+                )
+            elif stage in {"g3", "g4"} and linked_maps and not any(m in loc_t2i for m in linked_maps):
+                errors.append(
+                    f"Sheet3 R{r_idx} 场景 {loc_tag} 的文生图提示词未引用其空间俯视基准 {sorted(linked_maps)}！"
+                )
+
+    has_characters = any(t.startswith(("@HERO", "@CHAR_")) for t in defined_tags) or any(
+        re.search(r"@(HERO|CHAR_)[A-Z0-9_]*", elem_tags + " " + vp)
+        for _, _, elem_tags, _, vp in seg_records
+    )
+    route_to_maps: dict[str, set[str]] = {}
+    route_to_segs: dict[str, set[str]] = {}
+    if loc_rows and has_characters:
+        if not route_rows:
+            errors.append(
+                "Sheet3 存在场景(@LOC_*)与角色资产但缺少强制『分场主角动线图(角色动线与道具互动路线图)』@ROUTE_* 资产行！请为每场戏规划 @ROUTE_<场次_场景>。"
+            )
+    for r_idx, route_tag, route_t2i, route_segs in route_rows:
+        linked_maps = _resolve_map_ancestors(route_tag)
+        route_to_maps[route_tag] = linked_maps
+        parsed_segs = _parse_seg_refs(route_segs, all_seg_ids)
+        route_to_segs[route_tag] = parsed_segs
+        if map_tags and not linked_maps:
+            errors.append(
+                f"Sheet3 R{r_idx} 主角动线图 {route_tag} 未在『依赖基准TAG』中绑定所属场景的垂直俯视图 @MAP_*！"
+            )
+        elif stage in {"g3", "g4"} and linked_maps and not any(m in route_t2i for m in linked_maps):
+            errors.append(
+                f"Sheet3 R{r_idx} 主角动线图 {route_tag} 的文生图提示词未引用其空间俯视基准 {sorted(linked_maps)}！"
+            )
+        if stage in {"g2", "g3"} and (parsed_segs & seg_ids_in_s1):
+            used_tags.add(route_tag)
+
+    # Propagate usage upward through parent_tag lineage so floorplans & base parents aren't flagged as orphans
+    expanded_used = set(used_tags)
+    stack = list(used_tags)
+    while stack:
+        curr = stack.pop()
+        for ptag in parent_map.get(curr, []):
+            if ptag not in expanded_used:
+                expanded_used.add(ptag)
+                stack.append(ptag)
+
+    if stage == "g4" and (loc_to_maps or route_rows):
+        for seg_id, scene_tag, elem_tags, shot_cat, video_prompt in seg_records:
+            if video_prompt in {"", "[None]", "[待填]"}:
+                continue
+            active_locs = [t for t in _split_tags(scene_tag) + _split_tags(elem_tags) if t in loc_to_maps and loc_to_maps[t]]
+            needed_maps = {m for lt in active_locs for m in loc_to_maps[lt]}
+            if needed_maps and not any(m in video_prompt for m in needed_maps):
+                errors.append(
+                    f"[{seg_id}] 视频生成提示词未绑定当前场景的垂直俯视图参考 {sorted(needed_maps)}（空间站位与道具陈设必须严格遵循俯视指示图）！"
+                )
+            if route_rows:
+                has_char = bool(re.search(r"@(HERO|CHAR_)[A-Z0-9_]*", elem_tags + " " + video_prompt))
+                explicit_routes = {rt for rt, segs in route_to_segs.items() if seg_id in segs}
+                fallback_routes = {rt for rt, maps in route_to_maps.items() if maps & needed_maps}
+                is_pure_empty = (not has_char) and any(k in shot_cat.lower() for k in ("空镜", "留白", "empty", "atmosphere", "pillow"))
+                needed_routes = explicit_routes if explicit_routes else (fallback_routes if has_char else set())
+                if needed_routes and not is_pure_empty and not any(rt in video_prompt for rt in needed_routes):
+                    errors.append(
+                        f"[{seg_id}] 视频生成提示词未引用当前场次的主角动线图 {sorted(needed_routes)}（角色运动轨迹与道具互动路线必须严格参考动线图）！"
+                    )
+
+    orphan_defined = defined_tags - expanded_used
     orphan_used = used_tags - defined_tags
     if orphan_defined:
         errors.append(f"资产表中存在未在 Sheet1 使用的孤立 @TAG: {sorted(orphan_defined)}")

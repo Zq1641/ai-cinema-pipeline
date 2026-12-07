@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check AI generation prompt character budgets against 2026 limits and block Higgsfield product leaks."""
+"""Check AI generation prompt detail floor (unrestricted max length) and block Higgsfield product leaks."""
 
 import argparse
 import json
@@ -26,47 +26,47 @@ BAKED_TRANSITION_RE = re.compile(
     re.I,
 )
 
-# Budgets: (optimal_min, optimal_max, hard_cap) in characters
+# Detail floors: (optimal_min, optimal_max=None, hard_cap=None) — unrestricted upper character length
 BUDGETS = {
     "zh": {
-        "seedance2.5": (900, 1800, 2500),
-        "magi2": (900, 1900, 2600),
-        "kling4": (500, 900, 1300),
-        "minimax_h3": (450, 850, 1200),
-        "veo3.1": (350, 650, 900),
-        "sora2": (350, 650, 900),
-        "runway4.5": (150, 400, 600),
-        "seedream5.5": (250, 550, 800),
-        "nbp": (250, 550, 800),
-        "midjourney": (200, 550, 800),
-        "gpt_image_2.6": (180, 450, 650),
-        "flux2": (250, 550, 800),
-        "suno": (90, 240, 450),
-        "suno_compact": (50, 95, 120),
-        "udio": (90, 240, 400),
-        "acting_master": (220, 320, 380),
-        "acting_scene": (90, 160, 200),
-        "acting_voice": (35, 65, 80),
+        "seedance2.5": (900, None, None),
+        "magi2": (900, None, None),
+        "kling4": (500, None, None),
+        "minimax_h3": (450, None, None),
+        "veo3.1": (350, None, None),
+        "sora2": (350, None, None),
+        "runway4.5": (150, None, None),
+        "seedream5.5": (250, None, None),
+        "nbp": (250, None, None),
+        "midjourney": (200, None, None),
+        "gpt_image_2.6": (180, None, None),
+        "flux2": (250, None, None),
+        "suno": (90, None, None),
+        "suno_compact": (50, None, None),
+        "udio": (90, None, None),
+        "acting_master": (220, None, None),
+        "acting_scene": (90, None, None),
+        "acting_voice": (35, None, None),
     },
     "en": {
-        "seedance2.5": (1500, 2800, 3500),
-        "magi2": (1500, 2900, 3800),
-        "kling4": (900, 1600, 2100),
-        "minimax_h3": (900, 1500, 2000),
-        "veo3.1": (600, 1100, 1400),
-        "sora2": (600, 1100, 1400),
-        "runway4.5": (300, 700, 950),
-        "seedream5.5": (450, 1100, 1500),
-        "nbp": (450, 1100, 1500),
-        "midjourney": (350, 1000, 1400),
-        "gpt_image_2.6": (350, 900, 1200),
-        "flux2": (450, 1000, 1400),
-        "suno": (180, 450, 900),
-        "suno_compact": (100, 175, 195),
-        "udio": (180, 450, 800),
-        "acting_master": (650, 1000, 1100),
-        "acting_scene": (280, 480, 550),
-        "acting_voice": (100, 190, 220),
+        "seedance2.5": (1500, None, None),
+        "magi2": (1500, None, None),
+        "kling4": (900, None, None),
+        "minimax_h3": (900, None, None),
+        "veo3.1": (600, None, None),
+        "sora2": (600, None, None),
+        "runway4.5": (300, None, None),
+        "seedream5.5": (450, None, None),
+        "nbp": (450, None, None),
+        "midjourney": (350, None, None),
+        "gpt_image_2.6": (350, None, None),
+        "flux2": (450, None, None),
+        "suno": (180, None, None),
+        "suno_compact": (100, None, None),
+        "udio": (180, None, None),
+        "acting_master": (650, None, None),
+        "acting_scene": (280, None, None),
+        "acting_voice": (100, None, None),
     },
 }
 
@@ -95,23 +95,12 @@ def evaluate_budget(text: str, platform: str, lang: str = "zh") -> dict:
     if brand_leaks:
         status = "FAIL_BRAND_LEAK"
         advice = f"检测到严禁在交付物中出现的 Higgsfield 平台标识 {brand_leaks}，请立即清除！"
-    elif char_count > hard_cap:
-        status = "FAIL_OVER_CAP"
-        over_by = char_count - hard_cap
-        advice = (
-            f"超出硬上限 {over_by} 字符！请执行 4 级无损压缩（1删空洞形容词 → 2静态外貌退还参考图 → "
-            f"3浓缩连续动作句式 → 4死守 @TAG/首帧/手部道具/FOV/光影五项底线）。"
-        )
-    elif char_count > opt_max:
-        status = "WARN_OVER_OPTIMAL"
-        over_by = char_count - opt_max
-        advice = f"未超硬上限，但高于甜点区间 {over_by} 字符，建议微调修饰语防止后半段注意力稀释。"
     elif char_count < opt_min:
         status = "WARN_UNDER_OPTIMAL"
-        advice = f"低于推荐甜点下限（{opt_min} 字符），请核查是否偷懒砍掉了空间细节、眼神微动或光影物理锁。"
+        advice = f"低于推荐细节下限（{opt_min} 字符），请核查是否偷懒砍掉了运镜调度、表演微动、道具细节或光影物理锁。"
     else:
         status = "PASS"
-        advice = "字符数处于最佳满血甜点区间，且零禁词泄漏。"
+        advice = "字符数已满足完整细节基准（不设上限），且零禁词泄漏。"
 
     return {
         "platform": platform,
@@ -127,7 +116,7 @@ def evaluate_budget(text: str, platform: str, lang: str = "zh") -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="校验提示词字数甜点区间、硬上限与去 Higgsfield 净化合规。")
+    parser = argparse.ArgumentParser(description="校验提示词细节下限（不限字数上限）与去 Higgsfield 净化合规。")
     parser.add_argument("--platform", required=True, choices=sorted(BUDGETS["zh"].keys()))
     parser.add_argument("--lang", default="zh", choices=["zh", "en"])
     group = parser.add_mutually_exclusive_group(required=True)
@@ -144,7 +133,7 @@ def main() -> int:
     else:
         print(
             f"[{res['status']}] {res['platform']} ({res['lang']}) | chars={res['char_count']} "
-            f"| optimal={res['optimal_range']} | hard_cap={res['hard_cap']}"
+            f"| min_floor={res['optimal_range'][0]} | hard_cap=不限字数"
         )
         print(f"Advice: {res['advice']}")
 

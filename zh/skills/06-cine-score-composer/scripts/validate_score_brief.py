@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate film score briefs and Suno/Udio prompts for budget, instrumental lock, composer-name & Higgsfield safety."""
+"""Validate film score briefs and Suno/Udio prompts for detail floor (unlimited length), instrumental lock, composer-name & Higgsfield safety."""
 
 import argparse
 import importlib.util
@@ -62,8 +62,8 @@ def validate_json_brief(data: dict, platform: str, lang: str) -> dict:
         if hits:
             errors.append(f"[{pid}] 提示词内含真实作曲家姓名 {hits}，请用声学特征替代以防版权拦截！")
         bres = budget_mod.evaluate_budget(ptext, platform, lang)
-        if bres["status"] == "FAIL_OVER_CAP":
-            errors.append(f"[{pid}] 提示词超字数上限: {bres['char_count']} > {bres['hard_cap']}")
+        if bres["status"] == "FAIL_BRAND_LEAK":
+            errors.append(f"[{pid}] {bres['advice']}")
         elif bres["status"] != "PASS":
             warnings.append(f"[{pid}] {bres['advice']}")
 
@@ -100,14 +100,16 @@ def validate_md_brief(md_text: str, platform: str, lang: str) -> dict:
         if hits:
             errors.append(f"[Prompt #{idx}] 检测到禁用的真实作曲家姓名 {hits}！")
         bres = budget_mod.evaluate_budget(b, platform, lang)
-        if bres["status"] == "FAIL_OVER_CAP":
-            errors.append(f"[Prompt #{idx}] 超过平台上限 ({bres['char_count']} > {bres['hard_cap']})。")
+        if bres["status"] == "FAIL_BRAND_LEAK":
+            errors.append(f"[Prompt #{idx}] {bres['advice']}")
+        elif bres["status"] != "PASS":
+            warnings.append(f"[Prompt #{idx}] {bres['advice']}")
 
     return {"passed": len(errors) == 0, "prompt_count": len(code_blocks), "errors": errors, "warnings": warnings}
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="校验影视配乐 Brief 及 Suno/Udio 提示词版权安全与字数合规性。")
+    parser = argparse.ArgumentParser(description="校验影视配乐 Brief 及 Suno/Udio 提示词版权安全与细节完整度（不限字数）。")
     parser.add_argument("brief", help="Score Brief 的 .json 或 .md 文件路径")
     parser.add_argument("--platform", default="suno", choices=["suno", "suno_compact", "udio"])
     parser.add_argument("--lang", default="zh", choices=["zh", "en"])

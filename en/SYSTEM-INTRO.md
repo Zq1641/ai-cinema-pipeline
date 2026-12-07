@@ -1,10 +1,10 @@
-# System Design Philosophy & Engineering Iron Laws (v3.0)
+# System Design Philosophy & Engineering Iron Laws (v3.1)
 
 ## 1. Why "Front-Office Chief Director + Single-File Execution Skills"?
 
-Large language models suffer from two chronic failure modes in complex, long-context, multi-stage workflows: **skipping external reference directories** and **running ahead past user sign-off**. v3.0 physically seals off both escape routes:
+Large language models suffer from two chronic failure modes in complex, long-context, multi-stage workflows: **skipping external reference directories** and **running ahead past user sign-off**. v3.1 physically seals off both escape routes:
 
-- **Execution Layer (`00`–`08`) Fully Inlined in Single Files**: The moment any execution Skill is invoked, 100% of its rules, parameters, bans, examples, and structural templates are loaded straight into active context—no "let me check another folder later."
+- **Execution Layer (`00`–`09`) Fully Inlined in Single Files**: The moment any execution Skill is invoked, 100% of its rules, parameters, bans, examples, and structural templates are loaded straight into active context—no "let me check another folder later."
 - **Front-Office Hub (`chief-director`) Exclusively Holds the 10-Volume Local KB with Mandatory Read-Evidence Lock**: Whenever any stage touches Hollywood screenwriting craft, editing psychology, camera blocking, or film scoring theory, the Chief Director MUST `read_file` the corresponding volume on the spot and cite concrete technical grounds to the user—never winging it off generic LLM memory.
 
 ---
@@ -16,9 +16,10 @@ AI is NOT a "black box" that secretly renders an entire movie behind the directo
 - **G0 Greenlight & Tone Lock**: Lock core premise, target runtime, visual palette, and creative constraints (if decision tracking is needed, create a standalone `PROJECT-MEMO.md` only when requested by the user).
 - **G1 Screenplay Lock**: Zero shot breakdown is permitted until `{Project}_Screenplay.docx` is explicitly approved by the user.
 - **G2 Sequence Breakdown & Environmental Shot Protection**: The user must approve segment durations and narrative beats—supporting **`4–30s` flexible planning** (including `8–20s` cohesive multi-shot groups for efficiency and `15–30s` choreographed one-take money shots)—while explicitly protecting `E001…` atmospheric/environmental shots before locking Sheet 1's skeleton and Sheet 8's coverage audit.
-- **G3 Asset T2I & Acting Profiles**: Ensure every asset in Sheet 2–5 has a standalone, reusable, high-detail text-to-image prompt, and lock character voice prompts and observable acting traits.
+- **G3 Top-Down Floorplans, Blocking Route Maps & Multi-State Assets**: Plan a mandatory `@MAP_<LOC>` vertical floorplan per physical scene AND a per-scene `@ROUTE_<SCENE_LOC>` protagonist blocking & prop interaction route map (I2I-linked to `@MAP_<LOC>`), split every character/prop/location evolution state with `Parent Asset @TAG`, and lock uncapped high-detail T2I/I2I prompts and acting voices.
 - **On-Demand Blender Previs Gate**: Triggered selectively for `15–30s` FPV drone fly-throughs, Steadicam scene-morphing long takes, or intricate blocking; strictly requires **high-contrast color-coded materials + real directional lighting + `BLENDER_EEVEE` / `BLENDER_EEVEE_NEXT`**. After rendering, the Chief Director must personally inspect extracted frames via `read_file` before locking the corresponding V2V video prompt.
-- **G4 Pure Raw Footage Master Delivery**: Pass every static check in `validate_master_xlsx.py --stage g4`, guaranteeing all AI video prompts contain **zero fades, zero dissolves, and zero black-screen fade-ins/outs**, delivering two pristine files (`.docx` + `.xlsx`) and leaving editorial transitions and pacing craft to the human editor.
+- **G4 Pure Raw Footage Master Delivery**: Pass every static check in `validate_master_xlsx.py --stage g4` (including `@MAP_*` floorplans, `@ROUTE_*` blocking route citations, and multi-state lineage), guaranteeing zero fades/dissolves/black frames and delivering two pristine files (`.docx` + `.xlsx`).
+- **G4.5 On-Demand Infinite Canvas Auto-Build Gate**: Proactively ask whether to sync to an AI platform / infinite canvas (e.g., LibTV Desktop MCP); if approved, `09-canvas-orchestrator` deploys 1:1 non-overlapping audio/image/video nodes, prompts, and reference edges.
 - **Post-Generation Editroom Inquiry Gate**: Only after the user has generated all AI video and audio assets does the pipeline ask whether they want automated assembly and mixing via Editroom.
 
 ---

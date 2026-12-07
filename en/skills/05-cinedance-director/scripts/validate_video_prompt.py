@@ -69,8 +69,6 @@ def lint_video_prompt(
 
     if budget_res["status"] == "FAIL_BRAND_LEAK":
         errors.append(budget_res["advice"])
-    elif budget_res["status"] == "FAIL_OVER_CAP":
-        errors.append(f"Over character limit: {budget_res['char_count']} > hard cap {budget_res['hard_cap']}")
     elif budget_res["status"] != "PASS":
         warnings.append(budget_res["advice"])
 
@@ -173,7 +171,7 @@ def lint_video_prompt(
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Lint video generation prompts for character budget, structural completeness, "
+        description="Lint video generation prompts for detail floor (unlimited length), structural completeness, "
         "Higgsfield sanitization, self-contained sealing, and Blender previs alignment."
     )
     parser.add_argument("--platform", required=True)
@@ -197,7 +195,7 @@ def main() -> int:
     if args.json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
-        print(f"[{'PASS' if res['passed'] else 'FAIL'}] chars={res['budget']['char_count']}/{res['budget']['hard_cap']}")
+        print(f"[{'PASS' if res['passed'] else 'FAIL'}] chars={res['budget']['char_count']} (unlimited)")
         for e in res["errors"]:
             print("  ERROR:", e)
         for w in res["warnings"]:

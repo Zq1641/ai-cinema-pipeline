@@ -30,15 +30,17 @@ SHEET1_HEADERS = [
 
 SHEET2_HEADERS = [
     "@TAG", "名称", "年龄", "外貌关键词", "详细外貌与伤痕描述", "角色表演总档(04)", "锁定音色提示词(04)",
-    "通用高细节文生图提示词(03)", "出现段落", "情绪弧线",
+    "通用高细节文生图提示词(03)", "出现段落", "情绪弧线", "状态阶段/资产形态", "依赖基准TAG(图生图连线)",
 ]
 
 SHEET3_HEADERS = [
     "@TAG", "地点", "时间", "光影基调", "详细空间描述", "通用高细节文生图提示词(03)", "出现段落",
+    "状态阶段/资产形态", "依赖基准TAG(图生图连线)",
 ]
 
 SHEET4_HEADERS = [
     "@TAG", "名称", "类别", "外观与跨场状态演变", "通用高细节文生图提示词(03)", "出现段落",
+    "状态阶段/资产形态", "依赖基准TAG(图生图连线)",
 ]
 
 SHEET5_HEADERS = [
@@ -93,13 +95,23 @@ def _auto_widths(ws, max_w: int = 56) -> None:
         ws.column_dimensions[col_letter].width = min(max(longest + 4, 12), max_w)
 
 
-def _row_from_item(item: object, keys: list[str], allow_nl_indices: set[int] | None = None) -> list:
+def _row_from_item(
+    item: object,
+    keys: list[str],
+    allow_nl_indices: set[int] | None = None,
+    defaults: dict[str, str] | None = None,
+) -> list:
     allow_nl = allow_nl_indices or set()
+    dmap = defaults or {}
     if isinstance(item, list):
-        return [_clean_cell(v, "[None]", strip_newlines=(idx not in allow_nl)) for idx, v in enumerate(item)]
+        vals = [_clean_cell(v, "[None]", strip_newlines=(idx not in allow_nl)) for idx, v in enumerate(item)]
+        while len(vals) < len(keys):
+            k = keys[len(vals)]
+            vals.append(dmap.get(k, "[None]"))
+        return vals
     if isinstance(item, dict):
         return [
-            _clean_cell(item.get(k, "[None]"), "[None]", strip_newlines=(idx not in allow_nl))
+            _clean_cell(item.get(k, dmap.get(k, "[None]")), "[None]", strip_newlines=(idx not in allow_nl))
             for idx, k in enumerate(keys)
         ]
     raise TypeError("Row item must be list or dict.")
@@ -132,45 +144,53 @@ def build_master_xlsx(data: dict, output_path: Path) -> None:
     _style_header(ws1, 1, len(SHEET1_HEADERS))
     _auto_widths(ws1)
 
+    asset_defaults = {"state_stage": "基准态", "parent_tag": "[None]"}
     sheet_specs = [
         (
             1, "characters", SHEET2_HEADERS,
-            ["tag", "name", "age", "keywords", "detailed_description", "acting_master", "locked_voice", "t2i_prompt", "segments", "emotional_arc"],
+            ["tag", "name", "age", "keywords", "detailed_description", "acting_master", "locked_voice", "t2i_prompt", "segments", "emotional_arc", "state_stage", "parent_tag"],
             {5, 7},
+            asset_defaults,
         ),
         (
             2, "scenes", SHEET3_HEADERS,
-            ["tag", "location", "time", "lighting", "detailed_description", "t2i_prompt", "segments"],
+            ["tag", "location", "time", "lighting", "detailed_description", "t2i_prompt", "segments", "state_stage", "parent_tag"],
             {5},
+            asset_defaults,
         ),
         (
             3, "props", SHEET4_HEADERS,
-            ["tag", "name", "category", "detailed_description", "t2i_prompt", "segments"],
+            ["tag", "name", "category", "detailed_description", "t2i_prompt", "segments", "state_stage", "parent_tag"],
             {4},
+            asset_defaults,
         ),
         (
             4, "brand_elements", SHEET5_HEADERS,
             ["tag", "element", "spec", "t2i_prompt", "segments"],
             {3},
+            None,
         ),
         (
             5, "transitions", SHEET6_HEADERS,
             ["seam_id", "pair", "cut_type", "prev_end", "next_first", "cut_point", "axis", "audio_transition", "editor_notes"],
             set(),
+            None,
         ),
         (
             6, "score_plan", SHEET7_HEADERS,
             ["section", "time_range", "intensity", "anti_ref_and_direction", "silence_spot", "foley_design", "music_prompt"],
             {6},
+            None,
         ),
         (
             7, "coverage_audit", SHEET8_HEADERS,
             ["element_id", "category", "script_excerpt", "segment_ids", "status", "director_notes"],
             set(),
+            None,
         ),
     ]
 
-    for idx, data_key, headers, dict_keys, nl_cols in sheet_specs:
+    for idx, data_key, headers, dict_keys, nl_cols, defaults in sheet_specs:
         ws = wb.create_sheet(title=SHEET_NAMES[idx])
         ws.append(headers)
         ws.freeze_panes = "A2"
@@ -179,7 +199,7 @@ def build_master_xlsx(data: dict, output_path: Path) -> None:
             ws.append(["[None]"] * len(headers))
         else:
             for item in rows:
-                r = _row_from_item(item, dict_keys, allow_nl_indices=nl_cols)
+                r = _row_from_item(item, dict_keys, allow_nl_indices=nl_cols, defaults=defaults)
                 if len(r) != len(headers):
                     raise ValueError(f"{SHEET_NAMES[idx]} 行列数为 {len(r)}，期望 {len(headers)}。")
                 ws.append(r)

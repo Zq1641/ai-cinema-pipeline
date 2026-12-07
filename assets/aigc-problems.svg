@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
   <rect width="1200" height="540" fill="#0a0a0f"/>
-  <text x="48" y="52" font-size="17" letter-spacing="3.5" fill="#e8b34b" font-weight="700">WHAT AIGC FILMMAKING BREAKS ON · AND HOW v3.0 FIXES IT BY ENGINEERING</text>
-  <text x="48" y="82" font-size="15" fill="#a39e93">Prompt templates alone generate pretty clips that cannot cut together. v3.0 turns fragile generation into an enforceable studio pipeline.</text>
+  <text x="48" y="52" font-size="17" letter-spacing="3.5" fill="#e8b34b" font-weight="700">WHAT AIGC FILMMAKING BREAKS ON · AND HOW v3.1 FIXES IT BY ENGINEERING</text>
+  <text x="48" y="82" font-size="15" fill="#a39e93">Prompt templates alone generate pretty clips that cannot cut together. v3.1 turns fragile generation into an enforceable studio pipeline.</text>
 
   <!-- Card 1 -->
   <rect x="48" y="108" width="352" height="190" rx="12" fill="#141310" stroke="#3a3226" stroke-width="1.5"/>
@@ -9,7 +9,7 @@
   <text x="68" y="164" font-size="13.5" fill="#a39e93">Hero holds a prop in Shot A, enters Shot B</text>
   <text x="68" y="182" font-size="13.5" fill="#a39e93">empty-handed with dry clothes and new lighting.</text>
   <line x1="68" y1="202" x2="380" y2="202" stroke="#2a241b"/>
-  <text x="68" y="226" font-size="13.5" font-weight="700" fill="#39d98a">v3.0 Fix: Incoming/Outgoing Lock + Lint</text>
+  <text x="68" y="226" font-size="13.5" font-weight="700" fill="#39d98a">v3.1 Fix: Incoming/Outgoing + @ROUTE_*</text>
   <text x="68" y="248" font-size="13" fill="#f5f1e8">Sheet 1 Cols 14-15 track 6-dim continuity states.</text>
   <text x="68" y="268" font-size="13" fill="#f5f1e8">Validator hard-blocks DROPPED_PROP leaks.</text>
 
@@ -19,7 +19,7 @@
   <text x="444" y="164" font-size="13.5" fill="#a39e93">Modular sub-files get ignored under long</text>
   <text x="444" y="182" font-size="13.5" fill="#a39e93">context, collapsing prompts into amateur stubs.</text>
   <line x1="444" y1="202" x2="756" y2="202" stroke="#2a241b"/>
-  <text x="444" y="226" font-size="13.5" font-weight="700" fill="#39d98a">v3.0 Fix: Single-File 00-08 + KB Evidence</text>
+  <text x="444" y="226" font-size="13.5" font-weight="700" fill="#39d98a">v3.1 Fix: Single-File 00-09 + KB Evidence</text>
   <text x="444" y="248" font-size="13" fill="#f5f1e8">100% craft rules inlined per Skill (0 subfolders).</text>
   <text x="444" y="268" font-size="13" fill="#f5f1e8">Chief Director must cite Vol.01-10 at every gate.</text>
 
@@ -29,7 +29,7 @@
   <text x="820" y="164" font-size="13.5" fill="#a39e93">Agents rush the entire pipeline unapproved and</text>
   <text x="820" y="182" font-size="13.5" fill="#a39e93">strip out script atmosphere &amp; breathing shots.</text>
   <line x1="820" y1="202" x2="1132" y2="202" stroke="#2a241b"/>
-  <text x="820" y="226" font-size="13.5" font-weight="700" fill="#39d98a">v3.0 Fix: G0-G8 Gates + E001 Audit</text>
+  <text x="820" y="226" font-size="13.5" font-weight="700" fill="#39d98a">v3.1 Fix: G0-G8 Gates + E001 Audit</text>
   <text x="820" y="248" font-size="13" fill="#f5f1e8">Mandatory human sign-off pauses between stages.</text>
   <text x="820" y="268" font-size="13" fill="#f5f1e8">Sheet 8 protects every F story &amp; E empty beat.</text>
 
@@ -39,7 +39,7 @@
   <text x="68" y="376" font-size="13.5" fill="#a39e93">Forcing tiny 2s clips breaks flow; blind text</text>
   <text x="68" y="394" font-size="13.5" fill="#a39e93">prompts drift on complex FPV / Steadicam paths.</text>
   <line x1="68" y1="414" x2="380" y2="414" stroke="#2a241b"/>
-  <text x="68" y="438" font-size="13.5" font-weight="700" fill="#39d98a">v3.0 Fix: 4-30s Planning + Lit EEVEE V2V</text>
+  <text x="68" y="438" font-size="13.5" font-weight="700" fill="#39d98a">v3.1 Fix: 4-30s Planning + Lit EEVEE V2V</text>
   <text x="68" y="460" font-size="13" fill="#f5f1e8">8-20s fluent multi-shot blocks &amp; 20-30s oners.</text>
   <text x="68" y="480" font-size="13" fill="#f5f1e8">Color-coded lit Blender EEVEE previs locks FOV.</text>
 
@@ -49,7 +49,7 @@
   <text x="444" y="376" font-size="13.5" fill="#a39e93">Models burn sloppy fades, dissolves, and black</text>
   <text x="444" y="394" font-size="13.5" fill="#a39e93">ins/outs into raw clips, ruining editorial timing.</text>
   <line x1="444" y1="414" x2="756" y2="414" stroke="#2a241b"/>
-  <text x="444" y="438" font-size="13.5" font-weight="700" fill="#39d98a">v3.0 Fix: Pure Raw Footage Enforcement</text>
+  <text x="444" y="438" font-size="13.5" font-weight="700" fill="#39d98a">v3.1 Fix: Pure Raw Footage Enforcement</text>
   <text x="444" y="460" font-size="13" fill="#f5f1e8">Hard validator block on fade/dissolve/dipToBlack.</text>
   <text x="444" y="480" font-size="13" fill="#f5f1e8">All pacing transitions stay under human control.</text>
 
@@ -59,7 +59,7 @@
   <text x="820" y="376" font-size="13.5" fill="#a39e93">Plastic beauty fill, motionless faces, bloated</text>
   <text x="820" y="394" font-size="13.5" fill="#a39e93">word counts, and banned composer names in Suno.</text>
   <line x1="820" y1="414" x2="1132" y2="414" stroke="#2a241b"/>
-  <text x="820" y="438" font-size="13.5" font-weight="700" fill="#39d98a">v3.0 Fix: Craft Locks + 2-File Simplicity</text>
+  <text x="820" y="438" font-size="13.5" font-weight="700" fill="#39d98a">v3.1 Fix: Craft Locks + 2-File Simplicity</text>
   <text x="820" y="460" font-size="13" fill="#f5f1e8">Acting micro-states, FOV locks, safe score table.</text>
   <text x="820" y="480" font-size="13" fill="#f5f1e8">No bloated files: just .docx + 8-Sheet .xlsx.</text>
 </svg>

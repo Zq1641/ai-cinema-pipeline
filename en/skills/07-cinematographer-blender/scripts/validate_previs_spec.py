@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Blender 3D Color-Coded Lit EEVEE Previs specification JSON (v3.0)."""
+"""Validate Blender 3D Color-Coded Lit EEVEE Previs specification JSON (v3.1)."""
 
 import argparse
 import json
@@ -115,7 +115,7 @@ def validate_previs(spec: dict, ledger_path: Path | None = None) -> dict:
     engine = str(spec.get("render_engine", "")).strip().upper()
     if engine == "BLENDER_WORKBENCH":
         errors.append(
-            f"[{sid}] v3.0 forbids unlit gray BLENDER_WORKBENCH (renders wash out into unreadable mush)! "
+            f"[{sid}] v3.1 forbids unlit gray BLENDER_WORKBENCH (renders wash out into unreadable mush)! "
             "Switch to BLENDER_EEVEE or BLENDER_EEVEE_NEXT with high-contrast color-coded materials and directional lighting."
         )
     elif engine == "CYCLES":

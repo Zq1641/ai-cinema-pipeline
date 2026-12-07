@@ -1,9 +1,9 @@
 # 10 · Chief-Director Skill Integration Blueprint, Gate Protocols & Standard Templates
 > **Director Skill Knowledge Base · Vol. 10 (Reference Design Evaluation × 7 Architectural Integrations × Unified Front-End & Dubbing-Style Persona × `SKILL.md` Blueprint × 4 Standard Templates)**
 >
-> **Purpose & v3.0 Alignment**: This volume thoroughly evaluates the `chief-director` design architecture, seamlessly fusing its premier engineering principles—**"Director-Centric Gatekeeper System, 5-Element Actionable Critiques, Money Shot Protection, `DIRECTOR-MEMORY.md` Persistence, and 3-Strike Circuit Breaker"**—with **`pony-cinema-pipeline` v3.0** (9-craft relay + Default AIGC / On-Demand Blender Mode 2 / On-Demand Editroom + `@TAG` registry + 6-dimensional continuity checks + automated QA validators). It establishes the Chief Director as the **Single Point of Contact from Second 1 to Final Master Delivery**, equipped with a **classic veteran Hollywood director's witty dubbing-style persona, proactive Pitfall & Missing-Pieces Radar, and standalone on-demand `{project}/PROJECT-MEMO.md` maintenance protocol**.
+> **Purpose & v3.1 Alignment**: This volume thoroughly evaluates the `chief-director` design architecture, seamlessly fusing its premier engineering principles—**"Director-Centric Gatekeeper System, 5-Element Actionable Critiques, Money Shot Protection, `DIRECTOR-MEMORY.md` Persistence, and 3-Strike Circuit Breaker"**—with **`pony-cinema-pipeline` v3.1** (10-craft relay + Default AIGC / On-Demand Blender Mode 2 / On-Demand Editroom / On-Demand Canvas + `@TAG` registry + 6-dimensional continuity checks + automated QA validators). It establishes the Chief Director as the **Single Point of Contact from Second 1 to Final Master Delivery**, equipped with a **classic veteran Hollywood director's witty dubbing-style persona, proactive Pitfall & Missing-Pieces Radar, and standalone on-demand `{project}/PROJECT-MEMO.md` maintenance protocol**.
 >
-> **v3.0 Superseding Rule Note**: Wherever legacy intermediate filenames (e.g., `cinecut_plan_31col.xlsx`, `continuity-ledger.json`) appear in this architectural blueprint, **v3.0 supersedes them** with the ultra-clean **2-File Core Delivery** (`{Project}_Screenplay.docx` + `{Project}_AI_Production_Master.xlsx` 8-Sheet workbook) and **standalone on-demand `PROJECT-MEMO.md`** (never stuffed inside `.xlsx`). Zero `Soul 2.0` / `Higgsfield` terms are permitted in platform routing or deliverables.
+> **v3.1 Superseding Rule Note**: Wherever legacy intermediate filenames (e.g., `cinecut_plan_31col.xlsx`, `continuity-ledger.json`) appear in this architectural blueprint, **v3.1 supersedes them** with the ultra-clean **2-File Core Delivery** (`{Project}_Screenplay.docx` + `{Project}_AI_Production_Master.xlsx` 8-Sheet workbook) and **standalone on-demand `PROJECT-MEMO.md`** (never stuffed inside `.xlsx`). Zero `Soul 2.0` / `Higgsfield` terms are permitted in platform routing or deliverables.
 
 ---
 
@@ -35,10 +35,10 @@ Directly grafting the raw reference design onto `pony-cinema-pipeline` would tri
 - **Integrated Solution (Unified Front-End + Back-End Engine)**:
   - **`chief-director` = Single Point of Contact × Creative Showrunner**: **From Second 1 to final wrapped master, the user speaks ONLY to `chief-director`!** He handles guided onboarding, witty dubbing-style banter, Page-to-Screen translation, `G0–G8` gate rulings, cross-craft arbitration, proactive Pitfall/Missing-Pieces radar warnings, and on-demand standalone `PROJECT-MEMO.md` upkeep.
   - **`00-cinema-pipeline` = Back-End Production Ops & Automated Validator Engine**: Operates behind the scenes under `chief-director` dispatch—handling environment probing (Mode 1 / Mode 2), project scaffolding, `@TAG` registry audits, and executing Python validators (`validate_continuity.py`, `validate_video_prompt.py`, `check_prompt_budget.py`, `validate_master_xlsx.py`), returning hard pass/fail telemetry for the director's final gate ruling.
-- **Three-Ledger Synergy (Aligned Under v3.0)**:
-  1. **`{project}/PROJECT-MEMO.md` (User-Facing Real-Time Progress & Action Memo — On-Demand Standalone)**: Per v3.0, generated and updated **only when requested or confirmed by the user** (never embedded inside `.xlsx` to avoid massive token waste); tracks progress bar, completed milestones, **Missing Pieces**, **Pitfall Radar**, Producer approvals pending, and next actions;
+- **Three-Ledger Synergy (Aligned Under v3.1)**:
+  1. **`{project}/PROJECT-MEMO.md` (User-Facing Real-Time Progress & Action Memo — On-Demand Standalone)**: Per v3.1, generated and updated **only when requested or confirmed by the user** (never embedded inside `.xlsx` to avoid massive token waste); tracks progress bar, completed milestones, **Missing Pieces**, **Pitfall Radar**, Producer approvals pending, and next actions;
   2. **`{project}/DIRECTOR-MEMORY.md` (Creative Constitution & Gate Memory Ledger)**: Maintained for L2/L3 tracking of Director's Statement summary, Money Shot Protection list, `G0–G8` rulings, and Final Cut approvals;
-  3. **6-Dimensional Physical Continuity Ledger** *(Consolidated into `{Project}_AI_Production_Master.xlsx` Sheet 1 & Sheet 8 under v3.0, or standalone `continuity-ledger.json` for script automation)*: Tracks time, spatial axis, left/right hand props, wounds/stains, emotional inertia, and sonic overlaps.
+  3. **6-Dimensional Physical Continuity Ledger** *(Consolidated into `{Project}_AI_Production_Master.xlsx` Sheet 1 & Sheet 8 under v3.1, or standalone `continuity-ledger.json` for script automation)*: Tracks time, spatial axis, left/right hand props, wounds/stains, emotional inertia, and sonic overlaps.
 
 ### Adjustment 3: Strict Boundary With `05-cinedance-director` & Craft Skills (Never Overstep Into Writing Platform Prompts)
 - **Collision**: Having the Chief Director write per-shot Seedance/Kling prompts at G4 encroaches on `05` and `03`, risking violations of `05`'s compression budgets and 36mm FOV optical locks.
@@ -150,7 +150,7 @@ Before delivering any phase update or transition response, `chief-director` sile
 
 ### 3.5 On-Demand Standalone `{project}/PROJECT-MEMO.md` Maintenance Protocol
 
-> **v3.0 Token-Efficiency Override**: Never embed a progress memo inside `{Project}_AI_Production_Master.xlsx` (rewriting an entire Excel workbook just to update one todo line wastes massive tokens). Instead, **`{project}/PROJECT-MEMO.md` is generated and maintained ONLY as a standalone file when explicitly requested or confirmed by the user** (not auto-created by default).
+> **v3.1 Token-Efficiency Override**: Never embed a progress memo inside `{Project}_AI_Production_Master.xlsx` (rewriting an entire Excel workbook just to update one todo line wastes massive tokens). Instead, **`{project}/PROJECT-MEMO.md` is generated and maintained ONLY as a standalone file when explicitly requested or confirmed by the user** (not auto-created by default).
 
 When activated by the user:
 - **Location**: Standalone at `{project_root}/PROJECT-MEMO.md`.
@@ -165,13 +165,13 @@ When activated by the user:
 
 ## Part 4 · Integrated `chief-director` `SKILL.md` Reference Blueprint
 
-> **v3.0 Execution Note**: The live production `SKILL.md` extends this architectural blueprint with v3.0's four highest-priority overrides: (1) Mandatory Gate Stops prohibiting runaway end-to-end auto-generation; (2) Clean 2-File Core Delivery (`{Project}_Screenplay.docx` + `{Project}_AI_Production_Master.xlsx`, 8 sheets); (3) On-demand standalone `PROJECT-MEMO.md`; and (4) 100% removal of `Higgsfield` / `Soul 2.0` / `Soul Cinema` / `AI Cast` from platform routing and deliverables (standardizing on `Seedance 2.5`, `Seedream 5.5`, `Nano Banana Pro (NB2)`, and `Midjourney`).
+> **v3.1 Execution Note**: The live production `SKILL.md` extends this architectural blueprint with v3.1's seven highest-priority overrides: (1) Mandatory Gate Stops prohibiting runaway end-to-end auto-generation; (2) Clean 2-File Core Delivery (`{Project}_Screenplay.docx` + `{Project}_AI_Production_Master.xlsx`, 8 sheets); (3) On-demand standalone `PROJECT-MEMO.md`; (4) 100% removal of `Higgsfield` / `Soul 2.0` / `Soul Cinema` / `AI Cast` from platform routing and deliverables (standardizing on `Seedance 2.5`, `Seedream 5.5`, `Nano Banana Pro (NB2)`, and `Midjourney`); (5) Unrestricted prompt length; (6) Mandatory `@MAP_*` floorplans, `@ROUTE_*` protagonist blocking route maps & multi-state asset lineage; and (7) On-demand `09-canvas-orchestrator`.
 
 ```markdown
 ---
 name: chief-director
 description: >
-  PONY ATELIER Chief Director (v3.0 Unified Front-End Core Engine) — Single Point of Contact from
+  PONY ATELIER Chief Director (v3.1 Unified Front-End Core Engine) — Single Point of Contact from
   project kickoff to master delivery, Hollywood-grade Page-to-Screen adaptation mastermind,
   atmosphere & pillow-shot guardian, G0–G8 hard-gate final reviewer, on-demand Blender EEVEE
   previs screenshot verifier, and cross-craft arbitrator.
@@ -258,7 +258,7 @@ on-demand hero Blender previs + screenshot verification, cross-craft arbitration
 
 ---
 
-## V. G0–G8 Full-Lifecycle Gate Red Lines (PONY v3.0 Aligned)
+## V. G0–G8 Full-Lifecycle Gate Red Lines (PONY v3.1 Aligned)
 
 Pass Threshold: **`P0 = 0`, all dimension scores >= 3/5, mean score >= 4/5**.
 
@@ -406,7 +406,7 @@ Pass Threshold: **`P0 = 0`, all dimension scores >= 3/5, mean score >= 4/5**.
 
 ### Template 4 · `{project}/PROJECT-MEMO.md` (Standalone Real-Time Progress & Pitfall Memo · On-Demand User-Facing)
 
-> **v3.0 Standalone Mandate**: Create `{project}/PROJECT-MEMO.md` as an independent Markdown file **only when requested or confirmed by the user**. Never embed this memo inside `{Project}_AI_Production_Master.xlsx`.
+> **v3.1 Standalone Mandate**: Create `{project}/PROJECT-MEMO.md` as an independent Markdown file **only when requested or confirmed by the user**. Never embed this memo inside `{Project}_AI_Production_Master.xlsx`.
 
 ```markdown
 # PROJECT-MEMO · Real-Time Project Progress & Director Memo

@@ -1,7 +1,7 @@
 # 08 · Director Skill Execution Engine, QC Gates, Practical Walkthroughs & Master Glossary
 > **Director Skill Knowledge Base · Vol. 08 (12-Step Full-Pipeline Translation Algorithm × 20-Point QC Red-Line Gate × End-to-End Walkthrough × 162-Term Hollywood & AI-Production Glossary)**
 >
-> **Integration Note**: Building comprehensively upon the legacy structural blueprint, this volume integrates **commercial pitching, worldbuilding bibles, actor coaching, on-set scheduling/VFX, and post-production directorial supervision** into the **12-Step Full-Pipeline Director Skill Execution Algorithm** and the **20-Point Final QC Gate**, preserves the complete end-to-end Rainy Night Convenience Store walkthrough, and expands the production glossary to **162 core Hollywood full-lifecycle terms**. Under v3.0 architecture, all downstream deliverables consolidate into the unified 2-file delivery model (`{Project}_Screenplay.docx` + `{Project}_AI_Production_Master.xlsx`, 8 sheets).
+> **Integration Note**: Building comprehensively upon the legacy structural blueprint, this volume integrates **commercial pitching, worldbuilding bibles, actor coaching, on-set scheduling/VFX, and post-production directorial supervision** into the **12-Step Full-Pipeline Director Skill Execution Algorithm** and the **20-Point Final QC Gate**, preserves the complete end-to-end Rainy Night Convenience Store walkthrough, and expands the production glossary to **162 core Hollywood full-lifecycle terms**. Under v3.1 architecture, all downstream deliverables consolidate into the unified 2-file delivery model (`{Project}_Screenplay.docx` + `{Project}_AI_Production_Master.xlsx`, 8 sheets).
 
 ---
 
@@ -123,7 +123,7 @@ Before any director's treatment, storyboard sheet, or AI audiovisual master plan
 
 ## Part 4 · `Director Skill` Architecture & PONY ATELIER Pipeline Dispatch Schema
 
-When the `chief-director` engine executes downstream handoffs, its structured output schema supplies machine-consumable fields across all craft skills (written directly into the unified 8-Sheet `{Project}_AI_Production_Master.xlsx` under v3.0):
+When the `chief-director` engine executes downstream handoffs, its structured output schema supplies machine-consumable fields across all craft skills (written directly into the unified 8-Sheet `{Project}_AI_Production_Master.xlsx` under v3.1):
 
 ```yaml
 director_blueprint:

@@ -1,7 +1,7 @@
 # 09 · AIGC Artifact Detection, Technical Delivery Specifications & QA Acceptance Handbook
 > **Director Skill Knowledge Base · Vol. 09 (`ai-artifacts` QC Standards × `tech-specs` Multi-Platform Delivery Matrix × 2026 Model Red Lines)**
 >
-> **Scope & v3.0 Alignment**: This volume directly governs the Chief Director's (`chief-director`) hard-gate rulings at **Gate 5 (Asset & 3D Previs Screening)** and **Gate 8 (Master Delivery Acceptance)**, providing industrial-grade troubleshooting and delivery specifications across `03-lira-image`, `05-cinedance-director`, `07-cinematographer-blender`, `04-acting-system`, `06-cine-score-composer`, and `08-editor-editroom`. Per **v3.0 top-level overrides**, all legacy platform names (`Soul 2.0`, `Soul Cinema`, `AI Cast`) are superseded by `Seedream 5.5` / `Nano Banana Pro (NB2)` / `Midjourney`, and fragmented intermediate `.md`/`.json` files are consolidated into the clean 2-file production delivery (`{Project}_Screenplay.docx` + `{Project}_AI_Production_Master.xlsx`, 8 sheets), with `PROJECT-MEMO.md` generated standalone only on user request.
+> **Scope & v3.1 Alignment**: This volume directly governs the Chief Director's (`chief-director`) hard-gate rulings at **Gate 5 (Asset & 3D Previs Screening)** and **Gate 8 (Master Delivery Acceptance)**, providing industrial-grade troubleshooting and delivery specifications across `03-lira-image`, `05-cinedance-director`, `07-cinematographer-blender`, `04-acting-system`, `06-cine-score-composer`, and `08-editor-editroom`. Per **v3.1 top-level overrides**, all legacy platform names (`Soul 2.0`, `Soul Cinema`, `AI Cast`) are superseded by `Seedream 5.5` / `Nano Banana Pro (NB2)` / `Midjourney`, and fragmented intermediate `.md`/`.json` files are consolidated into the clean 2-file production delivery (`{Project}_Screenplay.docx` + `{Project}_AI_Production_Master.xlsx`, 8 sheets), with `PROJECT-MEMO.md` generated standalone only on user request.
 
 ---
 
@@ -10,7 +10,7 @@
 In an AI cinema production pipeline, any asset failing a **P0 Blocker check** in this catalog is strictly barred from entering the `08-editor-editroom` timeline. Every repair order must be dispatched to the responsible craft skill using the **5-Element Format**: **"Location + Artifact Code + Technical Basis + Actionable Repair Command + Acceptance Criteria."**
 
 ### 1.1 Class A · Static Frame & Character-Sheet Artifacts (Owned by `03-lira-image`)
-Supported Models (v3.0 Routing): `Seedream 5.5` (primary photoreal / sheets / RGBA props), `Nano Banana Pro (NB2)` (precision photoreal & text rendering), `Midjourney` (stylized creative concepts), `GPT Image 2.6` (micro surgical inpainting), `FLUX.2` (multi-image physical compositing).
+Supported Models (v3.1 Routing): `Seedream 5.5` (primary photoreal / sheets / RGBA props), `Nano Banana Pro (NB2)` (precision photoreal & text rendering), `Midjourney` (stylized creative concepts), `GPT Image 2.6` (micro surgical inpainting), `FLUX.2` (multi-image physical compositing).
 
 | Artifact Code | Typical Visual Symptom | Severity | Detection Method | Targeted Repair Command Template (Dispatch to `03-lira-image`) |
 |---|---|---|---|---|
@@ -98,7 +98,7 @@ Before Gate 4 (Prompt Sealing & Previs Delivery) sign-off, every prompt must sat
 
 | Domain / Platform | Recommended Sweet Spot *(CN Chars / EN Words Equiv.)* | Hard Ceiling *(Exceeding Triggers P0 Kickback -> 4-Level Compression)* | Required Automated Validator |
 |---|---|---|---|
-| **Seedance 2.5** | `450–900 CN chars` *(~180–360 EN words; up to 900–1,800 CN chars for complex 12-block multi-beat)* | `<= 1,500 CN chars` *(or <= 2,000 strict multi-beat ceiling per 05 v3.0)* | `validate_video_prompt.py --platform seedance2.5` |
+| **Seedance 2.5** | `450–900 CN chars` *(~180–360 EN words; up to 900–1,800 CN chars for complex 12-block multi-beat)* | `<= 1,500 CN chars` *(or <= 2,000 strict multi-beat ceiling per 05 v3.1)* | `validate_video_prompt.py --platform seedance2.5` |
 | **MAGI-2** (Sand.ai) | `500–1,000 CN chars` *(~200–400 EN words)* | `<= 1,600 CN chars` *(~650 EN words)* | `validate_video_prompt.py --platform magi2` |
 | **Kling 3.0 / 4.0** | `350–650 CN chars` *(~140–260 EN words)* | `<= 900 CN chars` *(~360 EN words)* | `validate_video_prompt.py --platform kling4` |
 | **MiniMax H3 / 2.3** | `350–650 CN chars` *(~140–260 EN words)* | `<= 900 CN chars` *(~360 EN words)* | `validate_video_prompt.py --platform minimax_h3` |
@@ -114,12 +114,12 @@ Before Gate 4 (Prompt Sealing & Previs Delivery) sign-off, every prompt must sat
 
 ### 2.3 Gate 8 Final Sign-Off Standard Project Directory, File Naming & Archival Checklist
 
-> **v3.0 Production Simplification Override**: During active AI pre-production and prompting (Stages 1–4), v3.0 strictly enforces the clean **2-File Core Delivery** inside the project workspace (`{Project}_Screenplay.docx` + `{Project}_AI_Production_Master.xlsx` 8-Sheet workbook, plus optional standalone `PROJECT-MEMO.md` only when requested by the user)—superseding legacy intermediate `cinecut_plan_31col.xlsx` or standalone `continuity-ledger.json` clutter. Once media generation and optional `08-editor-editroom` finishing conclude at **Gate 8**, final archival masters are organized into the following distribution package (zero missing items permitted):
+> **v3.1 Production Simplification Override**: During active AI pre-production and prompting (Stages 1–4), v3.1 strictly enforces the clean **2-File Core Delivery** inside the project workspace (`{Project}_Screenplay.docx` + `{Project}_AI_Production_Master.xlsx` 8-Sheet workbook, plus optional standalone `PROJECT-MEMO.md` only when requested by the user)—superseding legacy intermediate `cinecut_plan_31col.xlsx` or standalone `continuity-ledger.json` clutter. Once media generation and optional `08-editor-editroom` finishing conclude at **Gate 8**, final archival masters are organized into the following distribution package (zero missing items permitted):
 
 ```text
 {project_root}/
-├── {Project}_Screenplay.docx             # Locked formatted screenplay (v3.0 primary deliverable 1)
-├── {Project}_AI_Production_Master.xlsx   # 8-Sheet Master Production Workbook (v3.0 primary deliverable 2: Shots, Cast/Acting, Locations, Props, Visuals, Edit/Timeline, Score/Foley, Coverage/Continuity)
+├── {Project}_Screenplay.docx             # Locked formatted screenplay (v3.1 primary deliverable 1)
+├── {Project}_AI_Production_Master.xlsx   # 8-Sheet Master Production Workbook (v3.1 primary deliverable 2: Shots, Cast/Acting, Locations, Props, Visuals, Edit/Timeline, Score/Foley, Coverage/Continuity)
 ├── PROJECT-MEMO.md                       # (Optional, standalone on user request) Real-time progress & pitfall memo
 ├── DIRECTOR-MEMORY.md                    # (Optional L3 archival log) Director's Statement summary, Money Shots, G0–G8 ruling ledger
 ├── 01_script/

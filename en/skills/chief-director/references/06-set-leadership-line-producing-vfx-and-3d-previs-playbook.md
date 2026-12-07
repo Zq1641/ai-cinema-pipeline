@@ -1,7 +1,7 @@
 # 06 · Set Leadership, Line Producing, VFX Supervision & 3D Previs Playbook
 > **Director Skill Knowledge Base · Vol. 06 (DGA Set Management × Breakdown Scheduling & Crisis Triage × VES VFX Control × Blender Lit Color-Coded EEVEE Previs)**
 >
-> **Integration Note**: This volume supplies the complete Hollywood industrial manual for on-set command, breakdown scheduling, real-time crisis damage control, and VFX / virtual production supervision, while preserving 100% losslessly Chapter 6 of Knowledge Base `01` covering **Blender 3D Previs production specs and Mode 2 (On-Demand Highlight V2V) 4-piece deliverable standards**, aligned with the v3.0 `BLENDER_EEVEE` lit color-coded previs workflow.
+> **Integration Note**: This volume supplies the complete Hollywood industrial manual for on-set command, breakdown scheduling, real-time crisis damage control, and VFX / virtual production supervision, while preserving 100% losslessly Chapter 6 of Knowledge Base `01` covering **Blender 3D Previs production specs and Mode 2 (On-Demand Highlight V2V) 4-piece deliverable standards**, aligned with the v3.1 `BLENDER_EEVEE` lit color-coded previs workflow.
 
 ---
 
@@ -73,9 +73,9 @@ Per *The VES Handbook of Visual Effects*, a director who ignores physical VFX ru
 
 ---
 
-## Part IV · Blender Lit Color-Coded 3D Previs & Mode 2 V2V Toolchain Spec (v3.0)
+## Part IV · Blender Lit Color-Coded 3D Previs & Mode 2 V2V Toolchain Spec (v3.1)
 
-*(Preserves 100% losslessly Chapter 6 of Knowledge Base `01` and the `blenderwright` MCP toolchain, upgraded to v3.0 `BLENDER_EEVEE` lit color-coded previs standards)*
+*(Preserves 100% losslessly Chapter 6 of Knowledge Base `01` and the `blenderwright` MCP toolchain, upgraded to v3.1 `BLENDER_EEVEE` lit color-coded previs standards)*
 
 ## Chapter 6 · Blender 3D Previs Production Specifications
 
@@ -83,7 +83,7 @@ Before invoking video generation foundation models (`Seedance 2.5` / `MAGI-2` / 
 
 ### 6.1 Spatial Scale & Color-Coded Proxy Asset Iron Laws
 - **Real-World Physical Scale (`1 Blender Unit = 1 meter`)**: Character proxy rigs stand uniformly at `1.75 m` tall (shoulder width `0.45 m`, minimal articulated head/torso/limb blocks clearly distinguishing front facing and eyeline direction); tables stand `0.75 m` high; doors measure `0.9 m wide × 2.1 m tall`.
-- **High-Contrast Color-Coded Proxy Materials (v3.0 Lit Previs Standard)**: Walls/floors use matte light-neutral gray (`#B8BCC2`); Lead Character A uses cool slate-blue (`#5B7C99`), Character B uses warm terracotta (`#A67B68`); key hero props use high-visibility solid blocks (e.g., red apple `#B83B3B`) so silhouette, blocking, and spatial separation read unmistakably under directional lighting—never leave an entire scene in flat, unlit gray clay where characters melt into walls.
+- **High-Contrast Color-Coded Proxy Materials (v3.1 Lit Previs Standard)**: Walls/floors use matte light-neutral gray (`#B8BCC2`); Lead Character A uses cool slate-blue (`#5B7C99`), Character B uses warm terracotta (`#A67B68`); key hero props use high-visibility solid blocks (e.g., red apple `#B83B3B`) so silhouette, blocking, and spatial separation read unmistakably under directional lighting—never leave an entire scene in flat, unlit gray clay where characters melt into walls.
 - **Prop Parent-Child Anti-Drop Lock**: Handheld props must be bound to the corresponding character proxy's left/right hand anchor via `parent_objects`, moving rigidly with the character and never detaching unless unparented/keyframed at the exact script-designated drop frame.
 
 ### 6.2 Timeline, Focal Length & Standard `blenderwright` MCP Toolchain
@@ -96,5 +96,5 @@ Before invoking video generation foundation models (`Seedance 2.5` / `MAGI-2` / 
   4. `parent_objects` to bind handheld props; `insert_keyframe` + `set_interpolation` (or `create_curve` + `create_animation_path`) to animate character blocking and camera trajectory
   5. `create_camera` / `set_camera_property(lens, sensor_width)` / `set_active_camera` / `point_camera_at`
   6. `create_light` to add at least 1 clearly angled directional key light (plus optional subtle rim/fill) so proxies cast crisp directional shadows, ground contact occlusion, and readable contrast ratios
-  7. `set_render_engine(engine="BLENDER_EEVEE")` (v3.0 standard lit color-coded previs engine delivering genuine EEVEE shadows, lighting contrast, and spatial clarity—replacing unlit flat viewport clay passes; or `BLENDER_EEVEE_NEXT` on Blender 4.2+) → `set_render_resolution` (matching target aspect ratio, e.g., `1280×720` or `1280×540` `21:9`) → `render_video(container="MPEG4", quality="MEDIUM")` to export `.mp4`.
+  7. `set_render_engine(engine="BLENDER_EEVEE")` (v3.1 standard lit color-coded previs engine delivering genuine EEVEE shadows, lighting contrast, and spatial clarity—replacing unlit flat viewport clay passes; or `BLENDER_EEVEE_NEXT` on Blender 4.2+) → `set_render_resolution` (matching target aspect ratio, e.g., `1280×720` or `1280×540` `21:9`) → `render_video(container="MPEG4", quality="MEDIUM")` to export `.mp4`.
 - **Practical AI Video Platform Delivery (Mode 2 · V2V Four-Piece Deliverable Kit)**: Under Mode 2 (On-Demand Highlight 3D Previs), video generation upgrades from pure T2V/I2V to **Video-to-Video (V2V)**. `05-cinedance-director` must read both `07-cinematographer-blender` control prompts and timing sheets when authoring V2V prompts, ensuring camera motion, focal length, framing, and sub-second beat cuts **follow the 3D previs video 100%**. When generating, the operator must assemble all four items: ① the lit color-coded Blender reference video `previs_SXX.mp4` (motion/camera reference track); ② the V2V prompt aligned 1:1 to the previs framing and timing; ③ `LIRA` static character/environment/prop asset plates; ④ optional SFX, score, or voice reference. State explicitly in the prompt: *"Follow the 3D previs reference video's camera trajectory, spatial depth, lighting direction, and actor beat timing 100%, replacing all proxy geometry surfaces 100% with the static photorealistic reference assets."*

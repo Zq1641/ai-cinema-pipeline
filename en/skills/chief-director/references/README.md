@@ -1,6 +1,6 @@
 # Hollywood Industrial-Grade Director Skill Complete Knowledge Base (PONY ATELIER · 10-Volume Compendium)
 
-> This knowledge base is compiled in accordance with the **Directors Guild of America (DGA) Full-Lifecycle Competency Standards**, **Big Six Hollywood Studio & VES/ASC/ACE/MPSE Production Manuals**, the **`chief-director` Final Gate Protocol**, and the **PONY ATELIER AI Cinema Pipeline v3.0** architecture. It fully integrates cinematography and blocking, editing and post-production, Editroom MCP, script development and page-to-screen translation, full-modality AIGC quality inspection, and standard Chief Director gate templates, serving as the definitive professional knowledge base ready to mount directly as the underlying **`references/`** for the **`chief-director` Skill**.
+> This knowledge base is compiled in accordance with the **Directors Guild of America (DGA) Full-Lifecycle Competency Standards**, **Big Six Hollywood Studio & VES/ASC/ACE/MPSE Production Manuals**, the **`chief-director` Final Gate Protocol**, and the **PONY ATELIER AI Cinema Pipeline v3.1** architecture. It fully integrates cinematography and blocking, editing and post-production, Editroom MCP, script development and page-to-screen translation, full-modality AIGC quality inspection, and standard Chief Director gate templates, serving as the definitive professional knowledge base ready to mount directly as the underlying **`references/`** for the **`chief-director` Skill**.
 
 ---
 
