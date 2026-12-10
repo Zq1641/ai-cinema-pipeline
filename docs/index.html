@@ -168,6 +168,38 @@
     .sec-head p { color: var(--text-soft); margin-top: 10px; max-width: 740px; }
 
     /* Showcase Stage */
+    .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+    .video-card {
+      background: var(--panel); border: 1px solid var(--border-gold);
+      border-radius: var(--radius); padding: 18px; min-width: 0;
+    }
+    .video-card h3 { font-size: 17px; margin-bottom: 6px; color: var(--ivory); }
+    .video-card p { font-size: 13px; color: var(--text-soft); margin-bottom: 12px; }
+    .video-card video {
+      width: 100%; border-radius: 10px; border: 1px solid var(--border);
+      background: #000; display: block;
+    }
+    .poster-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px; margin-bottom: 24px;
+    }
+    .poster-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; min-width: 0;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .poster-card:hover { border-color: var(--border-gold); transform: translateY(-2px); }
+    .poster-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+    .poster-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .poster-body strong { font-size: 15px; color: var(--ivory); }
+    .poster-body span { font-size: 12px; color: var(--muted); }
+    .poster-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+    .poster-links a {
+      font-family: var(--mono); font-size: 11.5px; color: var(--gold);
+      background: var(--panel-2); border: 1px solid var(--border);
+      padding: 4px 8px; border-radius: 7px;
+    }
+    .poster-links a:hover { border-color: var(--gold); }
     .showcase-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; }
     .card {
       background: var(--panel); border: 1px solid var(--border);
@@ -275,7 +307,8 @@
 
     @media (max-width: 900px) {
       .nav-links { display: none; }
-      .showcase-grid, .gate-panel, .grid-3, .faq-grid { grid-template-columns: 1fr; }
+      .video-grid, .showcase-grid, .gate-panel, .grid-3, .faq-grid { grid-template-columns: 1fr; }
+      .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .shot-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -341,16 +374,77 @@
     <section id="showcase">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker" data-i18n="show_kicker">01 · VERIFIED PRODUCTION SHOWCASE</div>
-          <h2 data-i18n="show_title">See What One Prompt Actually Produces</h2>
-          <p data-i18n="show_sub">Real deliverables generated from a single brief ("The Last Vial", 45s neo-noir short) and verified with 0 errors by validate_master_xlsx.py.</p>
+          <div class="sec-kicker" data-i18n="show_kicker">01 · REAL SHIPPED FILMS &amp; VERIFIED SHOWCASE</div>
+          <h2 data-i18n="show_title">Real Films &amp; Production Deliverables</h2>
+          <p data-i18n="show_sub">Watch 4 shipped suspense short films directed end-to-end with this pipeline, inspect side-by-side Blender EEVEE 3D previs to live-action V2V, and download the real .docx screenplays and 8-sheet .xlsx workbooks.</p>
+        </div>
+
+        <div class="video-grid">
+          <div class="video-card">
+            <h3 data-i18n="v1_title">🎬 4-Film Live-Action Showreel (1080p Masters)</h3>
+            <p data-i18n="v1_desc">Excerpts from The Blinking Portrait, Midnight Chopsticks, Elevator Passenger, and Red Light Peephole.</p>
+            <video controls autoplay muted loop playsinline poster="showcase/poster-portrait.jpg" preload="metadata">
+              <source src="showcase/showreel-720p.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-card">
+            <h3 data-i18n="v2_title">🧊 Blender EEVEE 3D Previs ⟶ Live-Action V2V</h3>
+            <p data-i18n="v2_desc">S12 rack-focus &amp; S13 vertical overhead from Midnight Chopsticks: locked 3D blocking before rendering.</p>
+            <video controls autoplay muted loop playsinline poster="showcase/poster-chopsticks.jpg" preload="metadata">
+              <source src="showcase/blender-previs-vs-live.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+
+        <div class="poster-grid">
+          <div class="poster-card">
+            <img src="showcase/poster-portrait.jpg" alt="The Blinking Portrait" />
+            <div class="poster-body">
+              <strong data-i18n="f1_t">The Blinking Portrait (90s)</strong>
+              <span data-i18n="f1_s">4 Blender EEVEE previs shots + macro reflection lock</span>
+              <div class="poster-links">
+                <a href="https://github.com/Zq1641/ai-cinema-pipeline/blob/main/examples/folk-horror-anthology/The_Blinking_Portrait/%E5%85%A8%E5%AE%B6%E7%A6%8F%E7%9A%84%E7%9C%A8%E7%9C%BC_%E5%89%A7%E6%9C%AC.docx" target="_blank" rel="noopener">.docx →</a>
+                <a href="https://github.com/Zq1641/ai-cinema-pipeline/blob/main/examples/folk-horror-anthology/The_Blinking_Portrait/%E5%85%A8%E5%AE%B6%E7%A6%8F%E7%9A%84%E7%9C%A8%E7%9C%BC_AI%E5%88%B6%E7%89%87%E6%80%BB%E8%A1%A8.xlsx" target="_blank" rel="noopener">.xlsx →</a>
+              </div>
+            </div>
+          </div>
+          <div class="poster-card">
+            <img src="showcase/poster-chopsticks.jpg" alt="Midnight Chopsticks" />
+            <div class="poster-body">
+              <strong data-i18n="f2_t">Midnight Chopsticks (60s)</strong>
+              <span data-i18n="f2_s">Rack-focus + overhead Blender previs → V2V</span>
+              <div class="poster-links">
+                <a href="https://github.com/Zq1641/ai-cinema-pipeline/blob/main/examples/folk-horror-anthology/Midnight_Chopsticks/%E5%8F%8D%E6%8F%92%E7%9A%84%E7%AD%B7%E5%AD%90%E4%B8%8E%E7%A9%BA%E7%A2%97_%E5%89%A7%E6%9C%AC.docx" target="_blank" rel="noopener">.docx →</a>
+                <a href="https://github.com/Zq1641/ai-cinema-pipeline/blob/main/examples/folk-horror-anthology/Midnight_Chopsticks/%E5%8F%8D%E6%8F%92%E7%9A%84%E7%AD%B7%E5%AD%90%E4%B8%8E%E7%A9%BA%E7%A2%97_AI%E5%88%B6%E7%89%87%E6%80%BB%E8%A1%A8.xlsx" target="_blank" rel="noopener">.xlsx →</a>
+              </div>
+            </div>
+          </div>
+          <div class="poster-card">
+            <img src="showcase/poster-elevator.jpg" alt="Elevator Passenger" />
+            <div class="poster-body">
+              <strong data-i18n="f3_t">Elevator Passenger (60s)</strong>
+              <span data-i18n="f3_s">Claustrophobic 180° axis &amp; reflection continuity</span>
+              <div class="poster-links">
+                <a href="https://github.com/Zq1641/ai-cinema-pipeline/blob/main/examples/folk-horror-anthology/Elevator_Passenger/%E7%94%B5%E6%A2%AF%E9%87%8C%E7%9A%84%E8%83%8C%E8%BA%AB%E5%AE%A2_%E5%89%A7%E6%9C%AC.docx" target="_blank" rel="noopener">.docx →</a>
+                <a href="https://github.com/Zq1641/ai-cinema-pipeline/blob/main/examples/folk-horror-anthology/Elevator_Passenger/%E7%94%B5%E6%A2%AF%E9%87%8C%E7%9A%84%E8%83%8C%E8%BA%AB%E5%AE%A2_AI%E5%88%B6%E7%89%87%E6%80%BB%E8%A1%A8.xlsx" target="_blank" rel="noopener">.xlsx →</a>
+              </div>
+            </div>
+          </div>
+          <div class="poster-card">
+            <img src="showcase/poster-peephole.jpg" alt="Red Light Peephole" />
+            <div class="poster-body">
+              <strong data-i18n="f4_t">Red Light Peephole (75s)</strong>
+              <span data-i18n="f4_s">Optical peephole framing + sound-driven suspense</span>
+              <div class="poster-links">
+                <a href="https://github.com/Zq1641/ai-cinema-pipeline/blob/main/examples/folk-horror-anthology/Red_Light_Peephole/%E9%97%A8%E7%BC%9D%E9%87%8C%E7%9A%84%E8%A7%86%E7%BA%BF_%E5%89%A7%E6%9C%AC.docx" target="_blank" rel="noopener">.docx →</a>
+                <a href="https://github.com/Zq1641/ai-cinema-pipeline/blob/main/examples/folk-horror-anthology/Red_Light_Peephole/%E9%97%A8%E7%BC%9D%E9%87%8C%E7%9A%84%E8%A7%86%E7%BA%BF_AI%E5%88%B6%E7%89%87%E6%80%BB%E8%A1%A8.xlsx" target="_blank" rel="noopener">.xlsx →</a>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="showcase-grid">
           <div class="card highlight">
-            <!-- REAL_FILM_VIDEO_DROP_IN_SLOT:
-                 Replace or prepend this stage block with your rendered <video controls autoplay muted loop playsinline src="..."></video>
-                 or <img> storyboard frames once uploaded to assets/ or examples/. -->
             <div class="media-slot">
               <div class="media-slot-head">
                 <strong data-i18n="slot_title">Featured Demo: "The Last Vial" (45s Neo-Noir Metro Chase)</strong>
@@ -610,10 +704,18 @@
         stat_2: "Deterministic Python Gates & Exporters",
         stat_3: "All-in-One Production Master .xlsx",
         stat_4: "Pure Raw Footage, Zero Baked Fades",
-        show_kicker: "01 · VERIFIED PRODUCTION SHOWCASE",
-        show_title: "See What One Prompt Actually Produces",
-        show_sub: "Real deliverables generated from a single brief (\"The Last Vial\", 45s neo-noir short) and verified with 0 errors by validate_master_xlsx.py.",
-        slot_title: "Featured Demo: \"The Last Vial\" (45s Neo-Noir Metro Chase)",
+        show_kicker: "01 · REAL SHIPPED FILMS & VERIFIED SHOWCASE",
+        show_title: "Real Films & Production Deliverables",
+        show_sub: "Watch 4 shipped suspense short films directed end-to-end with this pipeline, inspect side-by-side Blender EEVEE 3D previs to live-action V2V, and download the real .docx screenplays and 8-sheet .xlsx workbooks.",
+        v1_title: "🎬 4-Film Live-Action Showreel (1080p Masters)",
+        v1_desc: "Excerpts from The Blinking Portrait, Midnight Chopsticks, Elevator Passenger, and Red Light Peephole.",
+        v2_title: "🧊 Blender EEVEE 3D Previs ⟶ Live-Action V2V",
+        v2_desc: "S12 rack-focus & S13 vertical overhead from Midnight Chopsticks: locked 3D blocking before rendering.",
+        f1_t: "The Blinking Portrait (90s)", f1_s: "4 Blender EEVEE previs shots + macro reflection lock",
+        f2_t: "Midnight Chopsticks (60s)", f2_s: "Rack-focus + overhead Blender previs → V2V",
+        f3_t: "Elevator Passenger (60s)", f3_s: "Claustrophobic 180° axis & reflection continuity",
+        f4_t: "Red Light Peephole (75s)", f4_s: "Optical peephole framing + sound-driven suspense",
+        slot_title: "v3.2 Starter Demo: \"The Last Vial\" (45s Neo-Noir Metro Chase)",
         slot_desc: "Includes protected E001 atmospheric cold-open, 15s Steadicam turnstile one-take with lit BLENDER_EEVEE previs control, continuous @PROP_AMBER_VIAL transfer to chest holster, and 16:9 6-Grid mid-gray character card.",
         s01_lbl: "E001 Empty Rain Stairs",
         s02_lbl: "Kai Entry + Vial",
@@ -697,10 +799,18 @@
         stat_2: "确定性 Python 校验与导出脚本",
         stat_3: "全合一制片总表（仅 2 个交付文件）",
         stat_4: "纯净原生视频，严禁烘焙黑场叠化",
-        show_kicker: "01 · 可验证实战样例展示",
-        show_title: "看一条指令到底能产出什么工程级成果",
-        show_sub: "以下文件由单条创意指令（45 秒雨夜地铁短片《The Last Vial》）直接生成，并通过 validate_master_xlsx.py 0 报错通关。",
-        slot_title: "精选样例：《The Last Vial》（45 秒赛博雨夜地铁追逐）",
+        show_kicker: "01 · 真实成片演示与交付样例",
+        show_title: "看真实成片、3D 预演对照与可下载工程原件",
+        show_sub: "直接观看用本管线全流程产出的 4 部实拍惊悚短片混剪、Blender EEVEE 3D 预演到实拍 V2V 同屏对照，并下载每部戏的完整 .docx 剧本与 8 表 .xlsx 总表。",
+        v1_title: "🎬 4 部实拍成片混剪（1080p 成片节选）",
+        v1_desc: "节选自《全家福的眨眼》《夜归/反插的筷子》《电梯里的背身客》《猫眼/门缝里的视线》。",
+        v2_title: "🧊 Blender EEVEE 3D 预演 ⟶ 实拍 V2V 对照",
+        v2_desc: "《夜归》S12 焦深转移 & S13 垂直俯拍：先用 3D 白模锁死机位与焦距再出 V2V 成片。",
+        f1_t: "《全家福的眨眼》(90s)", f1_s: "含 4 段 Blender EEVEE 预演 + 玻璃反光双层景别",
+        f2_t: "《反插的筷子与空碗》(60s)", f2_s: "S12/S13 焦深转移与俯拍 Blender 预演 → V2V",
+        f3_t: "《电梯里的背身客》(60s)", f3_s: "密闭不锈钢轿厢 180° 轴线与镜面连贯控制",
+        f4_t: "《门缝里的视线》(75s)", f4_s: "猫眼广角畸变构图 + 声画悬疑节奏锁",
+        slot_title: "v3.2 45 秒实测样例：《The Last Vial》（赛博雨夜地铁追逐）",
         slot_desc: "包含受保护的 E001 氛围空镜、带 BLENDER_EEVEE 彩码预演的 15 秒斯坦尼康一镜到底、@PROP_AMBER_VIAL 跨镜入袋交接，以及 16:9 六宫格纯灰棚拍人物卡。",
         s01_lbl: "E001 雨夜空镜",
         s02_lbl: "主角入镜+药剂",

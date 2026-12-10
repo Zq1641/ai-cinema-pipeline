@@ -1,0 +1,908 @@
+{
+  "schema_version": "3.1",
+  "provider": "libtv",
+  "project_name": "半夜洗头与水槽_AI制片总表",
+  "source_xlsx": "/Users/pony/Desktop/恐怖短片/3. 《半夜洗头与水槽》/半夜洗头与水槽_AI制片总表.xlsx",
+  "parity_summary": {
+    "floorplans": 1,
+    "route_maps": 1,
+    "locations": 1,
+    "characters": 1,
+    "props_and_visuals": 6,
+    "audio": 3,
+    "videos": 7,
+    "total_nodes": 20,
+    "total_edges": 54
+  },
+  "creation_order": [
+    "@MAP_BATHROOM",
+    "@HERO_GIRL",
+    "@PROP_BLACKHAIR",
+    "@PROP_TOWEL",
+    "@PROP_FAUCET",
+    "@PROP_MIRROR",
+    "@PROP_FOAM",
+    "@PROP_PALEHAND",
+    "AUD_01",
+    "AUD_02",
+    "AUD_03",
+    "@LOC_BATHROOM",
+    "@ROUTE_SC01_BATHROOM",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07"
+  ],
+  "nodes": [
+    {
+      "node_key": "@LOC_BATHROOM",
+      "source_sheet": "Sheet3",
+      "source_row": 2,
+      "display_name": "场景 · @LOC_BATHROOM · 现代农村老式住宅紧凑卫生间 [基准态]",
+      "node_type": "image",
+      "zone": "zone_b_locations",
+      "state_stage": "基准态",
+      "parent_tags": [
+        "@MAP_BATHROOM"
+      ],
+      "prompt": "严格遵循空间俯视位置指示图 @MAP_BATHROOM 的房间布局、门窗朝向与道具陈设关系，从卫生间北侧门框斜前方略低平视四分之三广角取景，镜头完整纳入纵深不足四平米的现代农村老式卫生间室内，深夜封闭无窗，潮气扑面。前景为门框边缘与地面米黄防滑砖的积水反光，砖缝卡着发丝与皂垢，中景正中为旧白陶瓷洗手池，池沿釉面磨损发黄，裂纹间洇着霉斑与水渍，池内下水口盘踞着一团湿透纠结的黑色长发，发丝间渗着墨色水光，池台右角立着半透明洗发水瓶，镀铬水龙头锈蚀斑驳，出水嘴边缘镀层剥落露出暗褐锈斑，锈水痕沿池沿蜿蜒而下，后景南墙整面悬挂布满细密水珠的大镜面，镜面边缘蒙着厚重水汽，水珠蜿蜒滑落，中央隐约反射变形的顶灯光带，东墙横杆搭着一条发硬泛黄的旧毛巾，毛圈倒伏起球，西墙角蹲便与水桶拖把剪影沉在阴影里。顶灯为头顶裸露冷感节能灯泡，约五千五百色温青绿冷光自上而下直射，在瓷砖釉面、不锈钢龙头与水珠上砸出冷硬高光，墙角沉着化不开的浓黑阴影，空气中悬浮着细密水汽尘埃。全组统一影调为现代高精度大画幅电影摄影机直出质感，大光圈定焦镜头锐利成像，极其克制的极细微噪点，真实有生命力的皮肤肌理与材质磨损，自然中等反差，暗部带一丝冷调潮湿空气感，全画色彩严格按60%阴冷青灰阴影、30%陈旧黄白瓷砖与米灰、10%锈褐与暗红点缀构成，电影实拍剧照质感，纵深空间清晰可读，无人物入画，无景深虚化，细节锐利。",
+      "input_node_keys": [
+        "@MAP_BATHROOM"
+      ],
+      "prompt_tag_refs": {
+        "@MAP_BATHROOM": "@MAP_BATHROOM"
+      },
+      "idempotency_key": "pony:proj-682ac35f:LOC_BATHROOM:a4e7fe66bf",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 0,
+      "y": 460
+    },
+    {
+      "node_key": "@MAP_BATHROOM",
+      "source_sheet": "Sheet3",
+      "source_row": 3,
+      "display_name": "俯视图 · @MAP_BATHROOM · 卫生间垂直俯视图 [基准态]",
+      "node_type": "image",
+      "zone": "zone_a_floorplans",
+      "state_stage": "基准态",
+      "parent_tags": [],
+      "prompt": "正上方九十度绝对垂直正交建筑平面俯视图，空间陈设与道具位置指示图制图风格，展现约二点二乘一点八米矩形紧凑卫生间的完整无透视变形顶视格局，北上南下坐标系，平面构图清晰，所有墙体、门洞朝向、家具边界与关键道具位置百分之百精准可读。北墙中央为向内开启的塑钢门，门外为狭窄走廊，南墙整面为洗手台与镜面区，洗手池位于南墙中段，池下柜门半开，镜面贴南墙横向延展，镀铬龙头朝北，池台右角标注洗发水瓶坐标，池内下水口坐标标注黑色长发团盘踞位置，东墙为花洒与毛巾横杆区，横杆上标注发硬旧毛巾悬挂位置，西墙角为蹲便与水桶拖把区，房间正中为狭窄站立过道，标注女孩俯身站位脚印朝向，顶灯位于天花板正中，光路范围以冷白箭头自顶向下放射指示，洗手池与镜面之间标注现实与镜面反射轴线。写实建筑色彩平面搭配清晰物理材质纹理，线条锐利，全组统一影调为现代高精度大画幅电影摄影机直出质感，大光圈定焦镜头锐利成像，极其克制的极细微噪点，真实有生命力的皮肤肌理与材质磨损，自然中等反差，暗部带一丝冷调潮湿空气感，全画色彩严格按60%阴冷青灰阴影、30%陈旧黄白瓷砖与米灰、10%锈褐与暗红点缀构成中的冷灰与米黄锈褐同样约束制图配色，无人物入画，无透视倾斜，无景深模糊，专供全剧组后续平视场景图、分场动线图与视频空间调度的绝对空间指示基准。",
+      "input_node_keys": [],
+      "prompt_tag_refs": {},
+      "idempotency_key": "pony:proj-682ac35f:MAP_BATHROOM:efcb4d302c",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "node_key": "@ROUTE_SC01_BATHROOM",
+      "source_sheet": "Sheet3",
+      "source_row": 4,
+      "display_name": "动线图 · @ROUTE_SC01_BATHROOM · 分场主角动线图 [基准态]",
+      "node_type": "image",
+      "zone": "zone_a_floorplans",
+      "state_stage": "基准态",
+      "parent_tags": [
+        "@MAP_BATHROOM"
+      ],
+      "prompt": "严格参照空间俯视位置指示图 @MAP_BATHROOM 的正上方九十度垂直正交平面底图绘制第一场深夜洗头戏的主角动线与道具互动路线指示图，图生图百分之百保留底图所有墙体、门洞朝向、家具边界与光路基准零位移，仅在底图上方叠加高对比度清晰的动线与互动路径标注。主角行动动线以醒目亮橙色实线箭头标注并配圈号数字时间顺序，起点为北墙塑钢门内侧脚印，从北向南沿中央过道直行至洗手池前停顿，圈号标注转身面向南墙镜面，俯身靠近池沿，双手前伸至龙头与池内区域，头部埋向池面，随后侧身向东墙横杆探手返回，抬头面向镜面，颈部上仰轨迹以短箭头表示。道具互动路线以高饱和明黄色虚线弧线标注，黑色长发团自池内下水口盘绕状态向指缝缠绕触点延伸出虚线，旧毛巾自东墙横杆经手部转移至头顶包裹路径标注，洗发泡沫自池台右角瓶口至发丝区域标注，惨白浮肿手自池下阴影区向上浮出水面的上浮路径标注。画面角落保留干净简明的双色图例框，标明橙线为主角动线、黄虚线为道具互动路线、序号为时间顺序，线条粗细清晰锐利，矢量化标注直接醒目，制图配色服从全组统一冷灰米黄锈褐约束，无透视畸变，无景深虚化，专门用于锁死下游视频生成的角色运动轨迹与道具交互精确度。",
+      "input_node_keys": [
+        "@MAP_BATHROOM"
+      ],
+      "prompt_tag_refs": {
+        "@MAP_BATHROOM": "@MAP_BATHROOM"
+      },
+      "idempotency_key": "pony:proj-682ac35f:ROUTE_SC01_BATHROOM:70cc922514",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 560,
+      "y": 0
+    },
+    {
+      "node_key": "@HERO_GIRL",
+      "source_sheet": "Sheet2",
+      "source_row": 2,
+      "display_name": "角色 · @HERO_GIRL · 洗头女孩 [基准态]",
+      "node_type": "image",
+      "zone": "zone_c_characters",
+      "state_stage": "基准态",
+      "parent_tags": [],
+      "prompt": "同一位真实东方年轻女性的三张并排棚拍选角定妆摄影照片，平铺在素净中灰色磨砂摄影背景布前，左侧为正面全身站姿照，中间为背面全身站姿照，右侧为肩部以上高清面部特写肖像，三格画面中人物五官骨相、身高比例、发型与服装细节保持百分之百完全一致。人物二十出头，身高约一米六三，偏瘦体态，肩颈线条单薄，锁骨微露，冷白皮肤带着深夜未眠的暗沉与细小毛孔，鼻翼与额头泛着薄汗水光，鹅蛋脸，脸颊略有婴儿肥，眼下有淡淡青黑眼圈，眉形自然浓淡适中，鼻梁挺直，唇色淡而略干，下巴圆润。黑色长发过肩，发量浓密，发丝被水彻底打湿成缕，湿漉漉贴附颈侧、前胸与后背，发尾不断滴水，额前碎发湿贴成绺，睫毛上挂着细小泡沫碎屑。身穿浅灰蓝旧纯棉长袖睡衣睡裤，布料洗过多次发薄起球，领口微微变形洇着一圈水渍深痕，袖口与裤脚沾着洗头溅起的水点，布面褶皱自然，针脚松散，赤脚站立，脚背挂着水珠。左侧人物直立正面面向镜头，双手自然垂放身侧，从头顶到脚底完整入画，中间保持完全相同姿势从正后方拍摄，展现后脑勺湿发分缝、衣领水渍与后背布料贴身褶皱，右侧为平视紧致肩部特写头像，眼神疲惫松散带着警觉微光，嘴唇微抿。单侧大面积柔光箱主光自左前方打亮，阴影自然衰减，皮肤毛孔与布料纤维清晰可辨，全组统一影调为现代高精度大画幅电影摄影机直出质感，大光圈定焦镜头锐利成像，极其克制的极细微噪点，真实有生命力的皮肤肌理与材质磨损，自然中等反差，暗部带一丝冷调潮湿空气感，全画色彩严格按60%阴冷青灰阴影、30%陈旧黄白瓷砖与米灰、10%锈褐与暗红点缀构成，画面洁净无杂物，真实光学成像带着细腻颗粒。",
+      "input_node_keys": [],
+      "prompt_tag_refs": {},
+      "idempotency_key": "pony:proj-682ac35f:HERO_GIRL:1c0f0ffed1",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 0,
+      "y": 920
+    },
+    {
+      "node_key": "@PROP_BLACKHAIR",
+      "source_sheet": "Sheet4",
+      "source_row": 2,
+      "display_name": "道具 · @PROP_BLACKHAIR · 黑色长发团 [基准态]",
+      "node_type": "image",
+      "zone": "zone_d_props_visuals",
+      "state_stage": "基准态",
+      "parent_tags": [],
+      "prompt": "四分之三微俯独立静物实拍照片，一团纠结湿润的黑色长发团静置于中性哑光深灰水泥台面中央，孤立单一主体无杂物遮挡，电影微距摄影质感。发丝为真实亚洲女性发质，粗细不均，长约三十至五十厘米，发色浓黑泛着水光，湿透成缕纠缠打结，纠结中心缠成死结，外围散开数十根凌乱散丝，表面附着细密水珠，水珠折射顶部冷光，缝隙间粘着白色洗发泡沫残留与细小皂垢颗粒，间杂短碎发与灰尘，部分发尾分叉干枯翘起，发根带着洗发水未冲净的湿滑光泽，发团底部洇开一圈深色水渍，台面浅积水倒映着发丝暗影。该资产需兼容跨场状态演变，从干燥蓬松散落态到洗头打湿纠结态，再到堵塞下水口的湿重团块态与缠绕手指的拉丝态，保持发色发质基因一致，仅调整湿度纠结度与泡沫附着量。单侧四十五度冷白定向主光打亮湿发高光与纠结肌理，全组统一影调为现代高精度大画幅电影摄影机直出质感，大光圈定焦镜头锐利成像，极其克制的极细微噪点，真实有生命力的皮肤肌理与材质磨损，自然中等反差，暗部带一丝冷调潮湿空气感，全画色彩严格按60%阴冷青灰阴影、30%陈旧黄白瓷砖与米灰、10%锈褐与暗红点缀构成，画面洁净，细节高度锐利。",
+      "input_node_keys": [],
+      "prompt_tag_refs": {},
+      "idempotency_key": "pony:proj-682ac35f:PROP_BLACKHAIR:9ca4be4f96",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 0,
+      "y": 1380
+    },
+    {
+      "node_key": "@PROP_TOWEL",
+      "source_sheet": "Sheet4",
+      "source_row": 3,
+      "display_name": "道具 · @PROP_TOWEL · 发硬旧毛巾 [基准态]",
+      "node_type": "image",
+      "zone": "zone_d_props_visuals",
+      "state_stage": "基准态",
+      "parent_tags": [],
+      "prompt": "四分之三微俯独立静物实拍照片，一条陈旧褪色的浅米黄纯棉毛巾平整叠放于中性哑光深灰水泥台面，孤立单一主体无遮挡，超清晰物理微距质感。毛巾为老式毛圈布料，多次洗涤后发硬起球，毛圈倒伏稀疏结块，表面布满细小毛球与抽丝，边缘锁边脱线起毛，中部洇着暗黄水渍圈与两三点轻微霉斑，布面褶皱自然，一角下垂露出粗糙反面织纹与稀疏经纬线，纤维在侧光下根根可辨，布面吸附着几根黑色断发与白色泡沫微粒，表面素净空白，没有任何品牌标志或印刷文字。该资产需兼容跨场状态演变，从干燥洁净悬挂态到吸水潮湿下垂态，再到包裹湿发的滴水沉重态与地面揉皱丢弃态，保持底色织法霉斑位置一致，仅调整湿度褶皱形态与水渍深浅。单侧柔和冷白主光勾勒布料肌理与绒毛边缘，接触阴影柔和，全组统一影调为现代高精度大画幅电影摄影机直出质感，大光圈定焦镜头锐利成像，极其克制的极细微噪点，真实有生命力的皮肤肌理与材质磨损，自然中等反差，暗部带一丝冷调潮湿空气感，全画色彩严格按60%阴冷青灰阴影、30%陈旧黄白瓷砖与米灰、10%锈褐与暗红点缀构成，触感粗粝可触。",
+      "input_node_keys": [],
+      "prompt_tag_refs": {},
+      "idempotency_key": "pony:proj-682ac35f:PROP_TOWEL:700bcde47a",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 0,
+      "y": 1840
+    },
+    {
+      "node_key": "@PROP_FAUCET",
+      "source_sheet": "Sheet4",
+      "source_row": 4,
+      "display_name": "道具 · @PROP_FAUCET · 锈蚀水龙头 [基准态]",
+      "node_type": "image",
+      "zone": "zone_d_props_visuals",
+      "state_stage": "基准态",
+      "parent_tags": [],
+      "prompt": "四分之三微俯独立静物实拍照片，一只锈蚀老式镀铬双旋钮洗手池龙头安装于小块旧白陶瓷台面样块上，孤立单一主体，微距实拍质感。龙头主体为黄铜镀铬，出水嘴与双旋钮边缘镀层大面积剥落，露出暗褐锈斑与铜绿，锈斑边缘起皮卷曲，缝隙沉积着黑色水垢与灰白皂垢，旋钮表面布满细密划痕与指纹油光，陶瓷底座接缝处打胶发黄开裂，胶线霉黑，金属表面残留细密水珠，水珠滚落处拖出锈水细痕，出水口内壁附着暗红锈泥。表面素净空白，没有任何品牌标志或印刷文字。该资产需兼容跨场状态演变，从干燥锈斑静置态到滴水挂珠潮湿态，再到全开水流喷溅的动态挂水态与关闭后缓慢渗漏态，保持锈蚀位置纹理一致，仅调整水珠水流存在形态。单侧冷白定向硬光强调金属锈蚀肌理与水珠反光，全组统一影调为现代高精度大画幅电影摄影机直出质感，大光圈定焦镜头锐利成像，极其克制的极细微噪点，真实有生命力的皮肤肌理与材质磨损，自然中等反差，暗部带一丝冷调潮湿空气感，全画色彩严格按60%阴冷青灰阴影、30%陈旧黄白瓷砖与米灰、10%锈褐与暗红点缀构成，旧物包浆真实可触。",
+      "input_node_keys": [],
+      "prompt_tag_refs": {},
+      "idempotency_key": "pony:proj-682ac35f:PROP_FAUCET:da88ba01f0",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 0,
+      "y": 2300
+    },
+    {
+      "node_key": "@PROP_MIRROR",
+      "source_sheet": "Sheet4",
+      "source_row": 5,
+      "display_name": "道具 · @PROP_MIRROR · 带水珠大镜面 [基准态]",
+      "node_type": "image",
+      "zone": "zone_d_props_visuals",
+      "state_stage": "基准态",
+      "parent_tags": [],
+      "prompt": "正面平视独立静物实拍照片，一面长方形带简易银色铝合金框的浴室大镜面垂直立于中灰背景前，孤立单一主体无杂物遮挡，真实光学镜片质感。镜框边角氧化发黑，框面布满细小划痕与水渍斑，镜面玻璃布满大小不均的细密水珠，大水珠顺流淌下拖出蜿蜒水痕，小水珠密如雾点，边缘雾气凝结模糊成乳白圈带，中央区域水珠稍疏隐约反射出变形的青绿顶灯长条光带，镜面下沿水汽最厚近乎不透明，镜面背后边缘有轻微霉边，玻璃夹层带着年代久远的轻微脱银斑点。该资产需兼容跨场状态演变，从干燥洁净清晰态到洗头后水汽密布模糊态，再到水珠汇聚成流的半遮挡态与擦拭后局部清晰条带态，保持镜框尺寸划痕位置一致，仅调整水珠密度雾气范围与反射清晰度。单侧顶部青绿冷感灯光在镜面打出长条高光带与水珠折射亮点，明暗对比强烈，全组统一影调为现代高精度大画幅电影摄影机直出质感，大光圈定焦镜头锐利成像，极其克制的极细微噪点，真实有生命力的皮肤肌理与材质磨损，自然中等反差，暗部带一丝冷调潮湿空气感，全画色彩严格按60%阴冷青灰阴影、30%陈旧黄白瓷砖与米灰、10%锈褐与暗红点缀构成，潮湿雾气仿佛能透出画面。",
+      "input_node_keys": [],
+      "prompt_tag_refs": {},
+      "idempotency_key": "pony:proj-682ac35f:PROP_MIRROR:7637d3a94f",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 0,
+      "y": 2760
+    },
+    {
+      "node_key": "@PROP_FOAM",
+      "source_sheet": "Sheet4",
+      "source_row": 6,
+      "display_name": "道具 · @PROP_FOAM · 洗发泡沫 [基准态]",
+      "node_type": "image",
+      "zone": "zone_d_props_visuals",
+      "state_stage": "基准态",
+      "parent_tags": [],
+      "prompt": "正上方九十度微距俯拍独立静物实拍照片，一堆丰盈白色洗发泡沫堆积于旧白陶瓷洗手池内壁曲面上，孤立单一主体，超清晰微距摄影质感。泡沫为细密绵软质地，大泡套小泡层层堆叠，泡壁薄透反射冷白高光，顶层泡沫圆润饱满，底层被水浸润塌陷，间杂几根黑色断发丝横插其中，部分泡壁破裂露出水膜，泡沫边缘渗出稀薄乳白水流顺着发黄釉面缓慢下滑，池壁釉面发黄带着细小裂纹与灰黄皂垢沉积，水流所过之处留下湿润亮痕。该资产需兼容跨场状态演变，从瓶口挤出浓稠未发泡态到揉搓后丰盈堆积态，再到遇水稀释流淌态与残留薄膜消退态，保持泡沫色泽细腻度基因一致，仅调整体积含水量与断发混入量。单侧冷白柔光打亮泡沫立体体积与透明泡壁，全组统一影调为现代高精度大画幅电影摄影机直出质感，大光圈定焦镜头锐利成像，极其克制的极细微噪点，真实有生命力的皮肤肌理与材质磨损，自然中等反差，暗部带一丝冷调潮湿空气感，全画色彩严格按60%阴冷青灰阴影、30%陈旧黄白瓷砖与米灰、10%锈褐与暗红点缀构成，绵密触感与腥湿气息扑面而来。",
+      "input_node_keys": [],
+      "prompt_tag_refs": {},
+      "idempotency_key": "pony:proj-682ac35f:PROP_FOAM:5a9611747a",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 0,
+      "y": 3220
+    },
+    {
+      "node_key": "@PROP_PALEHAND",
+      "source_sheet": "Sheet4",
+      "source_row": 7,
+      "display_name": "道具 · @PROP_PALEHAND · 惨白浮肿手 [基准态]",
+      "node_type": "image",
+      "zone": "zone_d_props_visuals",
+      "state_stage": "基准态",
+      "parent_tags": [],
+      "prompt": "四分之三微俯独立静物实拍照片，一只惨白浮肿成年女性手部静置于中性哑光深灰水泥台面，孤立单一主体无遮挡，法医级写实微距质感。手背皮肤惨白发青透着水浸后的半透明感，组织水肿饱满，指节纹理被撑开变浅，指甲苍白浑浊带着纵纹与甲缘倒刺，指腹皱缩发白布满泡水细褶，腕部有一圈泡水起皱的细密褶皱，皮肤表面挂着细密水珠与薄水膜，水珠顺指缝滚落，青筋隐现呈暗青色，关节处带着轻微淤紫，指缝间缠着两三根湿黑发丝。该资产需兼容跨场状态演变，从池下阴影浸泡苍白态到扒住池沿用力抠握态，再到缠绕黑发的湿滑抓握态，保持肤色水肿程度与指甲特征一致，仅调整湿度水珠量与抓握弯曲形态。单侧低位冷白硬光勾勒浮肿体积与皮肤水光，接触阴影深重，全组统一影调为现代高精度大画幅电影摄影机直出质感，大光圈定焦镜头锐利成像，极其克制的极细微噪点，真实有生命力的皮肤肌理与材质磨损，自然中等反差，暗部带一丝冷调潮湿空气感，全画色彩严格按60%阴冷青灰阴影、30%陈旧黄白瓷砖与米灰、10%锈褐与暗红点缀构成，死亡气息与寒气直逼镜头。",
+      "input_node_keys": [],
+      "prompt_tag_refs": {},
+      "idempotency_key": "pony:proj-682ac35f:PROP_PALEHAND:70fd5e7fcc",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 0,
+      "y": 3680
+    },
+    {
+      "node_key": "AUD_01",
+      "source_sheet": "Sheet7",
+      "source_row": 2,
+      "display_name": "音频 · AUD_01 · S01-S03",
+      "node_type": "audio",
+      "zone": "zone_e_audio",
+      "state_stage": "纯器乐配乐",
+      "parent_tags": [],
+      "prompt": "暗黑潮湿心理惊悚纯器乐/instrumental，不安日常转异常，65 BPM，A自然小调转弗里吉亚，预置钢琴水滴音型、水琴金属摩擦、颗粒合成大提琴Drone与极轻亚低音脉冲；浴室瓷砖窄混响配近距拾音，稀疏渐强，和声停滞不解决，水声拟音量化入节奏，拒绝管弦齐奏jump-scare撞击与廉价尖叫采样。",
+      "input_node_keys": [],
+      "prompt_tag_refs": {},
+      "idempotency_key": "pony:proj-682ac35f:AUD_01:a3e0e73c9c",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 0,
+      "y": 4140
+    },
+    {
+      "node_key": "AUD_02",
+      "source_sheet": "Sheet7",
+      "source_row": 3,
+      "display_name": "音频 · AUD_02 · S04-S05",
+      "node_type": "audio",
+      "zone": "zone_e_audio",
+      "state_stage": "纯器乐配乐",
+      "parent_tags": [],
+      "prompt": "极简死寂虚假平静纯器乐/instrumental，压抑窒息藏暗流，50 BPM，E弗里吉亚配减七和弦，独奏大提琴近琴马擦弦、钢片琴高频脉冲、18Hz次声波Drone与磁带劣化泛音；极窄干声配长尾闷响混响，动态近乎静止后骤停留白2秒死寂，无人声歌词，反向混响衔接断水耳鸣，拒绝管弦齐奏撞击。",
+      "input_node_keys": [],
+      "prompt_tag_refs": {},
+      "idempotency_key": "pony:proj-682ac35f:AUD_02:8ed38d2750",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 560,
+      "y": 4140
+    },
+    {
+      "node_key": "AUD_03",
+      "source_sheet": "Sheet7",
+      "source_row": 4,
+      "display_name": "音频 · AUD_03 · S06-S07",
+      "node_type": "audio",
+      "zone": "zone_e_audio",
+      "state_stage": "纯器乐配乐",
+      "parent_tags": [],
+      "prompt": "高强度镜面反杀纯器乐/instrumental，生理恐惧失控，118 BPM转自由变速，F洛克里亚配八声音阶音簇，亚低音合成器脉冲、近琴马弦乐刮蹭、水琴嘶鸣与工业金属敲击；贴耳ASMR干声配浴室宽混响，抬头前0.5秒抽空极静后音簇撕裂，无人声歌词，拒绝管弦齐奏jump-scare撞击与廉价尖叫采样。",
+      "input_node_keys": [],
+      "prompt_tag_refs": {},
+      "idempotency_key": "pony:proj-682ac35f:AUD_03:ef969249cb",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 1120,
+      "y": 4140
+    },
+    {
+      "node_key": "S01",
+      "source_sheet": "Sheet1",
+      "source_row": 2,
+      "display_name": "视频 · S01 (6s · 环境空镜)",
+      "node_type": "video",
+      "zone": "zone_f_videos",
+      "state_stage": "环境空镜",
+      "parent_tags": [],
+      "prompt": "【场景概述】深夜不足四平米农村老式紧凑卫生间空镜建立，锈蚀龙头静默，下水口黑发团盘踞，镜面水汽凝结，青绿顶灯统治压抑容器。\n【参考绑定】空间基准严格绑定垂直俯视图@MAP_BATHROOM与场景平视底图@LOC_BATHROOM，道具引用@PROP_MIRROR带水珠大镜面与@PROP_BLACKHAIR湿透黑发团当前静置态，外观材质100%匹配参考图。\n【空间布局与首帧占位】全镜为无人空间空镜，严格保持无人入画。前景为北侧门框边缘与米黄防滑砖积水反光占据画面下沿，砖缝发丝皂垢可辨，中景为旧白陶瓷洗手池居画面正中偏右，池内下水口黑发团盘踞为视觉重心，池台右角半透明洗发水瓶距池沿0.2米内，镀铬龙头朝北出水嘴指向池心，后景为南墙整面大镜面横向延展占据上三分之一，镜面水珠反射变形灯带，东墙横杆旧毛巾垂挂，西墙角蹲便水桶剪影沉入暗部。首帧即完整呈现上述全部陈设坐标，无空镜等待外延。\n【镜头模式与光学FOV】单镜一镜到底6秒，无内部切镜。采用63°对角线中广角人文视角，机位距池心约2.2米，既有室内纵深关联与前景框景张力，又保持瓷砖墙体线条自然无广角边缘拉伸畸变。全程保持近距广角空间张力与全画幅深焦可读性，建筑直线始终平直，严禁中途变为人像长焦虚化。\n【机位与构图运镜】机位齐腰高1.1米，站于水池阴影侧，规避顶灯正面平光。起幅于卫生间北侧门框斜前方，主体卫生间占据画面正中，三分法留出右侧暗部负空间。Truck横移自左向右匀速平移2米，终点落幅于洗手池与镜面同框，拔步式构图完整，下水口黑发团进入焦点中心。焦点全程锁定中景池面，景深深焦前后皆锐，无移焦漂移。\n【分秒动作与表演注魂】0:00-0:06横移推进中无人物动作，仅环境自身呼吸：0:00-0:02门框积水反光滑入画框，顶灯嗡鸣高光扫过瓷砖；0:02-0:04锈蚀龙头锈斑与锈水痕进入近景，水珠挂沿欲滴；0:04-0:06镜面水珠蜿蜒反光与下水口黑发团同步入焦点，发丝缝隙墨色水光微漾。尾帧定格于池镜同框拔步式静止矢量。\n【物理与材质约束】瓷砖釉面发黄裂纹洇霉斑缝隙卡皂垢颗粒真实，锈蚀龙头镀层剥落铜绿起皮，镜面大小水珠顺流淌下拖出蜿蜒水痕，大水珠折射顶灯高光，地面浅积水倒映灯影，随横移产生真实视差位移，无失重漂浮，无穿模。\n【光影曝光优先锁】主光为天花板正中裸露冷感节能灯约5500K青绿冷光自上而下直射，机位处于阴影背光侧。全镜为高光与镜面反光曝光，瓷砖釉面与水珠允许冷硬过曝，墙角与池下深陷浓黑死黑，仅靠侧逆轮廓光勾勒池沿与龙头金属边。严禁正面平光补亮，严禁美颜柔光，严禁提亮暗部死黑。\n【音频分层与台词锁】无对白、无配乐、无字幕。环境底噪为冷感节能灯持续电流嗡鸣打底，远处雨后水滴声稀疏，瓷砖窄空间混响。0:00起温热水流轰鸣以J-Cut提前0.3秒潜入，为下一镜人物登场预告，音量自然下压不抢镜。\n【风格质感与局部防崩】全组统一影调为现代高精度大画幅电影摄影机直出质感，大光圈定焦镜头锐利成像，极其克制的极细微噪点，真实皮肤肌理与材质磨损，自然中等反差，暗部带一丝冷调潮湿空气感，全画色彩严格按60%阴冷青灰阴影、30%陈旧黄白瓷砖与米灰、10%锈褐与暗红点缀构成。画面锐利稳定，真实物理光影与胶片质感，无高频闪烁，无肢体形变，无伪影拖影。严禁额外克隆任何人物路人。全程保持连续真实实拍画面与曝光稳定，仅使用干脆直接画面起止或内部HARD CUT硬切，严禁任何淡入淡出、叠化、黑场、黑场叠化或黑场软叠入画出画等后期转场特效，无字幕。",
+      "input_node_keys": [
+        "@LOC_BATHROOM",
+        "@MAP_BATHROOM",
+        "@PROP_MIRROR",
+        "@PROP_BLACKHAIR",
+        "@ROUTE_SC01_BATHROOM",
+        "AUD_01"
+      ],
+      "prompt_tag_refs": {
+        "@LOC_BATHROOM": "@LOC_BATHROOM",
+        "@MAP_BATHROOM": "@MAP_BATHROOM",
+        "@PROP_MIRROR": "@PROP_MIRROR",
+        "@PROP_BLACKHAIR": "@PROP_BLACKHAIR",
+        "@ROUTE_SC01_BATHROOM": "@ROUTE_SC01_BATHROOM"
+      },
+      "idempotency_key": "pony:proj-682ac35f:S01:4dd687067d",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 2080,
+      "y": 0
+    },
+    {
+      "node_key": "S02",
+      "source_sheet": "Sheet1",
+      "source_row": 3,
+      "display_name": "视频 · S02 (9s · 核心剧情)",
+      "node_type": "video",
+      "zone": "zone_f_videos",
+      "state_stage": "核心剧情",
+      "parent_tags": [],
+      "prompt": "【场景概述】二十出头女孩俯身埋头于洗手池，长发尽数垂入池中，满头白色泡沫堆积，双手插入发间用力揉搓，温热水流砸落轰鸣，水汽糊住镜面下沿。\n【参考绑定】空间基准严格绑定@MAP_BATHROOM与@LOC_BATHROOM，分场运动基准严格引用@ROUTE_SC01_BATHROOM标注的中央过道至洗手池前俯身站位与双手前伸轨迹。人物绑定@HERO_GIRL基准态三视图，外观五官睡衣湿发100%匹配参考图。道具绑定@PROP_FAUCET锈蚀龙头全开态、@PROP_FOAM丰盈堆积态、@PROP_MIRROR水汽渐密态。\n【空间布局与首帧占位】首帧即完整呈现全部主体与手中道具落位，无空镜等待。@HERO_GIRL二十出头偏瘦体态，俯身重心前倾立于洗手池正北0.3米内，躯干微驼朝向南墙镜面，头颅埋向池面，长发垂落池心，双手插入发间。前景为池沿釉面占据下三分之一，锈蚀龙头居右上前景，中景为女孩头肩与揉搓双手占据正中，泡沫高光为中心，后景为南墙大镜面反射俯身剪影，东墙毛巾悬挂未动。左手五指扣住发根，右手指腹贴头皮打圈，泡沫沾满指缝。\n【镜头模式与光学FOV】单镜一镜到底9秒，无内部切镜。采用47°对角线标准人眼视角，机位距主体约3米，无明显透视畸变，人物比例自然，景深适中平衡，背景镜面与瓷砖清晰可读不喧宾夺主，扎实稳重电影构图。全程锁定标准视角，严禁漂移为广角或长焦。\n【机位与构图运镜】机位略低仰视1.05米，站于主体阴影侧，主体占据画面正中偏左三分之一，右侧留镜面暗部负空间。Push-In缓推自中景向中近景推进1.2米，起点纳入俯身剪影与池镜关系，终点落幅于双手揉搓泡沫高光，焦点2.0秒至3.5秒由池沿平滑拉焦至泡沫中心，全程平稳无手持抖动。\n【分秒动作与表演注魂】严格按@ROUTE_SC01_BATHROOM序号轨迹执行俯身揉搓。0:00-0:03女孩维持俯身，指腹缓慢揉搓头皮，眼神松散微垂，瞳孔湿润微光在掌心泡沫间慵懒游移，呼吸细缓绵长经鼻腔轻吐，肩颈松垂；0:03-0:06双手加力，指节泛白，泡沫被揉出绵密高光，水流砸落水花飞溅锈粉，睫毛挂泡沫碎屑，喉间偶有轻叹；0:06-0:09揉搓节奏稳定，双手深插发间，泡沫占据画面中心，水汽蒸腾糊住镜面下沿，尾帧定格于双手揉搓矢量。非说话全程双唇自然闭合，仅呼吸起伏。\n【物理与材质约束】脚跟实踩防滑砖，身体重量前倾传递，湿衣领口洇水贴颈，湿发成缕贴附颈侧前胸不断滴水，发尾分叉可辨。泡沫大泡套小泡层层堆叠，泡壁薄透反射冷白高光，底层被水浸润塌陷。水流自锈蚀龙头倾泻砸落，抛物线下坠，水花飞溅锈粉，池沿真实接触阴影，道具手掌零穿模，左右手零互换。\n【光影曝光优先锁】主光为头顶裸露冷感节能灯青绿冷光自上直射，机位处阴影背光面。全镜为水珠泡沫高光曝光，允许泡沫与水花冷硬过曝，女孩正脸与手背允许深陷冷暗阴影，仅靠顶灯勾勒湿发高光、泡沫边缘反光与瞳孔微弱眼神光。严禁正面平光补亮，严禁美颜柔光，严禁提亮暗部死黑。\n【音频分层与台词锁】无对白、无配乐、无字幕。环境底噪为顶灯电流嗡鸣与瓷砖混响。近距Foley为温热水流倾泻轰鸣贯穿全镜，泡沫揉搓摩擦声贴肉清晰，水汽蒸腾嘶声为高频底，台词前后呼吸间隙自然保留。\n【风格质感与局部防崩】全组统一影调为现代高精度大画幅电影摄影机直出质感，大光圈定焦镜头锐利成像，极其克制的极细微噪点，真实皮肤肌理与材质磨损，自然中等反差，暗部带一丝冷调潮湿空气感，全画色彩严格按60%阴冷青灰阴影、30%陈旧黄白瓷砖与米灰、10%锈褐与暗红点缀构成。手部五指解剖结构清晰真实，湿发肌理根根可辨，画质稳定无闪烁变形。严禁额外克隆路人。全程保持连续真实实拍画面与曝光稳定，仅使用干脆直接画面起止或内部HARD CUT硬切，严禁任何淡入淡出、叠化、黑场、黑场叠化或黑场软叠入画出画等后期转场特效，无字幕。",
+      "input_node_keys": [
+        "@LOC_BATHROOM",
+        "@MAP_BATHROOM",
+        "@HERO_GIRL",
+        "@PROP_FAUCET",
+        "@PROP_FOAM",
+        "@PROP_MIRROR",
+        "@ROUTE_SC01_BATHROOM",
+        "AUD_01"
+      ],
+      "prompt_tag_refs": {
+        "@LOC_BATHROOM": "@LOC_BATHROOM",
+        "@MAP_BATHROOM": "@MAP_BATHROOM",
+        "@HERO_GIRL": "@HERO_GIRL",
+        "@PROP_FAUCET": "@PROP_FAUCET",
+        "@PROP_FOAM": "@PROP_FOAM",
+        "@PROP_MIRROR": "@PROP_MIRROR",
+        "@ROUTE_SC01_BATHROOM": "@ROUTE_SC01_BATHROOM"
+      },
+      "idempotency_key": "pony:proj-682ac35f:S02:db8c72037f",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 2680,
+      "y": 0
+    },
+    {
+      "node_key": "S03",
+      "source_sheet": "Sheet1",
+      "source_row": 4,
+      "display_name": "视频 · S03 (8s · 核心剧情)",
+      "node_type": "video",
+      "zone": "zone_f_videos",
+      "state_stage": "核心剧情",
+      "parent_tags": [],
+      "prompt": "【场景概述】暗色腥臭水流自锈蚀龙头变粗砸落头皮，水温一寸寸变凉，铁锈混井水腥气翻涌，池底墨黑水面上涨漫过手腕，白色泡沫被吞没只剩残沫打转。\n【参考绑定】空间基准严格绑定@MAP_BATHROOM与@LOC_BATHROOM，运动基准严格引用@ROUTE_SC01_BATHROOM俯身停顿与手部池内轨迹。人物绑定@HERO_GIRL基准态，湿发睡衣水渍100%匹配参考图。道具绑定@PROP_FAUCET全开喷溅态、@PROP_FOAM遇水稀释流淌态、@PROP_BLACKHAIR下水口盘踞湿重态。\n【空间布局与首帧占位】首帧即完整呈现女孩俯身主体与池内黑水落位。@HERO_GIRL维持俯身于池正北，头颅埋池，双手浸入池水，指缝残留泡沫。前景为暗色水流自右上龙头斜切入画砸落头皮占据右三分之一，中景为头顶发旋与水花飞溅居正中，池面墨黑水位占据下二分之一，后景镜面水汽加厚反射模糊。左手扣发根，右手掐发尾试探水温，黑水漫至腕际。\n【镜头模式与光学FOV】单镜一镜到底8秒，无内部切镜。采用63°对角线中广角人文视角，机位距池心约2米，既保留池面水位上涨纵深关联，又保持五官发丝自然无广角拉伸。全程保持广角深焦可读性，墙体直线平直，严禁中途变长焦虚化。\n【机位与构图运镜】机位齐腰高1.0米，站于阴影侧，池面占据下半幅，头顶居上三分之一。Pedestal垂直升降自发顶高度匀速下压0.6米压向水面，起点纳入水流砸落全貌，终点落幅于黑水漫过手腕残沫打转，焦点全程锁定池面水位线，随水位上涨微调跟焦，无横向漂移。\n【分秒动作与表演注魂】0:00-0:03水流骤然变重砸落，女孩眉心微蹙，眼球先于转头斜锁掌心，瞳孔在水流与掌心间快速微跳视，眨眼由缓转促，呼吸由长变滞鼻息一顿；0:03-0:05水温转凉指尖揉搓骤停改掐住发根，肩颈本能内收上提，喉头轻吞咽压住异样，锈粉随水花飞溅；0:05-0:08池底墨黑水面漫过手腕，泡沫被吞没仅剩残沫打转，女孩强撑安抚却指节发白，尾帧定格于黑水漫腕矢量。双唇全程闭合无台词。\n【物理与材质约束】水流变粗抛物线砸落，暗色水体黏滞反光，锈粉颗粒随水花飞溅，黑水上涨速度均匀压迫，残沫随涡流打转，湿发遇冷贴附更紧，水珠沿下巴滑落，接触阴影深重，左右手持发不互换。\n【光影曝光优先锁】主光仍为头顶青绿冷光直射，辅以龙头金属反光。全镜为黑水高光与水花曝光，允许水花过曝，女孩面部深陷阴影，仅湿发高光、泡沫残沫反光与瞳孔微光可辨。严禁平光补亮，严禁美颜，严禁提亮死黑。\n【音频分层与台词锁】无对白、无配乐、无字幕。底噪为水声轰鸣延续，0:02起低频下沉音J-Cut提前进入暗示变凉，水流变重扑打声压过揉搓声，铁锈腥气以闷响通感呈现，呼吸闷哼贴肉。\n【风格质感与局部防崩】全组统一影调为现代高精度大画幅电影摄影机直出质感，大光圈定焦镜头锐利成像，极其克制的极细微噪点，真实皮肤肌理与材质磨损，自然中等反差，暗部带一丝冷调潮湿空气感，全画色彩严格按60%阴冷青灰阴影、30%陈旧黄白瓷砖与米灰、10%锈褐与暗红点缀构成。水体材质真实无果冻感，画质稳定无闪烁。严禁克隆人物。全程保持连续真实实拍画面与曝光稳定，仅使用干脆直接画面起止或内部HARD CUT硬切，严禁任何淡入淡出、叠化、黑场、黑场叠化或黑场软叠入画出画等后期转场特效，无字幕。",
+      "input_node_keys": [
+        "@LOC_BATHROOM",
+        "@MAP_BATHROOM",
+        "@HERO_GIRL",
+        "@PROP_FAUCET",
+        "@PROP_FOAM",
+        "@PROP_BLACKHAIR",
+        "@ROUTE_SC01_BATHROOM",
+        "AUD_01"
+      ],
+      "prompt_tag_refs": {
+        "@LOC_BATHROOM": "@LOC_BATHROOM",
+        "@MAP_BATHROOM": "@MAP_BATHROOM",
+        "@HERO_GIRL": "@HERO_GIRL",
+        "@PROP_FAUCET": "@PROP_FAUCET",
+        "@PROP_FOAM": "@PROP_FOAM",
+        "@PROP_BLACKHAIR": "@PROP_BLACKHAIR",
+        "@ROUTE_SC01_BATHROOM": "@ROUTE_SC01_BATHROOM"
+      },
+      "idempotency_key": "pony:proj-682ac35f:S03:300ecdfa6a",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 3280,
+      "y": 0
+    },
+    {
+      "node_key": "S04",
+      "source_sheet": "Sheet1",
+      "source_row": 5,
+      "display_name": "视频 · S04 (7s · 核心剧情)",
+      "node_type": "video",
+      "zone": "zone_f_videos",
+      "state_stage": "核心剧情",
+      "parent_tags": [],
+      "prompt": "【场景概述】女孩皱眉伸手凭感觉摸索阀门，指缝猝然滑入无数根湿冷长发，发丝缠绕手指爬向手腕，她咬牙扯开断发，再前探够到阀门狠狠拧死，水流戛然而止。\n【参考绑定】空间基准严格绑定@MAP_BATHROOM与@LOC_BATHROOM，运动基准严格引用@ROUTE_SC01_BATHROOM手部池内摸索至阀门触点与黑发缠绕互动虚线。人物绑定@HERO_GIRL基准态。道具绑定@PROP_BLACKHAIR缠绕手指拉丝态、@PROP_FAUCET由全开至拧死动态态。\n【空间布局与首帧占位】首帧特写即完整呈现前探手掌与阀门落位。@HERO_GIRL俯身余势，手掌前探至龙头阀门0.2米内，指缝初触湿发。前景为缠绕指缝的湿发占据正中大特写，中景为锈蚀阀门旋钮居右上，后景虚化池面黑水波动。左手前探，右手护发，左手五指初触发缕，右手旋钮待命，黑水漫腕延续。\n【镜头模式与光学FOV】流畅连贯多镜头组7秒，内部含HARD CUT硬切一次：Shot A 0:00-0:04为29°对角线短长焦人像视角特写指缝触发，机位距手部约4.5米，主体手部锐利，背景压缩融化为奶油散景；HARD CUT至Shot B 0:04-0:07同29°延续拧阀门，机位微调锁定阀门。全程保持长焦背景压缩与柔化虚化，任何帧不切回广角。\n【机位与构图运镜】机位1.0米齐腰高，站于阴影侧，Handheld手持呼吸表现为摄影师轻微呼吸起伏与肩扛惯性微落差，真实微幅人工修正，绝非电子抖动。Shot A贴近指缝，随手指前探微跟，焦点咬死指缝发丝；Shot B横移0.3米锁定阀门，焦点由发丝平滑拉至旋钮，指节发白拧死瞬间定格。\n【分秒动作与表演注魂】按动线序号执行：0:00-0:02手掌前探摸索，眼球先于转头斜锁掌心，瞳孔失焦后骤缩，眨眼急促连眨，呼吸瞬间屏死；0:02-0:04指缝滑入湿冷长发，发丝一圈圈缠住手指爬向手腕，黏腻摩擦清晰，肩颈猛然僵耸；0:04-0:06咬牙用力扯开，断发缠在指甲缝，另一手慌乱拍向阀门，胸腔高位急喘；0:06-0:07手掌握住阀门狠狠拧死，金属脆响，水流戛然而止，尾帧定格于握阀矢量。\n【物理与材质约束】发丝粗细不均湿滑坚韧，缠绕圈数真实无夸张舞动，扯断有轻响与拉丝，指甲缝残留断发，阀门拧动有机械阻尼与锈涩顿挫，水流由粗变细至断，接触阴影全程跟随，左右手零互换零穿模。\n【光影曝光优先锁】主光头顶青绿冷光，辅龙头金属反光。全镜为手部高光曝光，允许水珠过曝，手背深陷阴影，仅指缝发丝高光与瞳孔反光可辨。严禁平光补亮，严禁美颜，严禁提亮死黑。\n【音频分层与台词锁】无对白、无配乐、无字幕。Foley为湿发滑过指缝黏腻摩擦声0:02贴切点进入，扯断发丝轻响0:05，阀门拧死金属脆响0:06为重拍，底噪水声随拧死抽空。\n【风格质感与局部防崩】全组统一影调为现代高精度大画幅电影摄影机直出质感，大光圈定焦镜头锐利成像，极其克制的极细微噪点，真实皮肤肌理与材质磨损，自然中等反差，暗部带一丝冷调潮湿空气感，全画色彩严格按60%阴冷青灰阴影、30%陈旧黄白瓷砖与米灰、10%锈褐与暗红点缀构成。手部五指解剖真实，发丝根根可辨，无闪烁变形。严禁克隆。全程保持连续真实实拍画面与曝光稳定，仅使用干脆直接画面起止或内部HARD CUT硬切，严禁任何淡入淡出、叠化、黑场、黑场叠化或黑场软叠入画出画等后期转场特效，无字幕。",
+      "input_node_keys": [
+        "@LOC_BATHROOM",
+        "@MAP_BATHROOM",
+        "@HERO_GIRL",
+        "@PROP_BLACKHAIR",
+        "@PROP_FAUCET",
+        "@ROUTE_SC01_BATHROOM",
+        "AUD_02"
+      ],
+      "prompt_tag_refs": {
+        "@LOC_BATHROOM": "@LOC_BATHROOM",
+        "@MAP_BATHROOM": "@MAP_BATHROOM",
+        "@HERO_GIRL": "@HERO_GIRL",
+        "@PROP_BLACKHAIR": "@PROP_BLACKHAIR",
+        "@PROP_FAUCET": "@PROP_FAUCET",
+        "@ROUTE_SC01_BATHROOM": "@ROUTE_SC01_BATHROOM"
+      },
+      "idempotency_key": "pony:proj-682ac35f:S04:c815bbaf39",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 3880,
+      "y": 0
+    },
+    {
+      "node_key": "S05",
+      "source_sheet": "Sheet1",
+      "source_row": 6,
+      "display_name": "视频 · S05 (10s · 情绪留白)",
+      "node_type": "video",
+      "zone": "zone_f_videos",
+      "state_stage": "情绪留白",
+      "parent_tags": [],
+      "prompt": "【场景概述】水声戛然而止坠入死寂，只剩粗重喘息与心跳，水槽深处反上咕噜冒泡，镜后指甲刮蹭瓷砖由远及近，她闭眼侧身抽过挂钩旧毛巾捂住整脸用力擦拭，长舒一口气。\n【参考绑定】空间基准严格绑定@MAP_BATHROOM与@LOC_BATHROOM，运动基准严格引用@ROUTE_SC01_BATHROOM侧身至东墙横杆取巾返回轨迹。人物绑定@HERO_GIRL基准态。道具绑定@PROP_TOWEL吸水潮湿下垂态、@PROP_MIRROR水汽密布模糊态。\n【空间布局与首帧占位】首帧近景即完整呈现俯身余势女孩与静止水面。@HERO_GIRL闭眼维持俯身，水面静止黑水映顶灯。前景为池沿与静止黑水占据下半幅，中景为女孩侧脸与悬垂湿发居正中，后景为水汽镜面与东墙横杆毛巾。右手侧伸向横杆，左手护脸，毛巾仍挂钩，刮蹭声未至。\n【镜头模式与光学FOV】流畅连贯多镜头组10秒，内部HARD CUT一次：Shot A 0:00-0:05为47°对角线标准人眼视角近景守水面死寂，机位距主体3米，人物比例自然，背景可读；HARD CUT至Shot B 0:05-0:10同47°锁定擦脸，机位前推0.5米。全程锁定标准视角不漂移。\n【机位与构图运镜】机位1.1米齐腰高，站阴影侧，主体居左三分之一，右侧留镜面负空间。Dolly推拉轨匀速前推，Shot A守水面冒泡，焦点锁定池心冒泡涟漪；Shot B跟随侧身取巾，焦点由池面拉至毛巾纤维，毛巾捂脸瞬间焦点咬死布面绒毛，终点落幅于捂脸擦拭胸口起伏。\n【分秒动作与表演注魂】0:00-0:03断水死寂，女孩闭眼，眼睑沉降克制少眨，眼球皮下微颤，呼吸强压沉缓却胸口起伏，指尖死攥池沿；0:03-0:05水底咕噜冒泡，镜后刮蹭声由远及近，肩颈仍高耸未落；0:05-0:07侧身伸手抽过发硬毛巾，毛圈倒伏起球可辨，动作带出水珠滴落；0:07-0:10毛巾捂住整脸用力擦拭，长舒一口气胸口渐缓，尾帧定格于捂脸矢量。双唇闭合仅喘息。\n【物理与材质约束】毛巾发硬起球毛圈倒伏，吸水下垂沉重，擦拭带走水珠泡沫，布面褶皱随握压变形，冒泡自水底上浮破裂，刮蹭声方位由远及近，脚跟实踩重心侧移真实。\n【光影曝光优先锁】主光头顶青绿冷光，断水后高光收敛。全镜为毛巾与水珠微光曝光，面部捂住深陷阴影，仅耳廓轮廓光与水珠反光可辨。严禁平光补亮，严禁美颜，严禁提亮死黑。\n【音频分层与台词锁】无对白、无配乐、无字幕。断水后2秒死寂为静音点，全频抽空仅留喘息心跳，水底冒泡咕噜声0:03贴入，镜后刮蹭声0:04由远及近，毛巾摩擦声0:07贴肉，配合配乐静音设计。\n【风格质感与局部防崩】全组统一影调为现代高精度大画幅电影摄影机直出质感，大光圈定焦镜头锐利成像，极其克制的极细微噪点，真实皮肤肌理与材质磨损，自然中等反差，暗部带一丝冷调潮湿空气感，全画色彩严格按60%阴冷青灰阴影、30%陈旧黄白瓷砖与米灰、10%锈褐与暗红点缀构成。布料纤维根根可辨，无闪烁。严禁克隆。全程保持连续真实实拍画面与曝光稳定，仅使用干脆直接画面起止或内部HARD CUT硬切，严禁任何淡入淡出、叠化、黑场、黑场叠化或黑场软叠入画出画等后期转场特效，无字幕。",
+      "input_node_keys": [
+        "@LOC_BATHROOM",
+        "@MAP_BATHROOM",
+        "@HERO_GIRL",
+        "@PROP_TOWEL",
+        "@PROP_MIRROR",
+        "@ROUTE_SC01_BATHROOM",
+        "AUD_02"
+      ],
+      "prompt_tag_refs": {
+        "@LOC_BATHROOM": "@LOC_BATHROOM",
+        "@MAP_BATHROOM": "@MAP_BATHROOM",
+        "@HERO_GIRL": "@HERO_GIRL",
+        "@PROP_TOWEL": "@PROP_TOWEL",
+        "@PROP_MIRROR": "@PROP_MIRROR",
+        "@ROUTE_SC01_BATHROOM": "@ROUTE_SC01_BATHROOM"
+      },
+      "idempotency_key": "pony:proj-682ac35f:S05:d52b240805",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 2080,
+      "y": 500
+    },
+    {
+      "node_key": "S06",
+      "source_sheet": "Sheet1",
+      "source_row": 7,
+      "display_name": "视频 · S06 (12s · 核心剧情)",
+      "node_type": "video",
+      "zone": "zone_f_videos",
+      "state_stage": "核心剧情",
+      "parent_tags": [],
+      "prompt": "【场景概述】她双手缓缓移开毛巾，眼皮颤动睁眼看向镜子，现实中的她已经抬起头，水珠沿下巴滴落，毛巾自指间垂落，而镜中的她头颅仍死埋黑水一动不动，长发散开如网。\n【参考绑定】空间基准严格绑定@MAP_BATHROOM与@LOC_BATHROOM，运动基准严格引用@ROUTE_SC01_BATHROOM抬头面向南墙镜面轨迹与现实镜面反射轴线。人物绑定@HERO_GIRL基准态。道具绑定@PROP_TOWEL包裹后垂落滴水态、@PROP_MIRROR半遮挡反射态、@PROP_BLACKHAIR镜中水底散开态。\n【空间布局与首帧占位】首帧近景即完整呈现双手毛巾与面孔落位。@HERO_GIRL双手持巾覆脸，头部微低居正中，毛巾垂落。前景为垂落毛巾占据下三分之一滴水，中景为现实面孔居左三分之一，后景为南墙大镜面占据上半幅，镜中影像低头埋水。左手攥巾左角，右手攥右角，指节绞巾变形，现实与镜面轴线严格一致。\n【镜头模式与光学FOV】流畅连贯多镜头组12秒，内部HARD CUT一次：Shot A 0:00-0:06为29°对角线短长焦人像视角锁定现实抬头，机位距主体5米，面孔锐利，背景融化为奶油散景；HARD CUT至Shot B 0:06-0:12同29°锁定镜面反差，机位微调纳入现实与镜中同框。全程保持长焦压缩虚化不切广角。\n【机位与构图运镜】机位1.2米平视略低，站阴影侧，对称构图现实居左镜中居右。Push-In缓推自近景向中近景推进1米，Shot A焦点咬死现实双眼，抬头瞬间焦点跟随下巴水珠；Shot B焦点由现实平滑拉至镜面，镜中低头黑水为焦心，终点落幅于现实抬头与镜中低头同框反差定格。\n【分秒动作与表演注魂】0:00-0:03双手缓移毛巾，眼皮颤动，瞳孔湿润反光未熄，呼吸悬停半拍，肩颈缓抬颈侧绷紧；0:03-0:06现实抬头，水珠沿下巴滴落，毛巾自指间垂落，眼神快半拍斜移，喉头一紧；0:06-0:09镜中仍低头不动，长发水中散开如网，视线错位评估停顿拉长；0:09-0:12现实与镜面凝视锁定，眨眼沉重一顿，手指悬停攥巾不动，尾帧定格于反差矢量。双唇闭合无台词。\n【物理与材质约束】毛巾垂落滴水抛物线下坠，湿发现实垂落与镜中漂散质感区分，镜面水珠折射顶灯长条光带，水珠滑落拖痕，接触阴影真实，左右手巾角不互换。\n【光影曝光优先锁】主光头顶青绿冷光，镜面反射为第二光源。全镜为镜面高光与水珠曝光，现实面孔允许半陷阴影，仅眼神光与下巴水珠反光可辨，镜中黑水深黑不提亮。严禁平光补亮，严禁美颜，严禁提亮死黑。\n【音频分层与台词锁】无对白、无配乐、无字幕。Foley为毛巾垂落摩擦0:04，水珠滴落0:05，镜面内外呼吸差，抬头前0.5秒极静，配合静音设计。\n【风格质感与局部防崩】全组统一影调为现代高精度大画幅电影摄影机直出质感，大光圈定焦镜头锐利成像，极其克制的极细微噪点，真实皮肤肌理与材质磨损，自然中等反差，暗部带一丝冷调潮湿空气感，全画色彩严格按60%阴冷青灰阴影、30%陈旧黄白瓷砖与米灰、10%锈褐与暗红点缀构成。现实与镜中对位干净无中间态模糊，手部解剖真实，无闪烁。严禁克隆第三人。全程保持连续真实实拍画面与曝光稳定，仅使用干脆直接画面起止或内部HARD CUT硬切，严禁任何淡入淡出、叠化、黑场、黑场叠化或黑场软叠入画出画等后期转场特效，无字幕。",
+      "input_node_keys": [
+        "@LOC_BATHROOM",
+        "@MAP_BATHROOM",
+        "@HERO_GIRL",
+        "@PROP_TOWEL",
+        "@PROP_MIRROR",
+        "@PROP_BLACKHAIR",
+        "@ROUTE_SC01_BATHROOM",
+        "AUD_03"
+      ],
+      "prompt_tag_refs": {
+        "@LOC_BATHROOM": "@LOC_BATHROOM",
+        "@MAP_BATHROOM": "@MAP_BATHROOM",
+        "@HERO_GIRL": "@HERO_GIRL",
+        "@PROP_TOWEL": "@PROP_TOWEL",
+        "@PROP_MIRROR": "@PROP_MIRROR",
+        "@PROP_BLACKHAIR": "@PROP_BLACKHAIR",
+        "@ROUTE_SC01_BATHROOM": "@ROUTE_SC01_BATHROOM"
+      },
+      "idempotency_key": "pony:proj-682ac35f:S06:db45a5e343",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 2680,
+      "y": 500
+    },
+    {
+      "node_key": "S07",
+      "source_sheet": "Sheet1",
+      "source_row": 8,
+      "display_name": "视频 · S07 (8s · 核心剧情)",
+      "node_type": "video",
+      "zone": "zone_f_videos",
+      "state_stage": "核心剧情",
+      "parent_tags": [],
+      "prompt": "【场景概述】镜中池水剧烈翻涌，一只惨白浮肿指节发皱的手自水底缓缓升起，五指张开自上而下反扣住镜中影像后脑，将其狠狠按向水底，她瞳孔骤然收缩倒抽冷气。\n【参考绑定】空间基准严格绑定@MAP_BATHROOM与@LOC_BATHROOM，运动基准严格引用@ROUTE_SC01_BATHROOM镜中水底上浮路径。人物绑定@HERO_GIRL基准态瞳孔收缩僵直。道具绑定@PROP_PALEHAND水下浸泡扒池态、@PROP_MIRROR翻涌反射态、@PROP_BLACKHAIR镜中缠绕态。\n【空间布局与首帧占位】首帧特写即完整呈现镜中黑水与初露惨白手落位。前景为现实女孩肩背虚化占据下沿，镜框为界，中景为镜中黑水翻涌占据正中，后景镜面水汽边缘。惨白手初露水面，指尖破水，镜中后脑埋水，长发散开，现实女孩瞳孔死锁镜面，双手攥巾绞变形。\n【镜头模式与光学FOV】单镜一镜到底8秒，无内部切镜。采用29°对角线短长焦人像视角，机位距镜面约5米，主体惨白手与镜中后脑锐利，背景压缩融化为色彩晕染，呈远距静观压迫感。全程保持长焦压缩虚化，严禁切广角。\n【机位与构图运镜】机位1.1米齐腰高，站阴影侧，镜中惨白手居正中三分之一，现实肩背做前景框景。Pedestal垂直升降自镜面上沿匀速下压0.5米压向水底，起点纳入黑水翻涌全貌，终点落幅于反扣按头水花翻涌定格，焦点全程咬死惨白手，水花四溅跟焦锐利。\n【分秒动作与表演注魂】0:00-0:03镜中黑水翻涌，惨白手腕破水缓升，组织水肿饱满，指腹皱缩发白，现实女孩瞳孔骤缩，眼神死锁不再游移，眨眼彻底停死；0:03-0:05五指张开，指缝缠两根湿黑发丝，手背青筋隐现，自上而下逼近镜中后脑，现实女孩呼吸悬停转倒抽冷气，喉头微颤；0:05-0:08反扣住后脑狠狠按向水底，水花翻涌，肩颈瞬间石化内扣，指节将毛巾绞变形，尾帧定格于按水矢量。\n【物理与材质约束】惨白手皮肤惨白透青水浸半透明，水珠顺指缝滚落，手腕泡水褶皱，黑水黏滞翻涌，水花抛物线飞溅，镜面水珠共振抖动，接触按压有皮肤形变与水面凹陷，零穿模。\n【光影曝光优先锁】主光头顶青绿冷光经镜面反射二次олита。全镜为惨白手水光与水花高光曝光，允许过曝，黑水与后脑深陷死黑不提亮，仅手部轮廓光与瞳孔反光可辨。严禁平光补亮，严禁美颜，严禁提亮死黑。\n【音频分层与台词锁】无对白、无配乐、无字幕。Foley为水底翻涌闷响贯穿为重拍，耳鸣高频0:03拉满，倒抽冷气0:04收束全片，尾音耳鸣渐弱。\n【风格质感与局部防崩】全组统一影调为现代高精度大画幅电影摄影机直出质感，大光圈定焦镜头锐利成像，极其克制的极细微噪点，真实皮肤肌理与材质磨损，自然中等反差，暗部带一丝冷调潮湿空气感，全画色彩严格按60%阴冷青灰阴影、30%陈旧黄白瓷砖与米灰、10%锈褐与暗红点缀构成。惨白浮肿质感为记忆点，绝非干净鬼手，手部解剖真实，无闪烁。严禁克隆。全程保持连续真实实拍画面与曝光稳定，仅使用干脆直接画面起止或内部HARD CUT硬切，严禁任何淡入淡出、叠化、黑场、黑场叠化或黑场软叠入画出画等后期转场特效，无字幕。",
+      "input_node_keys": [
+        "@LOC_BATHROOM",
+        "@MAP_BATHROOM",
+        "@HERO_GIRL",
+        "@PROP_PALEHAND",
+        "@PROP_MIRROR",
+        "@PROP_BLACKHAIR",
+        "@ROUTE_SC01_BATHROOM",
+        "AUD_03"
+      ],
+      "prompt_tag_refs": {
+        "@LOC_BATHROOM": "@LOC_BATHROOM",
+        "@MAP_BATHROOM": "@MAP_BATHROOM",
+        "@HERO_GIRL": "@HERO_GIRL",
+        "@PROP_PALEHAND": "@PROP_PALEHAND",
+        "@PROP_MIRROR": "@PROP_MIRROR",
+        "@PROP_BLACKHAIR": "@PROP_BLACKHAIR",
+        "@ROUTE_SC01_BATHROOM": "@ROUTE_SC01_BATHROOM"
+      },
+      "idempotency_key": "pony:proj-682ac35f:S07:56f5c69d42",
+      "card_w": 420,
+      "card_h": 340,
+      "x": 3280,
+      "y": 500
+    }
+  ],
+  "edges": [
+    {
+      "source": "@MAP_BATHROOM",
+      "target": "@LOC_BATHROOM",
+      "kind": "floorplan_to_location",
+      "binding": "left / {{Node <id>}}"
+    },
+    {
+      "source": "@MAP_BATHROOM",
+      "target": "@ROUTE_SC01_BATHROOM",
+      "kind": "floorplan_to_route",
+      "binding": "left / {{Node <id>}}"
+    },
+    {
+      "source": "@LOC_BATHROOM",
+      "target": "S01",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@MAP_BATHROOM",
+      "target": "S01",
+      "kind": "floorplan_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_MIRROR",
+      "target": "S01",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_BLACKHAIR",
+      "target": "S01",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@ROUTE_SC01_BATHROOM",
+      "target": "S01",
+      "kind": "route_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "AUD_01",
+      "target": "S01",
+      "kind": "audio_to_video",
+      "binding": "referenceAudioNodes / left"
+    },
+    {
+      "source": "@LOC_BATHROOM",
+      "target": "S02",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@MAP_BATHROOM",
+      "target": "S02",
+      "kind": "floorplan_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@HERO_GIRL",
+      "target": "S02",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_FAUCET",
+      "target": "S02",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_FOAM",
+      "target": "S02",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_MIRROR",
+      "target": "S02",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@ROUTE_SC01_BATHROOM",
+      "target": "S02",
+      "kind": "route_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "AUD_01",
+      "target": "S02",
+      "kind": "audio_to_video",
+      "binding": "referenceAudioNodes / left"
+    },
+    {
+      "source": "@LOC_BATHROOM",
+      "target": "S03",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@MAP_BATHROOM",
+      "target": "S03",
+      "kind": "floorplan_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@HERO_GIRL",
+      "target": "S03",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_FAUCET",
+      "target": "S03",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_FOAM",
+      "target": "S03",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_BLACKHAIR",
+      "target": "S03",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@ROUTE_SC01_BATHROOM",
+      "target": "S03",
+      "kind": "route_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "AUD_01",
+      "target": "S03",
+      "kind": "audio_to_video",
+      "binding": "referenceAudioNodes / left"
+    },
+    {
+      "source": "@LOC_BATHROOM",
+      "target": "S04",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@MAP_BATHROOM",
+      "target": "S04",
+      "kind": "floorplan_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@HERO_GIRL",
+      "target": "S04",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_BLACKHAIR",
+      "target": "S04",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_FAUCET",
+      "target": "S04",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@ROUTE_SC01_BATHROOM",
+      "target": "S04",
+      "kind": "route_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "AUD_02",
+      "target": "S04",
+      "kind": "audio_to_video",
+      "binding": "referenceAudioNodes / left"
+    },
+    {
+      "source": "@LOC_BATHROOM",
+      "target": "S05",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@MAP_BATHROOM",
+      "target": "S05",
+      "kind": "floorplan_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@HERO_GIRL",
+      "target": "S05",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_TOWEL",
+      "target": "S05",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_MIRROR",
+      "target": "S05",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@ROUTE_SC01_BATHROOM",
+      "target": "S05",
+      "kind": "route_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "AUD_02",
+      "target": "S05",
+      "kind": "audio_to_video",
+      "binding": "referenceAudioNodes / left"
+    },
+    {
+      "source": "@LOC_BATHROOM",
+      "target": "S06",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@MAP_BATHROOM",
+      "target": "S06",
+      "kind": "floorplan_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@HERO_GIRL",
+      "target": "S06",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_TOWEL",
+      "target": "S06",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_MIRROR",
+      "target": "S06",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_BLACKHAIR",
+      "target": "S06",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@ROUTE_SC01_BATHROOM",
+      "target": "S06",
+      "kind": "route_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "AUD_03",
+      "target": "S06",
+      "kind": "audio_to_video",
+      "binding": "referenceAudioNodes / left"
+    },
+    {
+      "source": "@LOC_BATHROOM",
+      "target": "S07",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@MAP_BATHROOM",
+      "target": "S07",
+      "kind": "floorplan_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@HERO_GIRL",
+      "target": "S07",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_PALEHAND",
+      "target": "S07",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_MIRROR",
+      "target": "S07",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@PROP_BLACKHAIR",
+      "target": "S07",
+      "kind": "asset_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "@ROUTE_SC01_BATHROOM",
+      "target": "S07",
+      "kind": "route_to_video",
+      "binding": "referenceImageNodes / {{Node <id>}}"
+    },
+    {
+      "source": "AUD_03",
+      "target": "S07",
+      "kind": "audio_to_video",
+      "binding": "referenceAudioNodes / left"
+    }
+  ],
+  "groups": [
+    {
+      "group_key": "zone_a_floorplans",
+      "name": "Zone A · 垂直俯视图与分场主角动线图（@MAP_* → @ROUTE_* 图生图链）",
+      "node_keys": [
+        "@MAP_BATHROOM",
+        "@ROUTE_SC01_BATHROOM"
+      ]
+    },
+    {
+      "group_key": "zone_b_locations",
+      "name": "Zone B · 场景基准与多状态变体（图生图链）",
+      "node_keys": [
+        "@LOC_BATHROOM"
+      ]
+    },
+    {
+      "group_key": "zone_c_characters",
+      "name": "Zone C · 角色多阶段/多状态变体（图生图链）",
+      "node_keys": [
+        "@HERO_GIRL"
+      ]
+    },
+    {
+      "group_key": "zone_d_props_visuals",
+      "name": "Zone D · 道具与视觉元素多状态资产（图生图链）",
+      "node_keys": [
+        "@PROP_BLACKHAIR",
+        "@PROP_TOWEL",
+        "@PROP_FAUCET",
+        "@PROP_MIRROR",
+        "@PROP_FOAM",
+        "@PROP_PALEHAND"
+      ]
+    },
+    {
+      "group_key": "zone_e_audio",
+      "name": "Zone E · 影视配乐与纯净音效节点",
+      "node_keys": [
+        "AUD_01",
+        "AUD_02",
+        "AUD_03"
+      ]
+    },
+    {
+      "group_key": "zone_f_videos",
+      "name": "Zone F · 视频分段与连线执行时间轴",
+      "node_keys": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07"
+      ]
+    }
+  ]
+}

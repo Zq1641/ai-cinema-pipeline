@@ -32,16 +32,58 @@ curl -fsSL https://raw.githubusercontent.com/Zq1641/ai-cinema-pipeline/main/inst
 
 ---
 
-## 📦 开箱即看：45 秒实战样例交付物（`examples/rain-courier-45s/`）
+## 🎬 真实成片演示与全套交付样例
+
+### 1. 实拍成片混剪（4 部用本管线从 0 到 1 导演的完整短片）
+
+<p align="center">
+  <img src="assets/showcase/showreel-preview.gif" alt="4部AI悬疑惊悚短片实拍成片混剪" width="100%" />
+</p>
+
+### 2. 真实 `BLENDER_EEVEE` 3D 预演 ⟶ 实拍 V2V 逐帧对照（《夜归 / 反插的筷子与空碗》S12 & S13）
+
+<p align="center">
+  <img src="assets/showcase/blender-previs-vs-live.gif" alt="Blender EEVEE 3D预演与实拍V2V同屏对照" width="100%" />
+</p>
+
+### 3. 下载真实项目剧本与 8-Sheet 总表（[`examples/folk-horror-anthology/`](examples/folk-horror-anthology/README.md)）
+
+<table>
+<tr>
+  <td align="center" width="25%">
+    <img src="assets/showcase/poster-portrait.jpg" width="100%" alt="全家福的眨眼" /><br/>
+    <b>《全家福的眨眼》</b> (90s)<br/>
+    <a href="examples/folk-horror-anthology/The_Blinking_Portrait/全家福的眨眼_剧本.docx">剧本 .docx</a> ·
+    <a href="examples/folk-horror-anthology/The_Blinking_Portrait/全家福的眨眼_AI制片总表.xlsx">总表 .xlsx</a>
+  </td>
+  <td align="center" width="25%">
+    <img src="assets/showcase/poster-chopsticks.jpg" width="100%" alt="夜归 / 反插的筷子与空碗" /><br/>
+    <b>《反插的筷子与空碗》</b> (60s)<br/>
+    <a href="examples/folk-horror-anthology/Midnight_Chopsticks/反插的筷子与空碗_剧本.docx">剧本 .docx</a> ·
+    <a href="examples/folk-horror-anthology/Midnight_Chopsticks/反插的筷子与空碗_AI制片总表.xlsx">总表 .xlsx</a>
+  </td>
+  <td align="center" width="25%">
+    <img src="assets/showcase/poster-elevator.jpg" width="100%" alt="电梯里的背身客" /><br/>
+    <b>《电梯里的背身客》</b> (60s)<br/>
+    <a href="examples/folk-horror-anthology/Elevator_Passenger/电梯里的背身客_剧本.docx">剧本 .docx</a> ·
+    <a href="examples/folk-horror-anthology/Elevator_Passenger/电梯里的背身客_AI制片总表.xlsx">总表 .xlsx</a>
+  </td>
+  <td align="center" width="25%">
+    <img src="assets/showcase/poster-peephole.jpg" width="100%" alt="门缝里的视线" /><br/>
+    <b>《门缝里的视线》</b> (75s)<br/>
+    <a href="examples/folk-horror-anthology/Red_Light_Peephole/门缝里的视线_剧本.docx">剧本 .docx</a> ·
+    <a href="examples/folk-horror-anthology/Red_Light_Peephole/门缝里的视线_AI制片总表.xlsx">总表 .xlsx</a>
+  </td>
+</tr>
+</table>
+
+> 另附第 5 套无限画布编排 JSON 实例（[`Midnight_Washbasin`](examples/folk-horror-anthology/Midnight_Washbasin/)），以及 **v3.2 45 秒 0 报错实战样例**（[`examples/rain-courier-45s/`](examples/rain-courier-45s/README.md)）：
 
 | 交付物 | 生成脚本 | 实测链接与校验状态 |
 |---|---|---|
 | **好莱坞标准剧本** | `01-screenplay/scripts/export_screenplay_docx.py` | [`The_Last_Vial_Screenplay.docx`](examples/rain-courier-45s/The_Last_Vial_Screenplay.docx)（源自 [`script.md`](examples/rain-courier-45s/script.md)） |
 | **8-Sheet 35列总表** | `02-pony-cinecut-plan/scripts/generate_master_xlsx.py` | [`The_Last_Vial_AI_Production_Master.xlsx`](examples/rain-courier-45s/The_Last_Vial_AI_Production_Master.xlsx)（含 `16:9 六宫格` 人物卡、`@MAP_*`/`@ROUTE_*`、`BLENDER_EEVEE` 与纯净 Seedance 2.5 词） |
 | **G4 确定性全表校验** | `00-cinema-pipeline/scripts/validate_master_xlsx.py` | `[PASS] Stage=g4 \| Segments=5 \| Total=45.0s \| Errors=0`（[一键复现教程](examples/rain-courier-45s/README.md)） |
-
-<!-- REAL_MEDIA_DROP_IN_SLOT:
-在此处直接嵌入你生成的成片 GIF/MP4、人物资产卡、@MAP_*/@ROUTE_* 图与 Blender 预演画面！ -->
 
 ---
 
