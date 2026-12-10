@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PONY ATELIER · AI Cinema Pipeline v3.2 — End-to-End AI Film Studio</title>
+  <meta name="description" content="Turn a 1-line idea into a Hollywood screenplay (.docx), an 8-Sheet 35-column Master Production Workbook (.xlsx), 6/4-grid character cards, top-down floorplans, Blender EEVEE previs, and pure raw AI video prompts." />
+  <meta name="keywords" content="AI filmmaking, AI video pipeline, Claude Code skills, Antigravity skills, Cursor skills, Seedance 2.5, Seedream 5.5, Blender EEVEE previs, Editroom MCP, AIGC storyboard" />
+  <link rel="canonical" href="https://zq1641.github.io/ai-cinema-pipeline/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PONY ATELIER · AI Cinema Pipeline v3.2" />
+  <meta property="og:description" content="Not another prompt pack. A gate-enforced AI film studio in Markdown + Python: Screenplay .docx, 8-Sheet .xlsx, Character Cards, @MAP/@ROUTE maps, Blender EEVEE & Editroom MCP." />
+  <meta property="og:url" content="https://zq1641.github.io/ai-cinema-pipeline/" />
+  <meta property="og:image" content="https://zq1641.github.io/ai-cinema-pipeline/social-preview.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PONY ATELIER · AI Cinema Pipeline v3.2" />
+  <meta name="twitter:description" content="From a 1-line idea to a shippable AI film: Screenplay .docx, 8-Sheet Master .xlsx, Character Cards, Floorplans & Pure Raw Video Prompts." />
+  <meta name="twitter:image" content="https://zq1641.github.io/ai-cinema-pipeline/social-preview.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "PONY ATELIER · AI Cinema Pipeline",
+    "version": "3.2.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "codeRepository": "https://github.com/Zq1641/ai-cinema-pipeline",
+    "programmingLanguage": ["Python", "Markdown"],
+    "description": "End-to-end AI filmmaking and video production pipeline with 11 agent skills, a 10-volume Hollywood knowledge base, and 17 deterministic Python validation scripts."
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0B0B0F;
+      --bg-2: #111219;
+      --panel: #151721;
+      --panel-2: #1C1F2C;
+      --border: rgba(245, 241, 232, 0.11);
+      --border-gold: rgba(229, 169, 60, 0.42);
+      --gold: #E5A93C;
+      --gold-dim: rgba(229, 169, 60, 0.12);
+      --ivory: #F5F1E8;
+      --text-soft: #C7C3B9;
+      --muted: #8E8F9C;
+      --emerald: #3DD68C;
+      --coral: #F26B5E;
+      --sans: "SF Pro Display", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+      --radius: 16px;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      background: var(--bg);
+      color: var(--ivory);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(circle at 84% 6%, rgba(229,169,60,0.11), transparent 36%),
+        radial-gradient(circle at 10% 38%, rgba(61,214,140,0.06), transparent 35%);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header.nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 11, 15, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.02em;
+      font-size: 15px; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--gold);
+      box-shadow: 0 0 12px var(--gold); flex-shrink: 0;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--text-soft); }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .lang-btn, .btn-outline, .btn-gold {
+      border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: all 0.18s ease; border: 1px solid transparent; white-space: nowrap;
+    }
+    .lang-btn {
+      background: var(--panel-2); color: var(--ivory); border-color: var(--border);
+      padding: 7px 12px; font-family: var(--mono);
+    }
+    .lang-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-outline {
+      background: var(--panel); color: var(--ivory); border-color: var(--border);
+      padding: 10px 16px;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-gold {
+      background: var(--gold); color: #0B0B0F; padding: 10px 18px; font-weight: 700;
+    }
+    .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    /* Hero */
+    .hero { padding: 72px 0 56px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--gold-dim); border: 1px solid var(--border-gold);
+      color: var(--gold); font-family: var(--mono); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 58px); line-height: 1.09; font-weight: 850;
+      letter-spacing: -0.025em; max-width: 900px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 20px); color: var(--text-soft);
+      max-width: 780px; margin-top: 18px; line-height: 1.6;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .install-bar {
+      margin-top: 26px; background: var(--panel); border: 1px solid var(--border-gold);
+      border-radius: 14px; padding: 14px 16px; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; max-width: 860px;
+    }
+    .install-bar code {
+      font-family: var(--mono); font-size: 13px; color: var(--emerald);
+      overflow-x: auto; white-space: nowrap;
+    }
+    .copy-btn {
+      background: var(--panel-2); color: var(--ivory); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 8px; font-family: var(--mono); font-size: 12px;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .copy-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .stat-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px; margin-top: 34px;
+    }
+    .stat {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .stat b { display: block; font-size: 22px; color: var(--gold); font-family: var(--mono); }
+    .stat span { font-size: 13px; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    .sec-head { margin-bottom: 28px; }
+    .sec-kicker {
+      font-family: var(--mono); font-size: 12px; color: var(--gold);
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .sec-head h2 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; line-height: 1.2; }
+    .sec-head p { color: var(--text-soft); margin-top: 10px; max-width: 740px; }
+
+    /* Showcase Stage */
+    .showcase-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; min-width: 0;
+    }
+    .card.highlight { border-color: var(--border-gold); }
+    .media-slot {
+      border: 1px dashed rgba(229,169,60,0.45);
+      background: linear-gradient(135deg, rgba(229,169,60,0.06), rgba(21,23,33,0.9));
+      border-radius: 12px; padding: 20px; margin-bottom: 18px;
+    }
+    .media-slot-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .badge-pass {
+      font-family: var(--mono); font-size: 12px; color: var(--emerald);
+      background: rgba(61,214,140,0.12); border: 1px solid rgba(61,214,140,0.35);
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .shot-strip {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 14px;
+    }
+    .shot-chip {
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+    }
+    .shot-chip b { font-family: var(--mono); font-size: 12px; color: var(--gold); display: block; }
+    .shot-chip span { font-size: 11px; color: var(--text-soft); display: block; margin-top: 3px; }
+    .deliverable-list { display: flex; flex-direction: column; gap: 12px; }
+    .deliv-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; min-width: 0;
+    }
+    .deliv-item > div { min-width: 0; overflow-wrap: anywhere; }
+    .deliv-item .chip { flex-shrink: 0; }
+    .deliv-item small { display: block; color: var(--muted); font-size: 12px; }
+
+    /* Pain Points */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .pain-card h3 { font-size: 17px; margin-bottom: 10px; color: var(--ivory); }
+    .pain-bad {
+      font-size: 13px; color: var(--coral); background: rgba(242,107,94,0.1);
+      padding: 8px 10px; border-radius: 8px; margin-bottom: 10px;
+    }
+    .pain-good { font-size: 14px; color: var(--text-soft); }
+    .pain-good b { color: var(--emerald); }
+
+    /* Interactive Gate Explorer */
+    .gate-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .gate-tab {
+      background: var(--panel); border: 1px solid var(--border); color: var(--text-soft);
+      padding: 9px 14px; border-radius: 10px; font-family: var(--mono); font-size: 13px;
+      cursor: pointer; font-weight: 600;
+    }
+    .gate-tab.active { background: var(--gold); color: #0B0B0F; border-color: var(--gold); }
+    .gate-panel {
+      background: var(--panel); border: 1px solid var(--border-gold);
+      border-radius: var(--radius); padding: 26px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px;
+    }
+    .gate-panel > div { min-width: 0; }
+    .gate-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+    .chip {
+      font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 8px;
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--gold);
+    }
+    .prompt-box {
+      background: #08090D; border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; font-family: var(--mono); font-size: 12.5px; color: #D8D4CA;
+      line-height: 1.6; white-space: pre-wrap;
+    }
+
+    /* Quickstart Tabs */
+    .agent-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .agent-tab {
+      background: var(--panel); border: 1px solid var(--border); color: var(--text-soft);
+      padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .agent-tab.active { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+    .code-block {
+      background: #08090D; border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; font-family: var(--mono); font-size: 13px; color: var(--emerald);
+      overflow-x: auto; margin-top: 10px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 680px; }
+    th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--border); }
+    th { background: var(--panel-2); color: var(--gold); font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    tr:last-child td { border-bottom: none; }
+    td code { font-family: var(--mono); font-size: 12.5px; color: var(--emerald); }
+
+    /* FAQ */
+    .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .faq-item h4 { font-size: 16px; color: var(--gold); margin-bottom: 8px; }
+    .faq-item p { font-size: 14px; color: var(--text-soft); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 0 56px;
+      color: var(--muted); font-size: 13px;
+    }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .showcase-grid, .gate-panel, .grid-3, .faq-grid { grid-template-columns: 1fr; }
+      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .shot-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .container { padding: 0 16px; }
+      .brand { font-size: 13px; }
+      .brand-prefix { display: none; }
+      .lang-btn { padding: 6px 9px; font-size: 12px; }
+      .nav-actions .btn-gold { padding: 7px 11px; font-size: 12px; }
+      .gate-panel { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span><span class="brand-prefix">PONY ATELIER · </span>AI Cinema Pipeline</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#showcase" data-i18n="nav_showcase">Showcase</a>
+        <a href="#problems" data-i18n="nav_problems">Why It Works</a>
+        <a href="#gates" data-i18n="nav_gates">G0–G8 Tutorial</a>
+        <a href="#quickstart" data-i18n="nav_quick">Quickstart</a>
+        <a href="#skills" data-i18n="nav_skills">11 Skills</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button">中文 / EN</button>
+        <a class="btn-gold" href="https://github.com/Zq1641/ai-cinema-pipeline" target="_blank" rel="noopener">★ GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container hero">
+      <div class="eyebrow" data-i18n="hero_eyebrow">MIT OPEN SOURCE · v3.2 · BILINGUAL EN / 中文</div>
+      <h1 data-i18n="hero_title">One-Line Idea to <span>Shippable AI Cinema.</span></h1>
+      <p class="hero-sub" data-i18n="hero_sub">
+        Stop piecing together random 5-second clips. Run a deterministic, gate-enforced film studio inside Claude Code, Antigravity, Cursor, or Codex — outputting a Hollywood Screenplay (.docx), an 8-Sheet 35-Column Master Workbook (.xlsx), 6/4-Grid Character Cards, @MAP/@ROUTE blocking diagrams, Blender EEVEE previs, and pure raw video prompts.
+      </p>
+
+      <div class="hero-ctas">
+        <a class="btn-gold" href="#quickstart" data-i18n="cta_start">Start in 30 Seconds</a>
+        <a class="btn-outline" href="https://github.com/Zq1641/ai-cinema-pipeline/tree/main/examples/rain-courier-45s" target="_blank" rel="noopener" data-i18n="cta_samples">Inspect Sample Outputs (.docx + .xlsx)</a>
+        <a class="btn-outline" href="https://github.com/Zq1641/ai-cinema-pipeline/discussions" target="_blank" rel="noopener" data-i18n="cta_discuss">Join Discussions</a>
+      </div>
+
+      <div class="install-bar">
+        <code id="heroInstallCmd">curl -fsSL https://raw.githubusercontent.com/Zq1641/ai-cinema-pipeline/main/install.sh | bash</code>
+        <button class="copy-btn" data-copy="heroInstallCmd" data-i18n="copy_btn">Copy</button>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><b>11 Skills</b><span data-i18n="stat_1">1 Chief Director + 10 Single-File Crafts</span></div>
+        <div class="stat"><b>17 Scripts</b><span data-i18n="stat_2">Deterministic Python Gates &amp; Exporters</span></div>
+        <div class="stat"><b>8 Sheets / 35 Cols</b><span data-i18n="stat_3">All-in-One Production Master .xlsx</span></div>
+        <div class="stat"><b>4–30s Oners</b><span data-i18n="stat_4">Pure Raw Footage, Zero Baked Fades</span></div>
+      </div>
+    </div>
+
+    <!-- Showcase -->
+    <section id="showcase">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker" data-i18n="show_kicker">01 · VERIFIED PRODUCTION SHOWCASE</div>
+          <h2 data-i18n="show_title">See What One Prompt Actually Produces</h2>
+          <p data-i18n="show_sub">Real deliverables generated from a single brief ("The Last Vial", 45s neo-noir short) and verified with 0 errors by validate_master_xlsx.py.</p>
+        </div>
+
+        <div class="showcase-grid">
+          <div class="card highlight">
+            <!-- REAL_FILM_VIDEO_DROP_IN_SLOT:
+                 Replace or prepend this stage block with your rendered <video controls autoplay muted loop playsinline src="..."></video>
+                 or <img> storyboard frames once uploaded to assets/ or examples/. -->
+            <div class="media-slot">
+              <div class="media-slot-head">
+                <strong data-i18n="slot_title">Featured Demo: "The Last Vial" (45s Neo-Noir Metro Chase)</strong>
+                <span class="badge-pass">[PASS] Stage=g4 | Segments=5 | Total=45.0s | Errors=0</span>
+              </div>
+              <p style="font-size:14px;color:var(--text-soft);" data-i18n="slot_desc">
+                Includes protected E001 atmospheric cold-open, 15s Steadicam turnstile one-take with lit BLENDER_EEVEE previs control, continuous @PROP_AMBER_VIAL transfer to chest holster, and 16:9 6-Grid mid-gray character card.
+              </p>
+              <div class="shot-strip">
+                <div class="shot-chip"><b>S01 · 6s</b><span data-i18n="s01_lbl">E001 Empty Rain Stairs</span></div>
+                <div class="shot-chip"><b>S02 · 8s</b><span data-i18n="s02_lbl">Kai Entry + Vial</span></div>
+                <div class="shot-chip"><b>S03 · 15s</b><span data-i18n="s03_lbl">Steadicam + Blender V2V</span></div>
+                <div class="shot-chip"><b>S04 · 9s</b><span data-i18n="s04_lbl">Holster Prop Transfer</span></div>
+                <div class="shot-chip"><b>S05 · 7s</b><span data-i18n="s05_lbl">Train Door Seal</span></div>
+              </div>
+            </div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--muted);" data-i18n="slot_cmd_label">Verify locally with:</div>
+            <div class="code-block">python3 en/skills/00-cinema-pipeline/scripts/validate_master_xlsx.py examples/rain-courier-45s/The_Last_Vial_AI_Production_Master.xlsx --target-duration 45.0 --stage g4</div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:14px;font-size:18px;" data-i18n="deliv_head">Included Repo Artifacts</h3>
+            <div class="deliverable-list">
+              <a class="deliv-item" href="https://github.com/Zq1641/ai-cinema-pipeline/blob/main/examples/rain-courier-45s/The_Last_Vial_Screenplay.docx" target="_blank" rel="noopener">
+                <div>
+                  <strong>The_Last_Vial_Screenplay.docx</strong>
+                  <small data-i18n="d1_sub">Hollywood Courier New .docx exported by 01-screenplay</small>
+                </div>
+                <span class="chip">.docx →</span>
+              </a>
+              <a class="deliv-item" href="https://github.com/Zq1641/ai-cinema-pipeline/blob/main/examples/rain-courier-45s/The_Last_Vial_AI_Production_Master.xlsx" target="_blank" rel="noopener">
+                <div>
+                  <strong>The_Last_Vial_AI_Production_Master.xlsx</strong>
+                  <small data-i18n="d2_sub">8-Sheet, 35-Column Master Workbook (G4 verified)</small>
+                </div>
+                <span class="chip">.xlsx →</span>
+              </a>
+              <a class="deliv-item" href="https://github.com/Zq1641/ai-cinema-pipeline/blob/main/examples/rain-courier-45s/master_plan.json" target="_blank" rel="noopener">
+                <div>
+                  <strong>master_plan.json</strong>
+                  <small data-i18n="d3_sub">Full JSON source for 16:9 6-Grid, @MAP_*, @ROUTE_* &amp; Seedance 2.5</small>
+                </div>
+                <span class="chip">.json →</span>
+              </a>
+              <a class="deliv-item" href="https://github.com/Zq1641/ai-cinema-pipeline/blob/main/examples/rain-courier-45s/script.md" target="_blank" rel="noopener">
+                <div>
+                  <strong>script.md</strong>
+                  <small data-i18n="d4_sub">Markdown screenplay source input</small>
+                </div>
+                <span class="chip">.md →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problems -->
+    <section id="problems">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker" data-i18n="prob_kicker">02 · WHY GENERIC AI VIDEO PROMPTS FAIL</div>
+          <h2 data-i18n="prob_title">6 Fatal AIGC Failures — Fixed by Engineering Rules</h2>
+          <p data-i18n="prob_sub">Pretty 5-second clips aren't a movie. This pipeline locks continuity, spatial geography, and editorial discipline before you spend credits rendering.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card pain-card">
+            <h3 data-i18n="p1_t">1. Vanishing Props</h3>
+            <div class="pain-bad" data-i18n="p1_b">Problem: Hero holds a vial outside, walks inside empty-handed.</div>
+            <div class="pain-good" data-i18n="p1_g"><b>Fix:</b> Sheet 1 Cols 14–15 lock Incoming/Outgoing hand-prop state; Python blocks <code>DROPPED_PROP</code> unless a prop-exit event occurs.</div>
+          </div>
+          <div class="card pain-card">
+            <h3 data-i18n="p2_t">2. Character Drift</h3>
+            <div class="pain-bad" data-i18n="p2_b">Problem: Messy legacy 3-view prompts distort faces across angles.</div>
+            <div class="pain-good" data-i18n="p2_g"><b>Fix:</b> v3.2 Dual-Format Character Cards (16:9 6-Grid / 9:16 4-Grid) on solid neutral mid-gray with soft facial + crisp rim light &amp; pixel verification.</div>
+          </div>
+          <div class="card pain-card">
+            <h3 data-i18n="p3_t">3. Spatial Disorientation</h3>
+            <div class="pain-bad" data-i18n="p3_b">Problem: Characters teleport across rooms and cross the 180° axis.</div>
+            <div class="pain-good" data-i18n="p3_g"><b>Fix:</b> Mandatory <code>@MAP_*</code> top-down floorplans + <code>@ROUTE_*</code> protagonist paths cited in every video prompt.</div>
+          </div>
+          <div class="card pain-card">
+            <h3 data-i18n="p4_t">4. Deleted Empty Shots</h3>
+            <div class="pain-bad" data-i18n="p4_b">Problem: Agents rush 01→08 and strip atmospheric breathing shots.</div>
+            <div class="pain-good" data-i18n="p4_g"><b>Fix:</b> Hard G0–G8 human approval gates + Sheet 8 <code>E001...</code> environmental shot coverage audit.</div>
+          </div>
+          <div class="card pain-card">
+            <h3 data-i18n="p5_t">5. Baked-In Black Fades</h3>
+            <div class="pain-bad" data-i18n="p5_b">Problem: Generators bake sloppy dissolves/fades into raw clips.</div>
+            <div class="pain-good" data-i18n="p5_g"><b>Fix:</b> Pure Raw Footage Law bans fade/dissolve directives (while whitelisting negative guardrails) so editors own timing.</div>
+          </div>
+          <div class="card pain-card">
+            <h3 data-i18n="p6_t">6. Muddy 3D &amp; Score Rejections</h3>
+            <div class="pain-bad" data-i18n="p6_b">Problem: Unlit clay previs blurs; Suno blocks real composer names.</div>
+            <div class="pain-good" data-i18n="p6_g"><b>Fix:</b> Lit color-coded <code>BLENDER_EEVEE</code> previs with frame QA + Sheet 7 blocks 20+ real composer names.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Gate Explorer -->
+    <section id="gates">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker" data-i18n="gate_kicker">03 · STEP-BY-STEP INTERACTIVE TUTORIAL (G0 → G8)</div>
+          <h2 data-i18n="gate_title">Walk Through Every Production Gate</h2>
+          <p data-i18n="gate_sub">Click any stage below to see which Skill runs it, what files are produced, which script checks it, and the exact prompt to type into your agent.</p>
+        </div>
+
+        <div class="gate-tabs" id="gateTabs"></div>
+        <div class="gate-panel" id="gatePanel"></div>
+      </div>
+    </section>
+
+    <!-- Quickstart -->
+    <section id="quickstart">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker" data-i18n="quick_kicker">04 · 30-SECOND INSTALL &amp; SETUP</div>
+          <h2 data-i18n="quick_title">Works in Claude Code, Antigravity, Cursor &amp; Codex</h2>
+          <p data-i18n="quick_sub">Pick your AI coding agent and preferred language pack (EN or 中文) to get the exact install command.</p>
+        </div>
+
+        <div class="agent-tabs" id="agentTabs">
+          <button class="agent-tab active" data-agent="claude">Claude Code</button>
+          <button class="agent-tab" data-agent="antigravity">Antigravity</button>
+          <button class="agent-tab" data-agent="cursor">Cursor</button>
+          <button class="agent-tab" data-agent="codex">Codex</button>
+          <button class="agent-tab" data-agent="all">All Agents</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <strong id="agentTitle">Claude Code (~/.claude/skills)</strong>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="copy-btn" id="packLangBtn" type="button">Pack: EN</button>
+              <button class="copy-btn" data-copy="agentCmd" data-i18n="copy_btn">Copy</button>
+            </div>
+          </div>
+          <div class="code-block" id="agentCmd">curl -fsSL https://raw.githubusercontent.com/Zq1641/ai-cinema-pipeline/main/install.sh | bash -s -- --lang en --target claude --with-deps</div>
+          <p style="font-size:13px;color:var(--muted);margin-top:12px;" id="agentNote">Installs all 11 skills into ~/.claude/skills and installs python-docx, openpyxl, and pillow for deterministic validation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 Skills & Model Routing -->
+    <section id="skills">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker" data-i18n="skill_kicker">05 · ARCHITECTURE &amp; 2026 MODEL ROUTING</div>
+          <h2 data-i18n="skill_title">1 Front-Office Director + 10 Single-File Craft Skills</h2>
+          <p data-i18n="skill_sub">Every craft skill is self-contained in a single file so LLMs never skip external references under long context. You can run the full pipeline or trigger any single craft standalone.</p>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:28px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Skill</th>
+                <th data-i18n="th_role">Role</th>
+                <th data-i18n="th_out">Core Outputs &amp; Deterministic Scripts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>chief-director</code></td><td data-i18n="r_cd">Front-Office Director</td><td data-i18n="o_cd">Unified user entry, Vol.01–10 Hollywood KB lock, G0–G8 gates, Blender frame QA</td></tr>
+              <tr><td><code>00-cinema-pipeline</code></td><td data-i18n="r_00">Back-Office QA Engine</td><td data-i18n="o_00"><code>validate_master_xlsx.py</code>, <code>check_prompt_budget.py</code>, <code>validate_continuity.py</code></td></tr>
+              <tr><td><code>01-screenplay</code></td><td data-i18n="r_01">Hollywood Screenwriter</td><td data-i18n="o_01">7 mentors, Save the Cat! 15 beats, 6-layer audit, <code>export_screenplay_docx.py</code></td></tr>
+              <tr><td><code>02-pony-cinecut-plan</code></td><td data-i18n="r_02">Workbook Architect</td><td data-i18n="o_02">D1–D16/E1–E18, 4–30s cuts, <code>@MAP_*</code>/<code>@ROUTE_*</code>, <code>generate_master_xlsx.py</code></td></tr>
+              <tr><td><code>03-lira-image</code></td><td data-i18n="r_03">Production Designer</td><td data-i18n="o_03">16:9 6-Grid / 9:16 4-Grid cards + 4 native-pixel scripts (<code>compose_character_card.py</code> etc.)</td></tr>
+              <tr><td><code>04-acting-system</code></td><td data-i18n="r_04">Performance Director</td><td data-i18n="o_04">Behavior-under-pressure, 6 Eye-Life laws, locked voice prompts (Sheet 1 &amp; 2)</td></tr>
+              <tr><td><code>05-cinedance-director</code></td><td data-i18n="r_05">AI Video Director</td><td data-i18n="o_05">Uncapped 12-section Seedance 2.5 prompts, zero baked fades, <code>validate_video_prompt.py</code></td></tr>
+              <tr><td><code>06-cine-score-composer</code></td><td data-i18n="r_06">Film Composer</td><td data-i18n="o_06">3-round Spotting SOP, 11-composer safe table, <code>validate_score_brief.py</code></td></tr>
+              <tr><td><code>07-cinematographer-blender</code></td><td data-i18n="r_07">DP &amp; 3D Previs</td><td data-i18n="o_07">Color-coded lit <code>BLENDER_EEVEE</code> 15–30s oners, <code>validate_previs_spec.py</code></td></tr>
+              <tr><td><code>08-editor-editroom</code></td><td data-i18n="r_08">Supervising Editor</td><td data-i18n="o_08">43-tool Editroom MCP assembly, -14/-16/-23 LUFS export, <code>validate_edit_plan.py</code></td></tr>
+              <tr><td><code>09-canvas-orchestrator</code></td><td data-i18n="r_09">Infinite Canvas Eng.</td><td data-i18n="o_09">LibTV MCP 1:1 nodes, <code>card</code> &amp; <code>atomic</code> modes, <code>build_canvas_plan.py</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_dom">Domain</th>
+                <th data-i18n="th_plat">2026 Model Routing</th>
+                <th data-i18n="th_floor">EN / 中文 Detail Floor (Unlimited Max)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-i18n="m_vid">Primary Video</td><td><strong>Seedance 2.5</strong> (MAGI-2 / Kling 4.0 / Veo 3.1 / Sora 2 / Runway 4.5)</td><td><code>≥ 1,500 chars (EN)</code> / <code>≥ 900 chars (中文)</code></td></tr>
+              <tr><td data-i18n="m_photo">Photoreal Stills</td><td><strong>Seedream 5.5</strong> / <strong>Nano Banana Pro</strong></td><td><code>≥ 450 chars (EN)</code> / <code>≥ 250 chars (中文)</code></td></tr>
+              <tr><td data-i18n="m_styl">Concept Stills</td><td><strong>Midjourney</strong> (+ GPT Image 2.6 / FLUX.2)</td><td><code>≥ 350 chars (EN)</code> / <code>≥ 200 chars (中文)</code></td></tr>
+              <tr><td data-i18n="m_score">Score &amp; Foley</td><td><strong>Suno v4.5–5.5</strong> / <strong>Udio v1.5–2</strong></td><td><code>≥ 180 chars (EN)</code> / <code>≥ 90 chars (中文)</code> · Instrumental Lock</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">06 · FAQ</div>
+          <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-grid">
+          <div class="card faq-item">
+            <h4 data-i18n="fq1_q">Do I have to run the entire G0–G8 pipeline every time?</h4>
+            <p data-i18n="fq1_a">No. Every craft skill supports standalone triggering—you can invoke chief-director just to write or doctor a screenplay, design 16:9 6-Grid character cards, generate Seedance 2.5 prompts, or compose Suno instrumental briefs.</p>
+          </div>
+          <div class="card faq-item">
+            <h4 data-i18n="fq2_q">Do I need Blender or Editroom MCP installed to use this?</h4>
+            <p data-i18n="fq2_a">Both are 100% optional. You only need python-docx, openpyxl, and pillow if you want to run the deterministic .docx/.xlsx export and validation scripts locally.</p>
+          </div>
+          <div class="card faq-item">
+            <h4 data-i18n="fq3_q">Why does v3.2 replace legacy 3-view character turnarounds?</h4>
+            <p data-i18n="fq3_a">3-view prompts drift across panels and bake messy backgrounds. v3.2 enforces 16:9 6-Grid or 9:16 4-Grid cards on a uniform mid-gray studio backdrop with soft facial key light and sharp rim light, plus native-pixel verification scripts.</p>
+          </div>
+          <div class="card faq-item">
+            <h4 data-i18n="fq4_q">What is the license?</h4>
+            <p data-i18n="fq4_a">MIT License (see LICENSE and NOTICE.md for third-party methodology attributions to Higgsfield AI and character-asset-card).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>PONY ATELIER · AI Cinema Pipeline v3.2 · MIT License</div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="https://github.com/Zq1641/ai-cinema-pipeline" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="https://github.com/Zq1641/ai-cinema-pipeline/blob/main/README_ZH.md" target="_blank" rel="noopener">中文 README</a>
+        <a href="https://github.com/Zq1641/ai-cinema-pipeline/blob/main/ARCHITECTURE-UPGRADE-v3.md" target="_blank" rel="noopener">v3.2 Architecture</a>
+        <a href="https://github.com/Zq1641/ai-cinema-pipeline/discussions" target="_blank" rel="noopener">Discussions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      en: {
+        nav_showcase: "Showcase",
+        nav_problems: "Why It Works",
+        nav_gates: "G0–G8 Tutorial",
+        nav_quick: "Quickstart",
+        nav_skills: "11 Skills",
+        hero_eyebrow: "MIT OPEN SOURCE · v3.2 · BILINGUAL EN / 中文",
+        hero_title: "One-Line Idea to <span>Shippable AI Cinema.</span>",
+        hero_sub: "Stop piecing together random 5-second clips. Run a deterministic, gate-enforced film studio inside Claude Code, Antigravity, Cursor, or Codex — outputting a Hollywood Screenplay (.docx), an 8-Sheet 35-Column Master Workbook (.xlsx), 6/4-Grid Character Cards, @MAP/@ROUTE blocking diagrams, Blender EEVEE previs, and pure raw video prompts.",
+        cta_start: "Start in 30 Seconds",
+        cta_samples: "Inspect Sample Outputs (.docx + .xlsx)",
+        cta_discuss: "Join Discussions",
+        copy_btn: "Copy",
+        stat_1: "1 Chief Director + 10 Single-File Crafts",
+        stat_2: "Deterministic Python Gates & Exporters",
+        stat_3: "All-in-One Production Master .xlsx",
+        stat_4: "Pure Raw Footage, Zero Baked Fades",
+        show_kicker: "01 · VERIFIED PRODUCTION SHOWCASE",
+        show_title: "See What One Prompt Actually Produces",
+        show_sub: "Real deliverables generated from a single brief (\"The Last Vial\", 45s neo-noir short) and verified with 0 errors by validate_master_xlsx.py.",
+        slot_title: "Featured Demo: \"The Last Vial\" (45s Neo-Noir Metro Chase)",
+        slot_desc: "Includes protected E001 atmospheric cold-open, 15s Steadicam turnstile one-take with lit BLENDER_EEVEE previs control, continuous @PROP_AMBER_VIAL transfer to chest holster, and 16:9 6-Grid mid-gray character card.",
+        s01_lbl: "E001 Empty Rain Stairs",
+        s02_lbl: "Kai Entry + Vial",
+        s03_lbl: "Steadicam + Blender V2V",
+        s04_lbl: "Holster Prop Transfer",
+        s05_lbl: "Train Door Seal",
+        slot_cmd_label: "Verify locally with:",
+        deliv_head: "Included Repo Artifacts",
+        d1_sub: "Hollywood Courier New .docx exported by 01-screenplay",
+        d2_sub: "8-Sheet, 35-Column Master Workbook (G4 verified)",
+        d3_sub: "Full JSON source for 16:9 6-Grid, @MAP_*, @ROUTE_* & Seedance 2.5",
+        d4_sub: "Markdown screenplay source input",
+        prob_kicker: "02 · WHY GENERIC AI VIDEO PROMPTS FAIL",
+        prob_title: "6 Fatal AIGC Failures — Fixed by Engineering Rules",
+        prob_sub: "Pretty 5-second clips aren't a movie. This pipeline locks continuity, spatial geography, and editorial discipline before you spend credits rendering.",
+        p1_t: "1. Vanishing Props",
+        p1_b: "Problem: Hero holds a vial outside, walks inside empty-handed.",
+        p1_g: "<b>Fix:</b> Sheet 1 Cols 14–15 lock Incoming/Outgoing hand-prop state; Python blocks <code>DROPPED_PROP</code> unless a prop-exit event occurs.",
+        p2_t: "2. Character Drift",
+        p2_b: "Problem: Messy legacy 3-view prompts distort faces across angles.",
+        p2_g: "<b>Fix:</b> v3.2 Dual-Format Character Cards (16:9 6-Grid / 9:16 4-Grid) on solid neutral mid-gray with soft facial + crisp rim light & pixel verification.",
+        p3_t: "3. Spatial Disorientation",
+        p3_b: "Problem: Characters teleport across rooms and cross the 180° axis.",
+        p3_g: "<b>Fix:</b> Mandatory <code>@MAP_*</code> top-down floorplans + <code>@ROUTE_*</code> protagonist paths cited in every video prompt.",
+        p4_t: "4. Deleted Empty Shots",
+        p4_b: "Problem: Agents rush 01→08 and strip atmospheric breathing shots.",
+        p4_g: "<b>Fix:</b> Hard G0–G8 human approval gates + Sheet 8 <code>E001...</code> environmental shot coverage audit.",
+        p5_t: "5. Baked-In Black Fades",
+        p5_b: "Problem: Generators bake sloppy dissolves/fades into raw clips.",
+        p5_g: "<b>Fix:</b> Pure Raw Footage Law bans fade/dissolve directives (while whitelisting negative guardrails) so editors own timing.",
+        p6_t: "6. Muddy 3D & Score Rejections",
+        p6_b: "Problem: Unlit clay previs blurs; Suno blocks real composer names.",
+        p6_g: "<b>Fix:</b> Lit color-coded <code>BLENDER_EEVEE</code> previs with frame QA + Sheet 7 blocks 20+ real composer names.",
+        gate_kicker: "03 · STEP-BY-STEP INTERACTIVE TUTORIAL (G0 → G8)",
+        gate_title: "Walk Through Every Production Gate",
+        gate_sub: "Click any stage below to see which Skill runs it, what files are produced, which script checks it, and the exact prompt to type into your agent.",
+        quick_kicker: "04 · 30-SECOND INSTALL & SETUP",
+        quick_title: "Works in Claude Code, Antigravity, Cursor & Codex",
+        quick_sub: "Pick your AI coding agent and preferred language pack (EN or 中文) to get the exact install command.",
+        skill_kicker: "05 · ARCHITECTURE & 2026 MODEL ROUTING",
+        skill_title: "1 Front-Office Director + 10 Single-File Craft Skills",
+        skill_sub: "Every craft skill is self-contained in a single file so LLMs never skip external references under long context. You can run the full pipeline or trigger any single craft standalone.",
+        th_role: "Role", th_out: "Core Outputs & Deterministic Scripts",
+        th_dom: "Domain", th_plat: "2026 Model Routing", th_floor: "EN / 中文 Detail Floor (Unlimited Max)",
+        r_cd: "Front-Office Director", o_cd: "Unified user entry, Vol.01–10 Hollywood KB lock, G0–G8 gates, Blender frame QA",
+        r_00: "Back-Office QA Engine", o_00: "validate_master_xlsx.py, check_prompt_budget.py, validate_continuity.py",
+        r_01: "Hollywood Screenwriter", o_01: "7 mentors, Save the Cat! 15 beats, 6-layer audit, export_screenplay_docx.py",
+        r_02: "Workbook Architect", o_02: "D1–D16/E1–E18, 4–30s cuts, @MAP_*/@ROUTE_*, generate_master_xlsx.py",
+        r_03: "Production Designer", o_03: "16:9 6-Grid / 9:16 4-Grid cards + 4 native-pixel scripts (compose_character_card.py etc.)",
+        r_04: "Performance Director", o_04: "Behavior-under-pressure, 6 Eye-Life laws, locked voice prompts (Sheet 1 & 2)",
+        r_05: "AI Video Director", o_05: "Uncapped 12-section Seedance 2.5 prompts, zero baked fades, validate_video_prompt.py",
+        r_06: "Film Composer", o_06: "3-round Spotting SOP, 11-composer safe table, validate_score_brief.py",
+        r_07: "DP & 3D Previs", o_07: "Color-coded lit BLENDER_EEVEE 15–30s oners, validate_previs_spec.py",
+        r_08: "Supervising Editor", o_08: "43-tool Editroom MCP assembly, -14/-16/-23 LUFS export, validate_edit_plan.py",
+        r_09: "Infinite Canvas Eng.", o_09: "LibTV MCP 1:1 nodes, card & atomic modes, build_canvas_plan.py",
+        m_vid: "Primary Video", m_photo: "Photoreal Stills", m_styl: "Concept Stills", m_score: "Score & Foley",
+        faq_title: "Frequently Asked Questions",
+        fq1_q: "Do I have to run the entire G0–G8 pipeline every time?",
+        fq1_a: "No. Every craft skill supports standalone triggering—you can invoke chief-director just to write or doctor a screenplay, design 16:9 6-Grid character cards, generate Seedance 2.5 prompts, or compose Suno instrumental briefs.",
+        fq2_q: "Do I need Blender or Editroom MCP installed to use this?",
+        fq2_a: "Both are 100% optional. You only need python-docx, openpyxl, and pillow if you want to run the deterministic .docx/.xlsx export and validation scripts locally.",
+        fq3_q: "Why does v3.2 replace legacy 3-view character turnarounds?",
+        fq3_a: "3-view prompts drift across panels and bake messy backgrounds. v3.2 enforces 16:9 6-Grid or 9:16 4-Grid cards on a uniform mid-gray studio backdrop with soft facial key light and sharp rim light, plus native-pixel verification scripts.",
+        fq4_q: "What is the license?",
+        fq4_a: "MIT License (see LICENSE and NOTICE.md for third-party methodology attributions to Higgsfield AI and character-asset-card)."
+      },
+      zh: {
+        nav_showcase: "成片与样例",
+        nav_problems: "核心痛点",
+        nav_gates: "G0–G8 教程",
+        nav_quick: "30秒安装",
+        nav_skills: "11门技能",
+        hero_eyebrow: "MIT 开源 · v3.2 · 中英全栈双语",
+        hero_title: "从一句话灵感，到<span>可交付的 AI 电影工程。</span>",
+        hero_sub: "别再用抽卡提示词拼凑 5 秒碎片视频了。把“1 位总导演 + 10 门满血执行工种 + 17 道 Python 确定性校验脚本”直接装进 Claude Code、Antigravity、Cursor 或 Codex，交付好莱坞格式剧本 (.docx)、8-Sheet 35 列防穿帮总表 (.xlsx)、6/4 宫格资产卡、俯视图动线与纯净视频提示词。",
+        cta_start: "30 秒一键开拍",
+        cta_samples: "查看全套实战样例 (.docx + .xlsx)",
+        cta_discuss: "加入 Discussions 交流",
+        copy_btn: "复制",
+        stat_1: "1 位总导演 + 10 门单文件工种",
+        stat_2: "确定性 Python 校验与导出脚本",
+        stat_3: "全合一制片总表（仅 2 个交付文件）",
+        stat_4: "纯净原生视频，严禁烘焙黑场叠化",
+        show_kicker: "01 · 可验证实战样例展示",
+        show_title: "看一条指令到底能产出什么工程级成果",
+        show_sub: "以下文件由单条创意指令（45 秒雨夜地铁短片《The Last Vial》）直接生成，并通过 validate_master_xlsx.py 0 报错通关。",
+        slot_title: "精选样例：《The Last Vial》（45 秒赛博雨夜地铁追逐）",
+        slot_desc: "包含受保护的 E001 氛围空镜、带 BLENDER_EEVEE 彩码预演的 15 秒斯坦尼康一镜到底、@PROP_AMBER_VIAL 跨镜入袋交接，以及 16:9 六宫格纯灰棚拍人物卡。",
+        s01_lbl: "E001 雨夜空镜",
+        s02_lbl: "主角入镜+药剂",
+        s03_lbl: "15s 长镜+3D预演",
+        s04_lbl: "入袋交接动作",
+        s05_lbl: "车门闭合收尾",
+        slot_cmd_label: "本地一键复现检验命令：",
+        deliv_head: "仓库内置可下载交付物",
+        d1_sub: "01-screenplay 导出的好莱坞标准 .docx 剧本",
+        d2_sub: "8-Sheet 35 列全合一制片总表（G4 校验 0 报错）",
+        d3_sub: "含 6 宫格、@MAP_*、@ROUTE_* 与 Seedance 2.5 完整数据源",
+        d4_sub: "Markdown 源剧本输入文件",
+        prob_kicker: "02 · 为什么普通 AI 提示词拍不出电影？",
+        prob_title: "6 大 AIGC 翻车死穴 —— 全部用工程规则焊死",
+        prob_sub: "好看的 5 秒碎片拼不成电影。本管线在花钱出片前，用门禁和脚本死锁连贯性、空间地理与剪辑纪律。",
+        p1_t: "1. 跨镜道具神秘消失",
+        p1_b: "痛点：门外手里拎着箱子/药剂，进屋后手里空空如也。",
+        p1_g: "<b>根治：</b>Sheet 1 第 14–15 列死锁 Incoming/Outgoing 状态，无退场事件直接报 <code>DROPPED_PROP</code> 硬拦截。",
+        p2_t: "2. 人物换镜崩脸",
+        p2_b: "痛点：旧版三视图精度低、背景脏，换角度就变脸。",
+        p2_g: "<b>根治：</b>v3.2 16:9 六宫格 / 9:16 四宫格纯中灰棚拍 + 柔和面光与凌厉轮廓光，配套原像素无损拼合脚本。",
+        p3_t: "3. 空间瞬移与越轴",
+        p3_b: "痛点：角色在场景里乱走穿模，机位越轴没法剪。",
+        p3_g: "<b>根治：</b>Sheet 3 强制建档 <code>@MAP_*</code> 垂直俯视图与 <code>@ROUTE_*</code> 主角动线图，视频词强制引用。",
+        p4_t: "4. 乱删空镜 & 一口气抢跑",
+        p4_b: "痛点：Agent 跳过确认一口气跑完，删光环境氛围空镜。",
+        p4_g: "<b>根治：</b>G0–G8 八道人类拍板门禁 + Sheet 8 独立编号 <code>E001...</code> 保护呼吸空镜。",
+        p5_t: "5. 擅自烘焙黑场叠化",
+        p5_b: "痛点：AI 生成原片自带淡入淡出和黑场，后期根本没法接。",
+        p5_g: "<b>根治：</b>确立纯净原片铁律，脚本硬拦截叠化/黑场指令，同时放行否定护栏避免误报。",
+        p6_t: "6. 灰白模糊掉 & 配乐拒审",
+        p6_b: "痛点：无光灰模夜景糊成一团；Suno 写作曲家真名被拦截。",
+        p6_g: "<b>根治：</b>彩码带光 <code>BLENDER_EEVEE</code> 预演 + 抽帧视觉验收；Sheet 7 拦截 20+ 真人作曲家姓名。",
+        gate_kicker: "03 · 保姆级分步交互教程（G0 → G8）",
+        gate_title: "点选每一道制片门禁，照着直接开拍",
+        gate_sub: "点击下方任意阶段，查看对应 Skill、产出文件、校验脚本与可直接复制的对话指令。",
+        quick_kicker: "04 · 30 秒一键安装与接入",
+        quick_title: "原生适配 Claude Code、Antigravity、Cursor 与 Codex",
+        quick_sub: "选择你使用的 AI 编程工具和语言包（全英文或全中文），一键复制安装命令。",
+        skill_kicker: "05 · 全栈架构与 2026 模型路由基准",
+        skill_title: "1 位总导演前台 + 10 门单文件满血工种",
+        skill_sub: "所有执行工种采用单文件满血结构，绝不因跳读外置子文件而缩水；既可全流程统筹，也可任意单环节独立触发。",
+        th_role: "定位", th_out: "核心产出与确定性脚本",
+        th_dom: "创作领域", th_plat: "2026 主力模型路由", th_floor: "中英细节下限（不设上限）",
+        r_cd: "总导演前台", o_cd: "唯一对话入口、10 卷百科检索锁、G0–G8 门禁、Blender 抽帧视觉验收",
+        r_00: "后台总控质检", o_00: "validate_master_xlsx.py / check_prompt_budget.py / validate_continuity.py",
+        r_01: "好莱坞编剧", o_01: "7 导师叙事引擎、救猫咪 15 节拍、6 层排雷、export_screenplay_docx.py",
+        r_02: "分镜与总表架构", o_02: "D1–D16/E1–E18、4–30s 分段、@MAP_*/@ROUTE_*、generate_master_xlsx.py",
+        r_03: "美术与资产设计", o_03: "16:9 六宫格 / 9:16 四宫格资产卡 + 4 个原像素无损校验脚本",
+        r_04: "表演与声优导演", o_04: "压力下微动作、眼神法则、锁定音色档案（联动 Sheet 1 & 2）",
+        r_05: "AI 视频执行导演", o_05: "不限字数 12 段 Seedance 2.5 提示词、零黑场纯净原片、validate_video_prompt.py",
+        r_06: "影视配乐总监", o_06: "3 轮 11 问 Spotting、11 组安全情绪替换矩阵、validate_score_brief.py",
+        r_07: "摄影指导与3D预演", o_07: "15–30s 彩码带光 BLENDER_EEVEE 预演、validate_previs_spec.py",
+        r_08: "后期精剪总监", o_08: "43 工具 Editroom MCP 自动剪辑、-14/-16/-23 LUFS 导出、validate_edit_plan.py",
+        r_09: "无限画布工程师", o_09: "LibTV 桌面端 MCP 1:1 零重叠建点连线（整卡/原子双模式）、build_canvas_plan.py",
+        m_vid: "主力视频生成", m_photo: "写实精修静帧", m_styl: "风格化概念图", m_score: "配乐与音效",
+        faq_title: "常见问题 FAQ",
+        fq1_q: "每次都必须从 G0 跑到 G8 吗？",
+        fq1_a: "不需要。每个工种都支持单点独立触发——你可以只叫 chief-director 写小说/改剧本、单独做 16:9 六宫格人物资产卡、只写 Seedance 2.5 提示词，或者只生成 Suno 纯器乐配乐。",
+        fq2_q: "必须安装 Blender 或 Editroom MCP 才能用吗？",
+        fq2_a: "两者都是 100% 按需可选组件。日常运行本地导出和全表校验，只需安装 python-docx、openpyxl 和 pillow 三个常见 Python 库。",
+        fq3_q: "为什么 v3.2 要废除旧版三视图？",
+        fq3_a: "旧版三视图容易串脸且背景杂乱。v3.2 统一锁定纯中灰影棚背景 + 柔和面光 + 凌厉轮廓光，并提供 16:9 六宫格 / 9:16 四宫格双版式与原像素无损拼合脚本。",
+        fq4_q: "开源协议是什么？",
+        fq4_a: "采用标准 MIT 协议开源（第三方方法论致敬 Higgsfield AI 与 character-asset-card，详见 NOTICE.md）。"
+      }
+    };
+
+    const GATES = [
+      {
+        id: "G0–G1",
+        en: {
+          title: "G0 Alignment & G1 Hollywood Screenplay",
+          skills: ["chief-director", "01-screenplay"],
+          script: "export_screenplay_docx.py",
+          summary: "Chief Director aligns tone, aspect ratio, runtime, and platform in 2–4 crisp questions (referencing Vol.01–10 KB), then 01-screenplay crafts and audits the story across 6 plot-hole layers before exporting {Project}_Screenplay.docx.",
+          prompt: "Call chief-director: I want to direct a 45-second noir sci-fi short film about a courier protecting an amber glass vial in a flooded metro station. Let's align G0 and draft the screenplay."
+        },
+        zh: {
+          title: "G0 创作对齐 & G1 好莱坞标准剧本",
+          skills: ["chief-director", "01-screenplay"],
+          script: "export_screenplay_docx.py",
+          summary: "总导演先用 2–4 个问题对齐基调、画幅、时长与出片平台（强制检索 10 卷本地 KB），再由 01-screenplay 通过 6 层防漏洞自检导出 {项目名}_剧本.docx，等你拍板后才进入分镜。",
+          prompt: "呼叫 chief-director：我想拍一条 45 秒的赛博雨夜短片，讲快递员在暴雨地铁站守护一枚发光琥珀药剂。请先和我对齐 G0 并出第一版剧本。"
+        }
+      },
+      {
+        id: "G2",
+        en: {
+          title: "G2 4–30s Storyboard & Master Workbook Skeleton",
+          skills: ["02-pony-cinecut-plan", "00-cinema-pipeline"],
+          script: "generate_master_xlsx.py + validate_master_xlsx.py --stage g2",
+          summary: "Breaks the approved script into elastic 4–30s segments (8–20s fluent shot groups & 15–30s signature one-takes), locks Incoming/Outgoing prop continuity, registers @MAP_* / @ROUTE_* / @HERO_* tags, and protects E001 atmosphere shots in Sheet 8.",
+          prompt: "Screenplay is locked (G1 approved). Proceed to G2: break it into a 45s 8-Sheet Master Workbook with an E001 atmospheric cold-open, a 15s Steadicam turnstile oner, and full @MAP_*/@ROUTE_* registration."
+        },
+        zh: {
+          title: "G2 4–30s 弹性分镜 & 8-Sheet 总表骨架",
+          skills: ["02-pony-cinecut-plan", "00-cinema-pipeline"],
+          script: "generate_master_xlsx.py + validate_master_xlsx.py --stage g2",
+          summary: "把定稿剧本拆成 4–30s 弹性段落（支持 8–20s 流畅镜头组与 15–30s 一镜到底），死锁道具 Incoming/Outgoing 承接，建档 @MAP_*/@ROUTE_*，并在 Sheet 8 独立编号 E001 保护空镜。",
+          prompt: "剧本我确认通过（G1 过关）。请推进 G2：生成 45 秒 8-Sheet 总表骨架，保留开场 E001 空镜，把过闸机设计成 15 秒一镜到底并登记 @MAP_* 与 @ROUTE_*。"
+        }
+      },
+      {
+        id: "G3",
+        en: {
+          title: "G3 Dual-Format Character Cards, Spatial Maps, Acting & Score",
+          skills: ["03-lira-image", "04-acting-system", "06-cine-score-composer"],
+          script: "compose_character_card.py + verify_native_pixels.py + validate_score_brief.py",
+          summary: "Choose 16:9 6-Grid or 9:16 4-Grid Character Asset Cards (solid mid-gray + soft facial & crisp rim light), write @MAP_* top-down floorplans & @ROUTE_* blocking paths, lock physical micro-acting + voice, and write composer-free instrumental Suno/Udio prompts.",
+          prompt: "G2 approved. Let's use 16:9 6-Grid for Character Asset Cards and populate G3: Sheet 2–5 T2I prompts, acting master & locked voice, and Sheet 7 instrumental score brief."
+        },
+        zh: {
+          title: "G3 双版式资产卡、俯视动线、表演与纯器乐配乐",
+          skills: ["03-lira-image", "04-acting-system", "06-cine-score-composer"],
+          script: "compose_character_card.py + verify_native_pixels.py + validate_score_brief.py",
+          summary: "选择 16:9 六宫格或 9:16 四宫格人物资产卡（纯中灰背景+柔面光+凌厉轮廓光），完善 @MAP_* 俯视图与 @ROUTE_* 主角动线图、表演与音色锁，以及无真人作曲家名字的 Suno/Udio 纯器乐词。",
+          prompt: "G2 通过。人物资产卡我选 16:9 六宫格，请推进 G3：写全 Sheet 2–5 提示词、角色表演与锁定音色，以及 Sheet 7 纯器乐配乐方案。"
+        }
+      },
+      {
+        id: "3D Previs",
+        en: {
+          title: "On-Demand Color-Coded Lit Blender EEVEE Previs (15–30s Oners)",
+          skills: ["07-cinematographer-blender", "chief-director"],
+          script: "validate_previs_spec.py + Chief Director Frame QA",
+          summary: "Triggered only when a signature 15–30s Steadicam or FPV shot needs spatial lock. Renders a color-coded, lit BLENDER_EEVEE previs MP4, extracts key frames for Chief Director visual inspection, and locks the V2V motion guide.",
+          prompt: "Run 07-cinematographer-blender for S03 (15s Steadicam turnstile oner): build @MAP_METRO_PLATFORM in Blender, render lit color-coded BLENDER_EEVEE previs_S03.mp4, and inspect extracted frames before locking V2V."
+        },
+        zh: {
+          title: "按需 3D 预演：彩码带光 Blender EEVEE 白模",
+          skills: ["07-cinematographer-blender", "chief-director"],
+          script: "validate_previs_spec.py + 总导演抽帧视觉复核",
+          summary: "仅对 15–30s 复杂一镜到底按需触发。用彩码带光 BLENDER_EEVEE 渲染预演 MP4，由总导演 read_file 逐帧目检穿模与光影轮廓后，再锁入下游 V2V 视频控制词。",
+          prompt: "针对 S03（15 秒跨闸机一镜到底）按需触发 07-cinematographer-blender：搭出彩码带光 BLENDER_EEVEE 预演视频并抽帧视觉复核，确认后再锁进 V2V。"
+        }
+      },
+      {
+        id: "G4",
+        en: {
+          title: "G4 Pure Raw Video Prompts & Zero-Error Workbook Seal",
+          skills: ["05-cinedance-director", "00-cinema-pipeline"],
+          script: "validate_video_prompt.py + validate_master_xlsx.py --stage g4",
+          summary: "Assembles uncapped 12-section Seedance 2.5 prompts referencing @MAP_* and @ROUTE_*, strictly forbids baked fades/dissolves and cross-shot leakage, and certifies the final 8-Sheet Master Workbook with 0 errors.",
+          prompt: "Previs looks great. Proceed to G4: fill Sheet 1 pure raw Seedance 2.5 prompts (citing @MAP_* and @ROUTE_*) and run validate_master_xlsx.py --stage g4 until Errors=0."
+        },
+        zh: {
+          title: "G4 纯净原生视频词 & 总表 0 报错封板",
+          skills: ["05-cinedance-director", "00-cinema-pipeline"],
+          script: "validate_video_prompt.py + validate_master_xlsx.py --stage g4",
+          summary: "装配不限字数 12 段式 Seedance 2.5 视频词，强制绑定 @MAP_* 与 @ROUTE_*，严禁黑场叠化与跨镜上下文泄漏，跑通 validate_master_xlsx.py --stage g4 确保 0 报错。",
+          prompt: "预演确认通过。请推进 G4：补全 Sheet 1 纯净 Seedance 2.5 视频提示词（引用 @MAP_* 与 @ROUTE_*），跑全表校验确认 0 报错封板。"
+        }
+      },
+      {
+        id: "G5–G8",
+        en: {
+          title: "G5–G8 Infinite Canvas Orchestration & Editroom Auto-Cut",
+          skills: ["09-canvas-orchestrator", "08-editor-editroom"],
+          script: "build_canvas_plan.py + validate_canvas_plan.py + validate_edit_plan.py",
+          summary: "Optionally syncs all characters, maps, routes, and shot prompts 1:1 onto an infinite canvas (LibTV Desktop MCP) in card or atomic mode; after clips render, optionally automates NLE assembly, 4-track mixing, and -14/-16/-23 LUFS export via 43-tool Editroom MCP.",
+          prompt: "G4 is sealed. Build a 1:1 infinite canvas layout plan with 09-canvas-orchestrator (--character-mode card), and once my clips are rendered, prep 08-editor-editroom for -14 LUFS export."
+        },
+        zh: {
+          title: "G5–G8 按需无限画布建点连线 & Editroom 自动精剪",
+          skills: ["09-canvas-orchestrator", "08-editor-editroom"],
+          script: "build_canvas_plan.py + validate_canvas_plan.py + validate_edit_plan.py",
+          summary: "按需调用 09 将总表 1:1 零重叠铺进 LibTV 桌面端无限画布并连好 @MAP/@ROUTE/图生图线；成片后可按需用 08 调度 43 工具 Editroom MCP 自动粗精剪、4 轨混音并按 -14/-16/-23 LUFS 导出。",
+          prompt: "G4 封板。请调用 09-canvas-orchestrator 按 card 模式生成无限画布 1:1 排布与连线方案；等素材生成好后，再用 08-editor-editroom 自动剪辑并按 -14 LUFS 导出。"
+        }
+      }
+    ];
+
+    const AGENTS = {
+      claude: {
+        title: "Claude Code (~/.claude/skills)",
+        note_en: "Installs all 11 skills into ~/.claude/skills and installs python-docx, openpyxl, and pillow for deterministic validation.",
+        note_zh: "将全部 11 个 Skill 安装至 ~/.claude/skills，并自动安装 python-docx、openpyxl 与 pillow 依赖。"
+      },
+      antigravity: {
+        title: "Antigravity (~/.gemini/antigravity/skills)",
+        note_en: "Installs all 11 skills into ~/.gemini/antigravity/skills for Antigravity IDE & CLI discovery.",
+        note_zh: "将全部 11 个 Skill 安装至 ~/.gemini/antigravity/skills，打开 Antigravity 即可自动识别。"
+      },
+      cursor: {
+        title: "Cursor (~/.cursor/skills)",
+        note_en: "Installs all 11 skills into ~/.cursor/skills for Cursor agent workflows.",
+        note_zh: "将全部 11 个 Skill 安装至 ~/.cursor/skills，供 Cursor Agent 直接调用。"
+      },
+      codex: {
+        title: "Codex (~/.codex/skills)",
+        note_en: "Installs all 11 skills into ~/.codex/skills for OpenAI Codex CLI.",
+        note_zh: "将全部 11 个 Skill 安装至 ~/.codex/skills，供 Codex CLI 直接调用。"
+      },
+      all: {
+        title: "All Agents (Claude + Cursor + Antigravity + Codex)",
+        note_en: "Syncs all 11 skills across every supported AI coding agent directory in one command.",
+        note_zh: "一条命令同时同步安装到 Claude Code、Cursor、Antigravity 和 Codex 四个目录。"
+      }
+    };
+
+    let currentLang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+    let activeGate = 0;
+    let activeAgent = "claude";
+    let packLang = currentLang;
+
+    function applyTranslations() {
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+      const dict = I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (!dict[key]) return;
+        if (dict[key].includes("<")) el.innerHTML = dict[key];
+        else el.textContent = dict[key];
+      });
+      renderGates();
+      renderAgentCmd();
+    }
+
+    function renderGates() {
+      const tabsEl = document.getElementById("gateTabs");
+      const panelEl = document.getElementById("gatePanel");
+      tabsEl.innerHTML = GATES.map((g, idx) =>
+        `<button class="gate-tab ${idx === activeGate ? "active" : ""}" data-gate="${idx}">${g.id}</button>`
+      ).join("");
+      const g = GATES[activeGate][currentLang];
+      const skillChips = g.skills.map(s => `<span class="chip">${s}</span>`).join("");
+      const copyLbl = currentLang === "zh" ? "复制指令" : "Copy Prompt";
+      const promptTitle = currentLang === "zh" ? "直接发给 Agent 的参考指令" : "Copy & Paste Into Your Agent";
+      const scriptLbl = currentLang === "zh" ? "确定性校验脚本" : "Deterministic Validator";
+      panelEl.innerHTML = `
+        <div>
+          <h3 style="font-size:22px;margin-bottom:6px;">${g.title}</h3>
+          <div class="gate-meta">${skillChips}</div>
+          <p style="color:var(--text-soft);font-size:15px;margin-bottom:16px;">${g.summary}</p>
+          <div style="font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:6px;">${scriptLbl}</div>
+          <div class="code-block" style="margin-top:0;">${g.script}</div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:14px;color:var(--gold);">${promptTitle}</strong>
+            <button class="copy-btn" data-copy="gatePromptBox">${copyLbl}</button>
+          </div>
+          <div class="prompt-box" id="gatePromptBox">${g.prompt}</div>
+        </div>
+      `;
+      tabsEl.querySelectorAll(".gate-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeGate = Number(btn.getAttribute("data-gate"));
+          renderGates();
+        });
+      });
+      bindCopyButtons();
+    }
+
+    function renderAgentCmd() {
+      const info = AGENTS[activeAgent];
+      document.getElementById("agentTitle").textContent = info.title;
+      document.getElementById("agentNote").textContent = currentLang === "zh" ? info.note_zh : info.note_en;
+      document.getElementById("packLangBtn").textContent = packLang === "zh" ? "Pack: 中文 (zh)" : "Pack: EN (en)";
+      document.getElementById("agentCmd").textContent =
+        `curl -fsSL https://raw.githubusercontent.com/Zq1641/ai-cinema-pipeline/main/install.sh | bash -s -- --lang ${packLang} --target ${activeAgent} --with-deps`;
+    }
+
+    function bindCopyButtons() {
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.onclick = async () => {
+          const target = document.getElementById(btn.getAttribute("data-copy"));
+          if (!target) return;
+          try {
+            await navigator.clipboard.writeText(target.textContent.trim());
+            const prev = btn.textContent;
+            btn.textContent = currentLang === "zh" ? "已复制 ✓" : "Copied ✓";
+            setTimeout(() => { btn.textContent = prev; }, 1400);
+          } catch (_) {}
+        };
+      });
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "zh" : "en";
+      packLang = currentLang;
+      applyTranslations();
+    });
+
+    document.getElementById("packLangBtn").addEventListener("click", () => {
+      packLang = packLang === "en" ? "zh" : "en";
+      renderAgentCmd();
+    });
+
+    document.getElementById("agentTabs").querySelectorAll(".agent-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".agent-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeAgent = btn.getAttribute("data-agent");
+        renderAgentCmd();
+      });
+    });
+
+    applyTranslations();
+    bindCopyButtons();
+  </script>
+</body>
+</html>

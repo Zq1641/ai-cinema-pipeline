@@ -5,6 +5,8 @@
 </p>
 
 <p align="center">
+  <a href="https://zq1641.github.io/ai-cinema-pipeline/"><img src="https://img.shields.io/badge/🎬_Interactive_Docs_%26_Tutorial-Live_Site-E5A93C?style=for-the-badge" alt="Interactive Tutorial Site" /></a>
+  <a href="examples/rain-courier-45s/README.md"><img src="https://img.shields.io/badge/📦_Verified_45s_Demo-.docx_%2B_.xlsx-3DD68C?style=for-the-badge" alt="Verified 45s Demo" /></a>
   <a href="README_ZH.md"><img src="https://img.shields.io/badge/🇨🇳_中文介绍-README__ZH.md-red?style=for-the-badge" alt="中文介绍" /></a>
   <a href="en/README.md"><img src="https://img.shields.io/badge/🇺🇸_English_Edition-en%2F-blue?style=for-the-badge" alt="English Edition" /></a>
   <a href="zh/README.md"><img src="https://img.shields.io/badge/🇨🇳_中文全栈-zh%2F-orange?style=for-the-badge" alt="Chinese Edition" /></a>
@@ -25,8 +27,51 @@
 > From a one-line logline (or any standalone creative step—story/novel writing, script doctoring, storyboard editing, asset/route mapping, prompt crafting, acting, scoring, Blender previs, infinite canvas wiring, or auto-editing) to a Hollywood-formatted **Screenplay (`.docx`)**, a unified **8-Sheet, 35-Column Master Production Workbook (`.xlsx`)** with mandatory **Dual-Format Character Asset Cards (`16:9 6-Grid` / `9:16 4-Grid` against fixed solid mid-gray + soft facial & crisp rim lighting)**, **`@MAP_*` top-down floorplans + `@ROUTE_*` per-scene protagonist blocking route maps**, optional **Color-Coded Lit Blender EEVEE** previs for signature 15–30s one-takes, optional **1:1 Infinite Canvas Orchestration (`09-canvas-orchestrator`, LibTV Desktop MCP)**, and optional **43-Tool Editroom MCP** assembly & mastering — fully localized in both **English (`en/`)** and **Chinese (`zh/`)**.
 
 - 🇨🇳 **Looking for Chinese documentation?** Read **[🇨🇳 中文完整介绍（README_ZH.md）](README_ZH.md)** or jump straight into **[zh/README.md](zh/README.md)**.
-- 🇺🇸 **English users**: Jump right into **[en/README.md](en/README.md)** or follow the Quick Start below.
-- 📌 **Attribution**: Core foundations of `03-lira-image`, `04-acting-system`, and `05-cinedance-director` pay tribute to the original work by [Higgsfield AI](https://higgsfield.ai), and the v3.2 Character Asset Card atomic/pixel-verification workflow draws inspiration from the open-source [`character-asset-card`](https://github.com/GaryLauLGY/character-asset-card) methodology — surgically rebuilt by Pony for modern multi-platform routing (**Seedance 2.5**, **Seedream 5.5**, **Nano Banana Pro**, **Midjourney**, **Suno/Udio**). The `chief-director`, 10-Volume Knowledge Base, `00` QA Engine, `01-screenplay`, `02-pony-cinecut-plan`, `06-cine-score-composer`, `07-cinematographer-blender`, `08-editor-editroom`, `09-canvas-orchestrator`, and all 17 deterministic scripts are original architecture by **Pony (PONY ATELIER)**.
+- 🇺🇸 **English users**: Browse the **[Interactive Tutorial & G0–G8 Explorer](https://zq1641.github.io/ai-cinema-pipeline/)**, inspect the **[Verified 45s Starter Demo](examples/rain-courier-45s/README.md)**, or jump right into **[en/README.md](en/README.md)**.
+- 📌 **Attribution**: Core foundations of `03-lira-image`, `04-acting-system`, and `05-cinedance-director` pay tribute to the original work by [Higgsfield AI](https://higgsfield.ai), and the v3.2 Character Asset Card atomic/pixel-verification workflow draws inspiration from the open-source [`character-asset-card`](https://github.com/GaryLauLGY/character-asset-card) methodology — surgically rebuilt by Pony for modern multi-platform routing (**Seedance 2.5**, **Seedream 5.5**, **Nano Banana Pro**, **Midjourney**, **Suno/Udio**). The `chief-director`, 10-Volume Knowledge Base, `00` QA Engine, `01-screenplay`, `02-pony-cinecut-plan`, `06-cine-score-composer`, `07-cinematographer-blender`, `08-editor-editroom`, `09-canvas-orchestrator`, and all 17 deterministic scripts are original architecture by **Pony (PONY ATELIER)** (see [NOTICE.md](NOTICE.md)).
+
+---
+
+## ⚡ 1-Line Install (30 Seconds)
+
+Works directly in **Claude Code**, **Antigravity**, **Cursor**, and **Codex**:
+
+```bash
+# English full stack -> Claude Code (~/.claude/skills) + Python deps
+curl -fsSL https://raw.githubusercontent.com/Zq1641/ai-cinema-pipeline/main/install.sh | bash -s -- --lang en --target claude --with-deps
+
+# Or install into Cursor / Antigravity / Codex / All (add --lang zh for Chinese)
+curl -fsSL https://raw.githubusercontent.com/Zq1641/ai-cinema-pipeline/main/install.sh | bash -s -- --lang en --target all --with-deps
+```
+
+Then open your AI agent and paste:
+> *"Call `chief-director`: I want to direct a 45-second noir sci-fi short film about a courier protecting an amber glass vial in a flooded metro station. Let's align G0 and draft the screenplay."*
+
+---
+
+## 🎬 Verified Output Showcase (`examples/rain-courier-45s/`)
+
+Don't take our word for it—inspect real, validator-verified deliverables generated from that exact prompt for ***"The Last Vial" (45s)***:
+
+| Deliverable | Generated By | Direct Link & Verification |
+|---|---|---|
+| **Hollywood Screenplay** | `01-screenplay/scripts/export_screenplay_docx.py` | [`The_Last_Vial_Screenplay.docx`](examples/rain-courier-45s/The_Last_Vial_Screenplay.docx) (from [`script.md`](examples/rain-courier-45s/script.md)) |
+| **8-Sheet Master Workbook** | `02-pony-cinecut-plan/scripts/generate_master_xlsx.py` | [`The_Last_Vial_AI_Production_Master.xlsx`](examples/rain-courier-45s/The_Last_Vial_AI_Production_Master.xlsx) (`16:9 6-Grid` card, `@MAP_*` + `@ROUTE_*`, `BLENDER_EEVEE` `S03`, pure raw Seedance 2.5 prompts) |
+| **Gate 4 Validation** | `00-cinema-pipeline/scripts/validate_master_xlsx.py` | `[PASS] Stage=g4 \| Segments=5 \| Total=45.0s \| Errors=0` ([reproduce guide](examples/rain-courier-45s/README.md)) |
+
+<!-- REAL_MEDIA_DROP_IN_SLOT:
+Embed your rendered short film GIF/MP4, character asset card PNG, @MAP_*/@ROUTE_* stills, and Blender previs frame right here! -->
+
+---
+
+## Generic AI Video Prompts vs. AI Cinema Pipeline v3.2
+
+| Dimension | Generic AI Video Prompts | PONY ATELIER · AI Cinema Pipeline v3.2 |
+|---|---|---|
+| **Continuity** | Props vanish & faces drift between cuts | Python-enforced `Incoming`/`Outgoing` prop locks + `16:9 6-Grid / 9:16 4-Grid` gray-studio Character Cards |
+| **Spatial Blocking** | Random camera jumps & 180° axis breaks | Mandatory `@MAP_*` top-down floorplans + `@ROUTE_*` protagonist paths cited in every video prompt |
+| **Editorial Readiness** | Generators bake black fades & dissolves into raw clips | **Pure Raw Footage Law** (blocks fades/dissolves while whitelisting negative guardrails) + `E001` empty-shot protection |
+| **3D Previs & Post** | Blind prompt-and-pray on complex oners | On-demand lit color-coded `BLENDER_EEVEE` previs + 1:1 Infinite Canvas (`09`) + 43-tool Editroom MCP (`08`) |
 
 ---
 
@@ -211,11 +256,14 @@ python3 09-canvas-orchestrator/scripts/build_canvas_plan.py ./Rainy_Station_AI_P
 ai-cinema-pipeline/
 ├── README.md                        # English GitHub Homepage (this page)
 ├── README_ZH.md                     # 🇨🇳 Chinese Homepage Entry
+├── install.sh                       # ⚡ 30-second one-line installer (EN/ZH, Claude/Cursor/Antigravity/Codex)
+├── docs/                            # 🎬 Interactive GitHub Pages Tutorial & G0-G8 Explorer
+├── examples/                        # 📦 Runnable Starter Showcase (verified .docx + .xlsx, Errors=0)
 ├── ARCHITECTURE-UPGRADE-v3.md       # v2 -> v3.2 Post-Mortem & Architecture Upgrade Report
-├── assets/                          # SVG Architecture & Workflow Diagrams
+├── assets/                          # SVG Architecture Diagrams & Social Preview
 ├── en/                              # Full English Edition (README, SYSTEM-INTRO, 11 Skills, 10-Vol KB, 17 .py Scripts, Framing Assets)
 ├── zh/                              # Full Chinese Edition (README, SYSTEM-INTRO, 11 Skills, 10-Vol KB, 17 .py Scripts, Framing Assets)
-├── CONTRIBUTING.md · LICENSE · SECURITY.md · .github/
+├── LICENSE · NOTICE.md · CONTRIBUTING.md · SECURITY.md · .claude-plugin/ · .github/
 ```
 
 ---
@@ -225,4 +273,12 @@ ai-cinema-pipeline/
 - **Attribution & Lineage**: Original foundational methodologies of **`LIRA`** (`03-lira-image`), **`ACTING`** (`04-acting-system`), and **`CINEDANCE`** (`05-cinedance-director`) originate from [Higgsfield AI](https://higgsfield.ai), while the v3.2 atomic single-view validation & lossless native-pixel composition pattern draws inspiration from [`character-asset-card`](https://github.com/GaryLauLGY/character-asset-card). All downstream user-facing platform routing and deliverables have been modernized to **Seedance 2.5**, **Seedream 5.5**, **Nano Banana Pro**, and **Midjourney** with zero proprietary product lock-in.
 - **Original System Architecture**: **`chief-director`**, the 10-Volume Hollywood Knowledge Base, **`00-cinema-pipeline`**, **`01-screenplay`**, **`02-pony-cinecut-plan`**, **`06-cine-score-composer`**, **`07-cinematographer-blender`**, **`08-editor-editroom`**, **`09-canvas-orchestrator`**, the unified 8-Sheet Master Workbook, and all 17 deterministic Python scripts are authored by **Pony (PONY ATELIER)**.
 - **Optional MCP Integrations**: Designed to pair cleanly with `blenderwright` MCP (Blender EEVEE previs), `libtv` MCP / extensible infinite canvas tools (`09-canvas-orchestrator`), and [Editroom](https://github.com/robbietilton/Editroom) MCP (macOS AI NLE).
-- Licensed under the [MIT License](LICENSE). If this pipeline helped you ship a better AI film, please leave a **⭐ Star**!
+- Licensed under the [MIT License](LICENSE) (see [NOTICE.md](NOTICE.md) for third-party methodology attributions).
+- Questions, showcase reels, or workflow ideas? Join **[GitHub Discussions](https://github.com/Zq1641/ai-cinema-pipeline/discussions)**! If this pipeline helped you ship a better AI film, please leave a **⭐ Star**!
+
+<details>
+<summary>📈 Star History</summary>
+
+[![Star History Chart](https://api.star-history.com/svg?repos=Zq1641/ai-cinema-pipeline&type=Date)](https://star-history.com/#Zq1641/ai-cinema-pipeline&Date)
+
+</details>

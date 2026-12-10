@@ -1,0 +1,47 @@
+{
+  "name": "ai-cinema-pipeline",
+  "owner": {
+    "name": "Pony (PONY ATELIER)",
+    "url": "https://github.com/Zq1641/ai-cinema-pipeline"
+  },
+  "metadata": {
+    "description": "End-to-end AI filmmaking & video production pipeline for Claude Code, Antigravity, Cursor & Codex: 1 Chief Director (10-Vol Hollywood KB) + 10 single-file craft skills + 17 deterministic Python validators (EN & 中文).",
+    "version": "3.2.0",
+    "homepage": "https://zq1641.github.io/ai-cinema-pipeline/",
+    "repository": "https://github.com/Zq1641/ai-cinema-pipeline",
+    "license": "MIT"
+  },
+  "plugins": [
+    {
+      "name": "ai-cinema-pipeline-en",
+      "source": "./en",
+      "description": "Full English AI filmmaking studio (chief-director + 00-09 craft skills + 10-Vol KB + 17 Python scripts).",
+      "version": "3.2.0",
+      "keywords": [
+        "ai-video",
+        "ai-filmmaking",
+        "screenplay",
+        "storyboard",
+        "seedance",
+        "blender",
+        "mcp",
+        "editroom"
+      ]
+    },
+    {
+      "name": "ai-cinema-pipeline-zh",
+      "source": "./zh",
+      "description": "全中文 AI 影视工业化制片全栈（总导演前台 + 00-09 执行工种 + 10 卷好莱坞知识库 + 17 个 Python 确定性校验脚本）。",
+      "version": "3.2.0",
+      "keywords": [
+        "aigc",
+        "ai-video",
+        "ai-filmmaking",
+        "screenplay",
+        "storyboard",
+        "seedance",
+        "blender"
+      ]
+    }
+  ]
+}

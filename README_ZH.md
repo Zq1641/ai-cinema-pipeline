@@ -5,6 +5,8 @@
 </p>
 
 <p align="center">
+  <a href="https://zq1641.github.io/ai-cinema-pipeline/"><img src="https://img.shields.io/badge/🎬_交互式教程官网-GitHub_Pages-E5A93C?style=for-the-badge" alt="交互式教程官网" /></a>
+  <a href="examples/rain-courier-45s/README.md"><img src="https://img.shields.io/badge/📦_45秒实测样例-.docx_%2B_.xlsx-3DD68C?style=for-the-badge" alt="45秒实测样例" /></a>
   <a href="README.md"><img src="https://img.shields.io/badge/🇺🇸_English_Homepage-README.md-blue?style=for-the-badge" alt="English Homepage" /></a>
   <a href="zh/README.md"><img src="https://img.shields.io/badge/🇨🇳_中文工作区-zh%2FREADME.md-red?style=for-the-badge" alt="中文工作区" /></a>
   <a href="en/README.md"><img src="https://img.shields.io/badge/🇺🇸_English_Workspace-en%2FREADME.md-green?style=for-the-badge" alt="English Workspace" /></a>
@@ -13,6 +15,44 @@
 > **这不是又一套 AI 提示词模板，而是一条拥有“前厅总导演 + 10 门满血执行工种 + 17 道 Python 确定性脚本”的工程化 AI 电影制片流水线（支持 AIGC 全流程及写小说/改剧本/改分镜/做资产/写提示词/配乐/3D预演/无限画布/自动剪辑任意单环节宽泛触发）。**
 >
 > 从一句话灵感或任意单环节需求出发，到好莱坞工业格式 **`{项目名}_剧本.docx`**、8-Sheet 全合一 **`{项目名}_AI制片总表.xlsx`**（含 **v3.2 全新 16:9 六宫格 / 9:16 四宫格人物资产卡**、强制 **`@MAP_*` 垂直俯视图 + `@ROUTE_*` 分场主角动线图** 与多状态资产血缘）、按需 **`BLENDER_EEVEE` 彩码白模预演**、按需 **`09` 无限画布 1:1 自动建点连线**，再到成片后按需 **Editroom 43 工具自动精剪与 `-14/-16/-23 LUFS` 导出**——提供完全对等的 **全中文（[`zh/`](zh/README.md)）** 与 **全英文（[`en/`](en/README.md)）** 双语生产全栈。
+
+---
+
+## ⚡ 30 秒一行命令安装（支持 Claude Code / Antigravity / Cursor / Codex）
+
+```bash
+# 一键安装中文全栈到全部主流 Agent（自动装 python-docx / openpyxl / pillow 校验依赖）
+curl -fsSL https://raw.githubusercontent.com/Zq1641/ai-cinema-pipeline/main/install.sh | bash -s -- --lang zh --target all --with-deps
+
+# 若仅安装到 Claude Code 或 Cursor：将 --target 改为 claude 或 cursor 即可
+```
+
+安装后打开你的 AI 编程工具，直接发这句开拍：
+> *“呼叫 `chief-director`：我想拍一条 45 秒的赛博雨夜短片，讲快递员在暴雨地铁站守护一枚发光琥珀药剂。请先对齐 G0 并出剧本。”*
+
+---
+
+## 📦 开箱即看：45 秒实战样例交付物（`examples/rain-courier-45s/`）
+
+| 交付物 | 生成脚本 | 实测链接与校验状态 |
+|---|---|---|
+| **好莱坞标准剧本** | `01-screenplay/scripts/export_screenplay_docx.py` | [`The_Last_Vial_Screenplay.docx`](examples/rain-courier-45s/The_Last_Vial_Screenplay.docx)（源自 [`script.md`](examples/rain-courier-45s/script.md)） |
+| **8-Sheet 35列总表** | `02-pony-cinecut-plan/scripts/generate_master_xlsx.py` | [`The_Last_Vial_AI_Production_Master.xlsx`](examples/rain-courier-45s/The_Last_Vial_AI_Production_Master.xlsx)（含 `16:9 六宫格` 人物卡、`@MAP_*`/`@ROUTE_*`、`BLENDER_EEVEE` 与纯净 Seedance 2.5 词） |
+| **G4 确定性全表校验** | `00-cinema-pipeline/scripts/validate_master_xlsx.py` | `[PASS] Stage=g4 \| Segments=5 \| Total=45.0s \| Errors=0`（[一键复现教程](examples/rain-courier-45s/README.md)） |
+
+<!-- REAL_MEDIA_DROP_IN_SLOT:
+在此处直接嵌入你生成的成片 GIF/MP4、人物资产卡、@MAP_*/@ROUTE_* 图与 Blender 预演画面！ -->
+
+---
+
+## 普通 AI 提示词 vs. AI Cinema Pipeline v3.2
+
+| 对比维度 | 普通 AI 视频提示词 | PONY ATELIER · AI Cinema Pipeline v3.2 |
+|---|---|---|
+| **人物与道具连贯** | 进屋道具消失，换镜就崩脸 | Python 硬锁 `Incoming/Outgoing` 道具交接 + `16:9六宫格 / 9:16四宫格` 纯中灰棚拍资产卡 |
+| **空间与机位调度** | 角色乱走穿模，机位越轴没法剪 | Sheet 3 强制 `@MAP_*` 垂直俯视图 + `@ROUTE_*` 分场主角动线图并强绑定视频词 |
+| **剪辑与后期可用性** | AI 原片自带黑场淡出，剪辑师没法接 | **纯净原生视频铁律**（硬拦截叠化/黑场并放行否定护栏）+ `E001` 空镜保护 |
+| **3D 预演与自动剪辑** | 复杂一镜到底全靠抽卡碰运气 | 按需彩码带光 `BLENDER_EEVEE` 预演 + 1:1 无限画布（`09`）+ 43 工具 Editroom 自动剪辑（`08`） |
 
 ---
 
@@ -78,4 +118,4 @@ pip install python-docx openpyxl pillow
 - 🇺🇸 **English Full Edition**：[README.md](README.md) ｜ [en/README.md](en/README.md) ｜ [en/SYSTEM-INTRO.md](en/SYSTEM-INTRO.md)
 - 🛠️ **v3.2 架构演进与实测复盘**：[ARCHITECTURE-UPGRADE-v3.md](ARCHITECTURE-UPGRADE-v3.md)
 
-> **原创归属与开源协议（MIT）**：`03-lira-image`、`04-acting-system`、`05-cinedance-director` 核心方法论致敬 [Higgsfield AI](https://higgsfield.ai) 原创体系，v3.2 人物资产卡原子分格校验与原像素无损拼合方法论借鉴开源项目 [`character-asset-card`](https://github.com/GaryLauLGY/character-asset-card)，并由 Pony 完成去绑架化深度重构；`chief-director`、10 卷百科、`00` 校验体系、`01-screenplay`、`02-pony-cinecut-plan`、`06-cine-score-composer`、`07-cinematographer-blender`、`08-editor-editroom`、`09-canvas-orchestrator` 及全套 17 个 Python 脚本由 **Pony (PONY ATELIER)** 原创构建。如果本管线帮到了你的创作，欢迎点一颗 **⭐ Star**！
+> **原创归属与开源协议（MIT）**：`03-lira-image`、`04-acting-system`、`05-cinedance-director` 核心方法论致敬 [Higgsfield AI](https://higgsfield.ai) 原创体系，v3.2 人物资产卡原子分格校验与原像素无损拼合方法论借鉴开源项目 [`character-asset-card`](https://github.com/GaryLauLGY/character-asset-card)，并由 Pony 完成去绑架化深度重构；`chief-director`、10 卷百科、`00` 校验体系、`01-screenplay`、`02-pony-cinecut-plan`、`06-cine-score-composer`、`07-cinematographer-blender`、`08-editor-editroom`、`09-canvas-orchestrator` 及全套 17 个 Python 脚本由 **Pony (PONY ATELIER)** 原创构建（详见 [LICENSE](LICENSE) 与 [NOTICE.md](NOTICE.md)）。欢迎访问 [交互式教程官网](https://zq1641.github.io/ai-cinema-pipeline/) 或在 [Discussions](https://github.com/Zq1641/ai-cinema-pipeline/discussions) 晒出你的作品；如果本管线帮到了你的创作，欢迎点一颗 **⭐ Star**！
