@@ -35,7 +35,7 @@ SHEET2_HEADERS = [
     "@TAG", "Name", "Age", "Appearance Keywords", "Detailed Appearance & Scars",
     "Character Acting Master Profile (04)", "Locked Voice Prompt (04)",
     "Universal High-Detail T2I Prompt (03)", "Appearing Segments", "Emotional Arc",
-    "State Stage / Variant", "Parent Asset @TAG (I2I Link)",
+    "State Stage / Variant", "Parent Asset @TAG (I2I Link)", "Character Card Layout (16:9 6-Grid / 9:16 4-Grid)",
 ]
 
 SHEET3_HEADERS = [
@@ -155,12 +155,13 @@ def build_master_xlsx(data: dict, output_path: Path) -> None:
     _auto_widths(ws1)
 
     asset_defaults = {"state_stage": "Base State", "parent_tag": "[None]"}
+    sheet2_defaults = {"state_stage": "Base State", "parent_tag": "[None]", "card_layout": "16:9 6-Grid"}
     sheet_specs = [
         (
             1, "characters", SHEET2_HEADERS,
-            ["tag", "name", "age", "keywords", "detailed_description", "acting_master", "locked_voice", "t2i_prompt", "segments", "emotional_arc", "state_stage", "parent_tag"],
+            ["tag", "name", "age", "keywords", "detailed_description", "acting_master", "locked_voice", "t2i_prompt", "segments", "emotional_arc", "state_stage", "parent_tag", "card_layout"],
             {5, 7},
-            asset_defaults,
+            sheet2_defaults,
         ),
         (
             2, "scenes", SHEET3_HEADERS,

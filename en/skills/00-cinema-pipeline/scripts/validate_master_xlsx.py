@@ -28,6 +28,11 @@ LEAKAGE_RE = re.compile(
     r"\b(scene\s+\d+|previous\s+shot|last\s+shot|as\s+above|same\s+as\s+before|continues\s+from)\b",
     re.I,
 )
+LEGACY_CHAR_SHEET_RE = re.compile(
+    r"(三视图|三张并排|三联照|3-view\s*turnaround|three[- ]view|three\s+side[- ]by[- ]side)",
+    re.I,
+)
+VALID_CARD_LAYOUT_RE = re.compile(r"^(16:9六宫格|9:16四宫格|6grid_16_9|4grid_9_16|16:9\s*6-?grid|9:16\s*4-?grid)$", re.I)
 BANNED_COMPOSERS = [
     "Hans Zimmer", "John Williams", "Howard Shore", "Danny Elfman",
     "Hildur Gudnadottir", "Hildur Guðnadóttir", "Ludwig Goransson", "Ludwig Göransson",
@@ -306,12 +311,49 @@ def validate_master_xlsx(
                     route_rows.append((r_idx, tag, t2i_val, segs_str))
                 elif tag.startswith("@LOC_"):
                     loc_rows.append((r_idx, tag, t2i_val))
+            if s_idx == 1:
+                card_layout = str(row[12]).strip() if len(row) > 12 and row[12] is not None else ""
+                if not card_layout or card_layout in {"[None]", "None", "-"}:
+                    warnings.append(
+                        f"Sheet2 R{r_idx} ({tag}) should populate Col 13 'Character Card Layout (16:9 6-Grid / 9:16 4-Grid)'."
+                    )
+                elif not VALID_CARD_LAYOUT_RE.match(card_layout):
+                    errors.append(
+                        f"Sheet2 R{r_idx} ({tag}) Col 13 'Character Card Layout' value '{card_layout}' is invalid (expected '16:9 6-Grid' or '9:16 4-Grid')."
+                    )
             if stage in {"g3", "g4"} and s_idx in {1, 2, 3}:
                 if t2i_val in {"", "[None]", "None", "[TBD]"} or len(t2i_val) < 180:
                     errors.append(
                         f"Sheet{s_idx+1} R{r_idx} ({tag}) 'Universal High-Detail T2I Prompt' is missing or too short "
                         f"({len(t2i_val)} chars, requires >= 180 chars for English)."
                     )
+                elif s_idx == 1:
+                    if LEGACY_CHAR_SHEET_RE.search(t2i_val):
+                        errors.append(
+                            f"Sheet2 R{r_idx} ({tag}) uses abolished legacy 3-view turnaround wording! Use 16:9 6-Grid or 9:16 4-Grid Character Asset Card."
+                        )
+                    has_6grid = bool(re.search(r"(6-?grid|6grid|six-?grid|六宫格)", t2i_val, re.I))
+                    has_4grid = bool(re.search(r"(4-?grid|4grid|four-?grid|四宫格)", t2i_val, re.I))
+                    if not (has_6grid or has_4grid):
+                        errors.append(
+                            f"Sheet2 R{r_idx} ({tag}) Character Asset Card prompt must declare '6-grid' or '4-grid' layout!"
+                        )
+                    elif card_layout and re.search(r"(9:16|4-?grid|4grid|四宫格)", card_layout, re.I) and has_6grid and not has_4grid:
+                        errors.append(
+                            f"Sheet2 R{r_idx} ({tag}) Col 13 is '9:16 4-Grid', but prompt text specifies '6-grid'!"
+                        )
+                    elif card_layout and re.search(r"(16:9|6-?grid|6grid|六宫格)", card_layout, re.I) and has_4grid and not has_6grid:
+                        errors.append(
+                            f"Sheet2 R{r_idx} ({tag}) Col 13 is '16:9 6-Grid', but prompt text specifies '4-grid'!"
+                        )
+                    has_gray = bool(re.search(r"(gray|grey|灰)", t2i_val, re.I))
+                    has_soft = bool(re.search(r"(soft.*(?:facial|key|fill|light)|diffused.*light|面光|柔光)", t2i_val, re.I))
+                    has_rim = bool(re.search(r"(rim\s*light|contour\s*light|edge\s*light|轮廓光)", t2i_val, re.I))
+                    if not (has_gray and has_soft and has_rim):
+                        errors.append(
+                            f"Sheet2 R{r_idx} ({tag}) Character Asset Card missing mandatory studio visual lock "
+                            "(requires neutral mid-gray backdrop + soft facial light + crisp sharp rim/contour light)!"
+                        )
 
     # Validate parent_tag links (no dangling refs, no cycles)
     for tag, plist in parent_map.items():

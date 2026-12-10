@@ -20,9 +20,17 @@ TAG_RE = re.compile(r"@[A-Z][A-Z0-9_]*")
 SEG_RANGE_RE = re.compile(r"S(\d{2,3})([a-z]?)\s*[-~–—至到]+\s*S(\d{2,3})([a-z]?)", re.I)
 SEG_SINGLE_RE = re.compile(r"\bS(\d{2,3}[a-z]?)\b", re.I)
 IDEMPOTENCY_RE = re.compile(r"^[A-Za-z0-9._:-]{8,255}$")
+LEGACY_3VIEW_RE = re.compile(
+    r"(三视图|三张并排|三联照|3-view\s*turnaround|three[- ]view|three\s+side[- ]by[- ]side)", re.I
+)
 MIN_DX = 460
 MIN_DY = 380
 MIN_SUPERZONE_GAP_X = 600
+
+ATOMIC_PANEL_SUFFIXES = {
+    "6grid_16_9": ["P01_HEAD_FRONT", "P02_HEAD_LEFT", "P03_HEAD_BACK", "P04_BODY_FRONT", "P05_BODY_LEFT", "P06_BODY_BACK"],
+    "4grid_9_16": ["P01_HEAD_FRONT", "P02_HEAD_LEFT", "P03_BODY_FRONT", "P04_BODY_BACK"],
+}
 
 
 def _clean(val: object) -> str:
@@ -31,6 +39,13 @@ def _clean(val: object) -> str:
 
 def _is_empty_marker(val: str) -> bool:
     return val.strip().lower() in {"", "[none]", "none", "[tbd]", "[待填]", "无", "-"}
+
+
+def _detect_card_layout(layout_raw: str, prompt_text: str) -> str:
+    combined = f"{layout_raw} {prompt_text}".lower()
+    if any(k in combined for k in ("4grid", "9:16", "9/16", "四宫格", "4-grid", "4 grid")):
+        return "4grid_9_16"
+    return "6grid_16_9"
 
 
 def _parse_segment_targets(section_str: str, all_seg_ids: list[str]) -> list[str]:
@@ -56,7 +71,9 @@ def _parse_segment_targets(section_str: str, all_seg_ids: list[str]) -> list[str
     return matched
 
 
-def _expected_from_xlsx(xlsx_path: Path) -> tuple[set[str], set[str], set[str], list[tuple[str, str]], list[tuple[str, list[str]]]]:
+def _expected_from_xlsx(
+    xlsx_path: Path, character_mode: str = "card"
+) -> tuple[set[str], set[str], set[str], list[tuple[str, str]], list[tuple[str, list[str]]]]:
     wb = load_workbook(xlsx_path, data_only=True)
     if len(wb.sheetnames) != 8:
         raise ValueError(f"期望 8 个标准 Sheet，实际只有 {len(wb.sheetnames)} 个。")
@@ -67,7 +84,7 @@ def _expected_from_xlsx(xlsx_path: Path) -> tuple[set[str], set[str], set[str], 
     map_tags: set[str] = set()
     loc_rows: list[tuple[str, str]] = []
 
-    # Sheet 2 Characters (col 11 = parent)
+    # Sheet 2 Characters (col 11 = parent, col 12 = card_layout)
     for row in list(wb.worksheets[1].iter_rows(values_only=True))[1:]:
         if not row or not row[0]:
             continue
@@ -75,11 +92,21 @@ def _expected_from_xlsx(xlsx_path: Path) -> tuple[set[str], set[str], set[str], 
         if _is_empty_marker(tag):
             continue
         asset_tags.add(tag)
+        t2i = _clean(row[7]) if len(row) > 7 else ""
         p_raw = _clean(row[11]) if len(row) > 11 else ""
+        layout_raw = _clean(row[12]) if len(row) > 12 else ""
         parents = [p for p in TAG_RE.findall(p_raw) if p != tag] if not _is_empty_marker(p_raw) else []
         parent_map[tag] = parents
         for p in parents:
             parent_edges.append((p, tag))
+        if character_mode == "atomic":
+            lkey = _detect_card_layout(layout_raw, t2i)
+            for sfx in ATOMIC_PANEL_SUFFIXES[lkey]:
+                pkey = f"{tag}__{sfx}"
+                asset_tags.add(pkey)
+                parent_edges.append((pkey, tag))
+                for p in parents:
+                    parent_edges.append((p, pkey))
 
     # Sheet 3 Floorplans, Route Maps & Locations (col 8 = parent)
     route_rows: list[tuple[str, str, str]] = []
@@ -215,6 +242,7 @@ def validate_canvas_plan(plan: dict, xlsx_path: Path | None = None) -> dict:
     nodes = plan.get("nodes", [])
     edges = plan.get("edges", [])
     creation_order = plan.get("creation_order", [])
+    character_mode = plan.get("character_mode", "card")
 
     if not nodes:
         errors.append("画布计划节点列表为空。")
@@ -240,6 +268,15 @@ def validate_canvas_plan(plan: dict, xlsx_path: Path | None = None) -> dict:
         leaks = budget_mod.find_higgsfield_leaks(prompt)
         if leaks:
             errors.append(f"[{k}] 节点提示词泄漏禁用标识 {leaks}！")
+        if nd.get("zone") == "zone_c_characters":
+            if LEGACY_3VIEW_RE.search(prompt):
+                errors.append(f"[{k}] 角色节点仍包含已废除的旧三视图描述，请改为 16:9六宫格 或 9:16四宫格人物资产卡！")
+            clayout = nd.get("character_card_layout")
+            ar = nd.get("aspect_ratio")
+            if clayout == "6grid_16_9" and not nd.get("panel_view") and ar != "16:9":
+                errors.append(f"[{k}] 6grid_16_9 角色资产卡主节点 aspect_ratio 必须为 '16:9'，当前为 {ar}！")
+            if clayout == "4grid_9_16" and not nd.get("panel_view") and ar != "9:16":
+                errors.append(f"[{k}] 4grid_9_16 角色资产卡主节点 aspect_ratio 必须为 '9:16'，当前为 {ar}！")
 
     # 1. Zero-Overlap AABB audit
     for i in range(len(nodes)):
@@ -297,7 +334,9 @@ def validate_canvas_plan(plan: dict, xlsx_path: Path | None = None) -> dict:
 
     # 4. Strict 1:1 Parity & Edge Completeness against Master XLSX
     if xlsx_path is not None:
-        exp_assets, exp_audio, exp_videos, exp_parent_edges, video_reqs = _expected_from_xlsx(xlsx_path)
+        exp_assets, exp_audio, exp_videos, exp_parent_edges, video_reqs = _expected_from_xlsx(
+            xlsx_path, character_mode=character_mode
+        )
         expected_all = exp_assets | exp_audio | exp_videos
         actual_all = set(node_map.keys())
         missing = expected_all - actual_all
@@ -309,7 +348,7 @@ def validate_canvas_plan(plan: dict, xlsx_path: Path | None = None) -> dict:
 
         for src, dst in exp_parent_edges:
             if (src, dst) not in edge_pairs:
-                errors.append(f"缺失总表规定的图生图/俯视图连线：{src} -> {dst}！")
+                errors.append(f"缺失总表规定的图生图/俯视图/分格连线：{src} -> {dst}！")
 
         for sid, req_tags in video_reqs:
             for t in req_tags:
@@ -318,6 +357,7 @@ def validate_canvas_plan(plan: dict, xlsx_path: Path | None = None) -> dict:
 
     return {
         "passed": len(errors) == 0,
+        "character_mode": character_mode,
         "node_count": len(nodes),
         "edge_count": len(edges),
         "errors": errors,
@@ -338,8 +378,8 @@ def main() -> int:
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
         print(
-            f"[{'PASS' if res['passed'] else 'FAIL'}] nodes={res.get('node_count', 0)} "
-            f"| edges={res.get('edge_count', 0)} | errors={len(res['errors'])}"
+            f"[{'PASS' if res['passed'] else 'FAIL'}] char_mode={res.get('character_mode')} | "
+            f"nodes={res.get('node_count', 0)} | edges={res.get('edge_count', 0)} | errors={len(res['errors'])}"
         )
         for e in res["errors"]:
             print("  ERROR:", e)

@@ -25,6 +25,11 @@ TAG_RE = re.compile(r"@[A-Z][A-Z0-9_]*")
 SEG_RANGE_RE = re.compile(r"S(\d{2,3})([a-z]?)\s*[-~–—至到]+\s*S(\d{2,3})([a-z]?)", re.I)
 SEG_SINGLE_RE = re.compile(r"\bS(\d{2,3}[a-z]?)\b", re.I)
 LEAKAGE_RE = re.compile(r"(上一场|上一镜|同前|如前所述|承接上镜|第\s*\d+\s*场)")
+LEGACY_CHAR_SHEET_RE = re.compile(
+    r"(三视图|三张并排|三联照|3-view\s*turnaround|three[- ]view|three\s+side[- ]by[- ]side)",
+    re.I,
+)
+VALID_CARD_LAYOUT_RE = re.compile(r"^(16:9六宫格|9:16四宫格|6grid_16_9|4grid_9_16|16:9\s*6-?grid|9:16\s*4-?grid)$", re.I)
 BANNED_COMPOSERS = [
     "Hans Zimmer", "John Williams", "Howard Shore", "Danny Elfman",
     "Hildur Gudnadottir", "Hildur Guðnadóttir", "Ludwig Goransson", "Ludwig Göransson",
@@ -280,11 +285,47 @@ def validate_master_xlsx(
                     route_rows.append((r_idx, tag, t2i_val, segs_str))
                 elif tag.startswith("@LOC_"):
                     loc_rows.append((r_idx, tag, t2i_val))
+            if s_idx == 1:
+                card_layout = str(row[12]).strip() if len(row) > 12 and row[12] is not None else ""
+                if not card_layout or card_layout in {"[None]", "-"}:
+                    warnings.append(
+                        f"Sheet2 R{r_idx} ({tag}) 建议填写第 13 列『资产卡版式(16:9六宫格/9:16四宫格)』。"
+                    )
+                elif not VALID_CARD_LAYOUT_RE.match(card_layout):
+                    errors.append(
+                        f"Sheet2 R{r_idx} ({tag}) 第 13 列『资产卡版式』值 '{card_layout}' 非法（须为 16:9六宫格 或 9:16四宫格）。"
+                    )
             if stage in {"g3", "g4"} and s_idx in {1, 2, 3}:
                 if t2i_val in {"", "[None]"} or len(t2i_val) < 80:
                     errors.append(
                         f"Sheet{s_idx+1} R{r_idx} ({tag}) 的『通用高细节文生图提示词』缺失或过短（当前 {len(t2i_val)} 字，要求 ≥80 字）。"
                     )
+                elif s_idx == 1:
+                    if LEGACY_CHAR_SHEET_RE.search(t2i_val):
+                        errors.append(
+                            f"Sheet2 R{r_idx} ({tag}) 提示词含已废除的旧版三视图描述！请改用 16:9六宫格 或 9:16四宫格人物资产卡。"
+                        )
+                    has_6grid = bool(re.search(r"(六宫格|6-?grid|6grid)", t2i_val, re.I))
+                    has_4grid = bool(re.search(r"(四宫格|4-?grid|4grid)", t2i_val, re.I))
+                    if not (has_6grid or has_4grid):
+                        errors.append(
+                            f"Sheet2 R{r_idx} ({tag}) 人物资产卡提示词未写明『六宫格』或『四宫格』布局！"
+                        )
+                    elif card_layout and re.search(r"(9:16|四宫格|4grid|4-?grid)", card_layout, re.I) and has_6grid and not has_4grid:
+                        errors.append(
+                            f"Sheet2 R{r_idx} ({tag}) 版式列为 9:16四宫格，但提示词正文写成了六宫格！"
+                        )
+                    elif card_layout and re.search(r"(16:9|六宫格|6grid|6-?grid)", card_layout, re.I) and has_4grid and not has_6grid:
+                        errors.append(
+                            f"Sheet2 R{r_idx} ({tag}) 版式列为 16:9六宫格，但提示词正文写成了四宫格！"
+                        )
+                    has_gray = bool(re.search(r"(灰|gray|grey)", t2i_val, re.I))
+                    has_soft = bool(re.search(r"(面光|柔光|soft.*light)", t2i_val, re.I))
+                    has_rim = bool(re.search(r"(轮廓光|rim\s*light|contour\s*light)", t2i_val, re.I))
+                    if not (has_gray and has_soft and has_rim):
+                        errors.append(
+                            f"Sheet2 R{r_idx} ({tag}) 人物资产卡缺少强制影棚视觉锁（须写明：纯色中性中灰背景 + 柔和面光 + 清晰凌厉轮廓光）！"
+                        )
 
     # Validate parent_tag links (no dangling refs, no cycles)
     for tag, plist in parent_map.items():

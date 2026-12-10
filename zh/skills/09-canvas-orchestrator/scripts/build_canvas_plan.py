@@ -26,10 +26,36 @@ LEFT_RIGHT_CORRIDOR = 960
 ZONE_LABELS_ZH = {
     "zone_a_floorplans": "Zone A · 垂直俯视图与分场主角动线图（@MAP_* → @ROUTE_* 图生图链）",
     "zone_b_locations": "Zone B · 场景基准与多状态变体（图生图链）",
-    "zone_c_characters": "Zone C · 角色多阶段/多状态变体（图生图链）",
+    "zone_c_characters": "Zone C · 人物资产卡（16:9六宫格 / 9:16四宫格 · 纯灰背景+柔和面光+凌厉轮廓光）",
     "zone_d_props_visuals": "Zone D · 道具与视觉元素多状态资产（图生图链）",
     "zone_e_audio": "Zone E · 影视配乐与纯净音效节点",
     "zone_f_videos": "Zone F · 视频分段与连线执行时间轴",
+}
+
+CHARACTER_CARD_PANELS = {
+    "6grid_16_9": [
+        ("P01_HEAD_FRONT", "head-front", "01 正面头部", "1:1"),
+        ("P02_HEAD_LEFT", "head-left", "02 侧面头部", "1:1"),
+        ("P03_HEAD_BACK", "head-back", "03 纯背面头部", "1:1"),
+        ("P04_BODY_FRONT", "body-front", "04 正面无头身体", "2:3"),
+        ("P05_BODY_LEFT", "body-left", "05 侧面无头身体", "2:3"),
+        ("P06_BODY_BACK", "body-back", "06 纯背面无头身体", "2:3"),
+    ],
+    "4grid_9_16": [
+        ("P01_HEAD_FRONT", "head-front", "01 正面头部", "1:1"),
+        ("P02_HEAD_LEFT", "head-left", "02 侧面头部", "1:1"),
+        ("P03_BODY_FRONT", "body-front", "03 正面无头身体", "2:3"),
+        ("P04_BODY_BACK", "body-back", "04 纯背面无头身体", "2:3"),
+    ],
+}
+
+PANEL_FRAMING_DESC_ZH = {
+    "head-front": "1:1方形紧凑正面头部特写，头顶至下巴约占图高80%，保留自然脖子与少量肩根衣领",
+    "head-left": "1:1方形紧凑侧面头部特写，整个人严格90度朝画面左，近肩遮远肩，头顶至下巴约占图高80%",
+    "head-back": "1:1方形紧凑背面头部特写，相机在正后方，展现后脑、后颈与后领，头部约占图高80%",
+    "body-front": "2:3竖幅正面无头身体照，上边界横穿下颌以下上颈部皮肤，下巴耳朵在画外，保留自然脖子至完整鞋底",
+    "body-left": "2:3竖幅严格90度左侧无头身体照，上边界横穿上颈部皮肤，全身朝画面左，近肩遮远肩，保留脖子至完整鞋底",
+    "body-back": "2:3竖幅纯背面无头身体照，上边界横穿后脑以下上颈部皮肤，保留自然后颈至完整鞋底",
 }
 
 
@@ -39,6 +65,24 @@ def _clean(val: object) -> str:
 
 def _is_empty_marker(val: str) -> bool:
     return val.strip().lower() in {"", "[none]", "none", "[tbd]", "[待填]", "无", "-"}
+
+
+def _normalize_card_layout(layout_raw: str, prompt_text: str = "") -> tuple[str, str, str, str]:
+    """Return (layout_key, aspect_ratio, display_label, framing_template)."""
+    combined = f"{layout_raw} {prompt_text}".lower()
+    if any(k in combined for k in ("4grid", "9:16", "9/16", "四宫格", "4-grid", "4 grid")):
+        return (
+            "4grid_9_16",
+            "9:16",
+            "9:16四宫格",
+            "03-lira-image/assets/framing/grid-4-9x16.png",
+        )
+    return (
+        "6grid_16_9",
+        "16:9",
+        "16:9六宫格",
+        "03-lira-image/assets/framing/grid-6-16x9.png",
+    )
 
 
 def _safe_slug(text: str) -> str:
@@ -60,12 +104,6 @@ def _parse_segment_targets(section_str: str, all_seg_ids: list[str]) -> list[str
         return []
     if re.search(r"(全片|\ball\b|\bfull\s*film\b)", section_str, re.I):
         return list(all_seg_ids)
-
-    seg_num_map: dict[int, list[str]] = {}
-    for sid in all_seg_ids:
-        m = re.match(r"^S(\d{2,3})", sid, re.I)
-        if m:
-            seg_num_map.setdefault(int(m.group(1)), []).append(sid)
 
     matched: list[str] = []
     seen: set[str] = set()
@@ -133,6 +171,7 @@ def build_canvas_plan(
     xlsx_path: Path,
     provider: str = "libtv",
     project_name: str | None = None,
+    character_mode: str = "card",
 ) -> dict:
     wb = load_workbook(xlsx_path, data_only=True)
     if len(wb.sheetnames) != 8:
@@ -154,8 +193,7 @@ def build_canvas_plan(
         node_map[k] = node
         nodes.append(node)
 
-    # 1. Read Asset Sheets (Sheet 3 Floorplans/Locations, Sheet 2 Characters, Sheet 4 Props, Sheet 5 Visuals)
-    # Sheet 3 first to distinguish @MAP_* floorplans / @ROUTE_* blocking routes vs @LOC_* locations
+    # 1. Sheet 3 Floorplans, Blocking Routes & Locations
     ws3_rows = list(wb.worksheets[2].iter_rows(values_only=True))[1:]
     zone_a_nodes: list[dict] = []
     zone_b_nodes: list[dict] = []
@@ -208,9 +246,10 @@ def build_canvas_plan(
         else:
             zone_b_nodes.append(nd)
 
-    # Sheet 2: Characters
+    # 2. Sheet 2 Characters (16:9 6-Grid or 9:16 4-Grid Character Asset Card)
     ws2_rows = list(wb.worksheets[1].iter_rows(values_only=True))[1:]
     zone_c_nodes: list[dict] = []
+    panel_count = 0
     for r_idx, row in enumerate(ws2_rows, start=2):
         if not row or not row[0]:
             continue
@@ -218,19 +257,71 @@ def build_canvas_plan(
         if _is_empty_marker(tag):
             continue
         cname = _clean(row[1])
+        char_keywords = _clean(row[3]) if len(row) > 3 else ""
+        char_detail = _clean(row[4]) if len(row) > 4 else ""
         t2i_prompt = _clean(row[7]) if len(row) > 7 else ""
         state_stage = _clean(row[10]) if len(row) > 10 and not _is_empty_marker(_clean(row[10])) else "基准态"
         parent_raw = _clean(row[11]) if len(row) > 11 else ""
+        card_layout_raw = _clean(row[12]) if len(row) > 12 else ""
         parents = [t for t in TAG_RE.findall(parent_raw) if t != tag] if not _is_empty_marker(parent_raw) else []
+
+        layout_key, aspect_ratio, layout_label, framing_tpl = _normalize_card_layout(card_layout_raw, t2i_prompt)
+        panel_keys: list[str] = []
+
+        if character_mode == "atomic":
+            panel_specs = CHARACTER_CARD_PANELS[layout_key]
+            for suffix, view_name, view_label, panel_ar in panel_specs:
+                pkey = f"{tag}__{suffix}"
+                panel_keys.append(pkey)
+                panel_count += 1
+                panel_prompt = (
+                    f"画面中只有一名人物，主体只出现一次；一个连续摄影画面，一个固定相机视角。\n"
+                    f"本次唯一视角：{view_label}。\n"
+                    f"{PANEL_FRAMING_DESC_ZH[view_name]}。\n\n"
+                    f"人物与造型设定：{cname}（{char_keywords}）。{char_detail}\n"
+                    f"完全固定为纯色无缝中性中灰影棚背景，采用专业摄影棚人像摄影灯光（柔和细腻面光 + 清晰凌厉人物轮廓光）。"
+                )
+                pnd = {
+                    "node_key": pkey,
+                    "source_sheet": "Sheet2",
+                    "source_row": r_idx,
+                    "display_name": f"分格 · {tag} · {view_label} [{state_stage}]",
+                    "node_type": "image",
+                    "zone": "zone_c_characters",
+                    "state_stage": state_stage,
+                    "character_card_layout": layout_key,
+                    "panel_view": view_name,
+                    "aspect_ratio": panel_ar,
+                    "framing_reference": f"03-lira-image/assets/framing/{view_name}.png",
+                    "parent_tags": list(parents),
+                    "prompt": panel_prompt,
+                    "input_node_keys": [],
+                    "prompt_tag_refs": {},
+                    "idempotency_key": _make_idempotency_key(proj_slug, pkey, panel_prompt),
+                    "card_w": CARD_W,
+                    "card_h": CARD_H,
+                    "x": 0,
+                    "y": 0,
+                }
+                _register_node(pnd)
+                asset_tags_order.append(pkey)
+                parent_lookup[pkey] = list(parents)
+                zone_c_nodes.append(pnd)
+
+        combined_card_parents = panel_keys + parents
         nd = {
             "node_key": tag,
             "source_sheet": "Sheet2",
             "source_row": r_idx,
-            "display_name": f"角色 · {tag} · {cname} [{state_stage}]",
+            "display_name": f"角色卡({layout_label}) · {tag} · {cname} [{state_stage}]",
             "node_type": "image",
             "zone": "zone_c_characters",
             "state_stage": state_stage,
-            "parent_tags": parents,
+            "character_card_layout": layout_key,
+            "aspect_ratio": aspect_ratio,
+            "framing_template": framing_tpl,
+            "panel_node_keys": panel_keys,
+            "parent_tags": combined_card_parents,
             "prompt": t2i_prompt,
             "input_node_keys": [],
             "prompt_tag_refs": {},
@@ -242,10 +333,10 @@ def build_canvas_plan(
         }
         _register_node(nd)
         asset_tags_order.append(tag)
-        parent_lookup[tag] = parents
+        parent_lookup[tag] = combined_card_parents
         zone_c_nodes.append(nd)
 
-    # Sheet 4: Props/Vehicles & Sheet 5: Brand/Visual Elements
+    # 3. Sheet 4 Props/Vehicles & Sheet 5 Brand/Visual Elements
     zone_d_nodes: list[dict] = []
     ws4_rows = list(wb.worksheets[3].iter_rows(values_only=True))[1:]
     for r_idx, row in enumerate(ws4_rows, start=2):
@@ -329,7 +420,6 @@ def build_canvas_plan(
                 found_maps.append(cur)
             for up in parent_lookup.get(cur, []):
                 q.append(up)
-        # Also include explicit @MAP_* mentioned in location T2I prompt
         for mtag in TAG_RE.findall(nd["prompt"]):
             if mtag in map_tag_set and mtag not in found_maps:
                 found_maps.append(mtag)
@@ -354,7 +444,7 @@ def build_canvas_plan(
         for sid in _parse_segment_targets(seg_raw, all_seg_ids):
             route_seg_links.setdefault(sid, set()).add(rtag)
 
-    # 2. Read Sheet 7: Audio / Score Prompts
+    # 4. Sheet 7 Audio / Score Prompts
     ws7_rows = list(wb.worksheets[6].iter_rows(values_only=True))[1:]
     zone_e_nodes: list[dict] = []
     audio_seg_links: dict[str, set[str]] = {}
@@ -392,11 +482,10 @@ def build_canvas_plan(
         for sid in targets:
             audio_seg_links.setdefault(sid, set()).add(akey)
 
-    # 3. Read Sheet 1: Video Shot Segments
+    # 5. Build asset edges (I2I / Floorplan / Route / Character Card Panels)
     zone_f_nodes: list[dict] = []
     edges: list[dict] = []
 
-    # Create I2I / Floorplan-to-Asset edges for Sheets 2..4
     for tag in asset_tags_order:
         nd = node_map[tag]
         seen_in: set[str] = set()
@@ -417,10 +506,13 @@ def build_canvas_plan(
                 edge_kind = "floorplan_to_route"
             elif ptag.startswith("@MAP_"):
                 edge_kind = "floorplan_to_location"
+            elif "__P0" in ptag and not ("__P0" in tag):
+                edge_kind = "panel_to_character_card"
             else:
                 edge_kind = "i2i_state_variant"
             edges.append({"source": ptag, "target": tag, "kind": edge_kind, "binding": "left / {{Node <id>}}"})
 
+    # 6. Sheet 1 Video Shot Segments
     for r_idx, row in valid_s1_rows:
         sid = _clean(row[0])
         dur = _clean(row[2])
@@ -431,7 +523,6 @@ def build_canvas_plan(
         if _is_empty_marker(video_prompt):
             raise ValueError(f"Sheet1 第 {r_idx} 行 ({sid}) 缺少第 34 列『完整视频生成提示词』，无法生成画布视频节点！")
 
-        # Deterministic reference discovery from Sheet1 cols + video prompt + resolved @MAP_* floorplans
         raw_tags = (
             TAG_RE.findall(scene_tag_col)
             + TAG_RE.findall(elem_tag_col)
@@ -456,7 +547,6 @@ def build_canvas_plan(
                 ordered_refs.append(rtag)
                 ref_set.add(rtag)
 
-        # Attached audio nodes matching this segment
         matched_audio = sorted(audio_seg_links.get(sid, set()))
         full_inputs = ordered_refs + matched_audio
 
@@ -492,7 +582,7 @@ def build_canvas_plan(
         for akey in matched_audio:
             edges.append({"source": akey, "target": sid, "kind": "audio_to_video", "binding": "referenceAudioNodes / left"})
 
-    # 4. Compute topological creation_order (Kahn's algorithm)
+    # 7. Topological creation_order (Kahn's algorithm)
     in_degree = {n["node_key"]: 0 for n in nodes}
     adj: dict[str, list[str]] = {n["node_key"]: [] for n in nodes}
     for e in edges:
@@ -512,7 +602,7 @@ def build_canvas_plan(
     if len(creation_order) != len(nodes):
         raise ValueError("画布节点依赖图存在环路，无法生成拓扑建点顺序！")
 
-    # 5. Compute neat non-overlapping coordinates across Zones A..F
+    # 8. Non-overlapping coordinates across Zones A..F
     cur_y = 0
     cur_y = _layout_zone_forest(zone_a_nodes, cur_y)
     cur_y = _layout_zone_forest(zone_b_nodes, cur_y)
@@ -552,8 +642,10 @@ def build_canvas_plan(
                 }
             )
 
+    char_cards_count = len(zone_c_nodes) - panel_count
     return {
-        "schema_version": "3.1",
+        "schema_version": "3.2",
+        "character_mode": character_mode,
         "provider": provider,
         "project_name": proj,
         "source_xlsx": str(xlsx_path),
@@ -561,7 +653,8 @@ def build_canvas_plan(
             "floorplans": sum(1 for n in zone_a_nodes if n["node_key"].startswith("@MAP_")),
             "route_maps": sum(1 for n in zone_a_nodes if n["node_key"].startswith("@ROUTE_")),
             "locations": len(zone_b_nodes),
-            "characters": len(zone_c_nodes),
+            "characters": char_cards_count,
+            "character_panels": panel_count,
             "props_and_visuals": len(zone_d_nodes),
             "audio": len(zone_e_nodes),
             "videos": len(zone_f_nodes),
@@ -581,16 +674,28 @@ def main() -> int:
     parser.add_argument("--output", required=True, help="输出 canvas_plan.json 路径（建议放 /tmp/）")
     parser.add_argument("--provider", default="libtv", help="目标无限画布平台（默认 libtv）")
     parser.add_argument("--project-name", default=None, help="可选项目名覆盖")
+    parser.add_argument(
+        "--character-mode",
+        choices=["card", "atomic"],
+        default="card",
+        help="人物资产建点模式：card=每行角色直出1张资产卡(默认)；atomic=每格独立生图再汇总连线",
+    )
     args = parser.parse_args()
 
-    plan = build_canvas_plan(Path(args.xlsx), provider=args.provider, project_name=args.project_name)
+    plan = build_canvas_plan(
+        Path(args.xlsx),
+        provider=args.provider,
+        project_name=args.project_name,
+        character_mode=args.character_mode,
+    )
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
     p = plan["parity_summary"]
     print(
-        f"[OK] Compiled canvas plan ({plan['provider']}): "
-        f"floorplans={p['floorplans']}, route_maps={p['route_maps']}, locations={p['locations']}, characters={p['characters']}, "
+        f"[OK] Compiled canvas plan ({plan['provider']}, char_mode={plan['character_mode']}): "
+        f"floorplans={p['floorplans']}, route_maps={p['route_maps']}, locations={p['locations']}, "
+        f"characters={p['characters']} (panels={p['character_panels']}), "
         f"props_visuals={p['props_and_visuals']}, audio={p['audio']}, videos={p['videos']} | "
         f"total_nodes={p['total_nodes']}, edges={p['total_edges']} -> {out}"
     )

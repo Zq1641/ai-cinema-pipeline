@@ -31,6 +31,7 @@ SHEET1_HEADERS = [
 SHEET2_HEADERS = [
     "@TAG", "名称", "年龄", "外貌关键词", "详细外貌与伤痕描述", "角色表演总档(04)", "锁定音色提示词(04)",
     "通用高细节文生图提示词(03)", "出现段落", "情绪弧线", "状态阶段/资产形态", "依赖基准TAG(图生图连线)",
+    "资产卡版式(16:9六宫格/9:16四宫格)",
 ]
 
 SHEET3_HEADERS = [
@@ -145,12 +146,13 @@ def build_master_xlsx(data: dict, output_path: Path) -> None:
     _auto_widths(ws1)
 
     asset_defaults = {"state_stage": "基准态", "parent_tag": "[None]"}
+    sheet2_defaults = {"state_stage": "基准态", "parent_tag": "[None]", "card_layout": "16:9六宫格"}
     sheet_specs = [
         (
             1, "characters", SHEET2_HEADERS,
-            ["tag", "name", "age", "keywords", "detailed_description", "acting_master", "locked_voice", "t2i_prompt", "segments", "emotional_arc", "state_stage", "parent_tag"],
+            ["tag", "name", "age", "keywords", "detailed_description", "acting_master", "locked_voice", "t2i_prompt", "segments", "emotional_arc", "state_stage", "parent_tag", "card_layout"],
             {5, 7},
-            asset_defaults,
+            sheet2_defaults,
         ),
         (
             2, "scenes", SHEET3_HEADERS,

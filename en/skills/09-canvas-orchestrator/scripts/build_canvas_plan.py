@@ -26,11 +26,55 @@ LEFT_RIGHT_CORRIDOR = 960
 ZONE_LABELS_EN = {
     "zone_a_floorplans": "Zone A - Top-Down Floorplans & Scene Blocking Route Maps (@MAP_* -> @ROUTE_* I2I)",
     "zone_b_locations": "Zone B - Location Base Stills & State Variants (I2I)",
-    "zone_c_characters": "Zone C - Character Stages & State Variants (I2I)",
+    "zone_c_characters": "Zone C - Character Asset Cards (16:9 6-Grid / 9:16 4-Grid · Gray Backdrop + Soft Key & Rim Light)",
     "zone_d_props_visuals": "Zone D - Multi-State Props & Visual Assets (I2I)",
     "zone_e_audio": "Zone E - Instrumental Score & Foley Audio Nodes",
     "zone_f_videos": "Zone F - Video Shot Timeline & Wired Execution",
 }
+
+CHARACTER_CARD_PANELS = {
+    "6grid_16_9": [
+        ("P01_HEAD_FRONT", "head-front", "01 Front Head", "1:1"),
+        ("P02_HEAD_LEFT", "head-left", "02 Side Head", "1:1"),
+        ("P03_HEAD_BACK", "head-back", "03 Pure Rear Head", "1:1"),
+        ("P04_BODY_FRONT", "body-front", "04 Front Headless Body", "2:3"),
+        ("P05_BODY_LEFT", "body-left", "05 Side Headless Body", "2:3"),
+        ("P06_BODY_BACK", "body-back", "06 Pure Rear Headless Body", "2:3"),
+    ],
+    "4grid_9_16": [
+        ("P01_HEAD_FRONT", "head-front", "01 Front Head", "1:1"),
+        ("P02_HEAD_LEFT", "head-left", "02 Side Head", "1:1"),
+        ("P03_BODY_FRONT", "body-front", "03 Front Headless Body", "2:3"),
+        ("P04_BODY_BACK", "body-back", "04 Pure Rear Headless Body", "2:3"),
+    ],
+}
+
+PANEL_FRAMING_DESC_EN = {
+    "head-front": "1:1 square tight front head close-up, crown-to-chin ~80% height, retaining natural neck and minimal shoulder roots/collar",
+    "head-left": "1:1 square tight left-profile head close-up, entire person turned strictly 90 degrees facing image left, near shoulder occluding far shoulder, ~80% height",
+    "head-back": "1:1 square tight pure rear head close-up, camera directly behind subject showing rear skull hair silhouette, natural nape, and rear collar, ~80% height",
+    "body-front": "2:3 vertical front-facing headless body shot, top edge intersecting upper-neck skin below entire jaw/ears, retaining natural neck continuously down to complete shoe soles",
+    "body-left": "2:3 vertical strict 90-degree left-profile headless body shot, top edge intersecting upper-neck skin, entire body facing image left with near shoulder/arm occluding far shoulder/arm to complete soles",
+    "body-back": "2:3 vertical pure rear headless body shot, top edge crossing upper-neck skin below occiput, retaining natural rear neck down to shoe heels",
+}
+
+
+def _normalize_card_layout(layout_raw: str, prompt_text: str = "") -> tuple[str, str, str, str]:
+    """Return (layout_key, aspect_ratio, display_label, framing_template)."""
+    combined = f"{layout_raw} {prompt_text}".lower()
+    if any(k in combined for k in ("4grid", "9:16", "9/16", "四宫格", "4-grid", "4 grid")):
+        return (
+            "4grid_9_16",
+            "9:16",
+            "9:16 4-Grid",
+            "03-lira-image/assets/framing/grid-4-9x16.png",
+        )
+    return (
+        "6grid_16_9",
+        "16:9",
+        "16:9 6-Grid",
+        "03-lira-image/assets/framing/grid-6-16x9.png",
+    )
 
 
 def _clean(val: object) -> str:
@@ -127,6 +171,7 @@ def build_canvas_plan(
     xlsx_path: Path,
     provider: str = "libtv",
     project_name: str | None = None,
+    character_mode: str = "card",
 ) -> dict:
     wb = load_workbook(xlsx_path, data_only=True)
     if len(wb.sheetnames) != 8:
@@ -201,9 +246,10 @@ def build_canvas_plan(
         else:
             zone_b_nodes.append(nd)
 
-    # Sheet 2: Characters
+    # Sheet 2: Characters (16:9 6-Grid or 9:16 4-Grid Character Asset Card)
     ws2_rows = list(wb.worksheets[1].iter_rows(values_only=True))[1:]
     zone_c_nodes: list[dict] = []
+    panel_count = 0
     for r_idx, row in enumerate(ws2_rows, start=2):
         if not row or not row[0]:
             continue
@@ -211,19 +257,72 @@ def build_canvas_plan(
         if _is_empty_marker(tag):
             continue
         cname = _clean(row[1])
+        char_keywords = _clean(row[3]) if len(row) > 3 else ""
+        char_detail = _clean(row[4]) if len(row) > 4 else ""
         t2i_prompt = _clean(row[7]) if len(row) > 7 else ""
         state_stage = _clean(row[10]) if len(row) > 10 and not _is_empty_marker(_clean(row[10])) else "Base State"
         parent_raw = _clean(row[11]) if len(row) > 11 else ""
+        card_layout_raw = _clean(row[12]) if len(row) > 12 else ""
         parents = [t for t in TAG_RE.findall(parent_raw) if t != tag] if not _is_empty_marker(parent_raw) else []
+
+        layout_key, aspect_ratio, layout_label, framing_tpl = _normalize_card_layout(card_layout_raw, t2i_prompt)
+        panel_keys: list[str] = []
+
+        if character_mode == "atomic":
+            panel_specs = CHARACTER_CARD_PANELS[layout_key]
+            for suffix, view_name, view_label, panel_ar in panel_specs:
+                pkey = f"{tag}__{suffix}"
+                panel_keys.append(pkey)
+                panel_count += 1
+                panel_prompt = (
+                    f"Single subject only, appearing exactly once; one continuous photographic frame, one fixed camera angle.\n"
+                    f"Sole view for this request: {view_label}.\n"
+                    f"{PANEL_FRAMING_DESC_EN[view_name]}.\n\n"
+                    f"Character & Outfit Spec: {cname} ({char_keywords}). {char_detail}\n"
+                    f"Strictly fixed against a solid seamless neutral mid-gray studio backdrop (~#888888), lit with professional studio "
+                    f"portrait photography lighting (soft diffused facial key/fill light + crisp sharp rim/contour lighting)."
+                )
+                pnd = {
+                    "node_key": pkey,
+                    "source_sheet": "Sheet2",
+                    "source_row": r_idx,
+                    "display_name": f"Panel | {tag} | {view_label} [{state_stage}]",
+                    "node_type": "image",
+                    "zone": "zone_c_characters",
+                    "state_stage": state_stage,
+                    "character_card_layout": layout_key,
+                    "panel_view": view_name,
+                    "aspect_ratio": panel_ar,
+                    "framing_reference": f"03-lira-image/assets/framing/{view_name}.png",
+                    "parent_tags": list(parents),
+                    "prompt": panel_prompt,
+                    "input_node_keys": [],
+                    "prompt_tag_refs": {},
+                    "idempotency_key": _make_idempotency_key(proj_slug, pkey, panel_prompt),
+                    "card_w": CARD_W,
+                    "card_h": CARD_H,
+                    "x": 0,
+                    "y": 0,
+                }
+                _register_node(pnd)
+                asset_tags_order.append(pkey)
+                parent_lookup[pkey] = list(parents)
+                zone_c_nodes.append(pnd)
+
+        combined_card_parents = panel_keys + parents
         nd = {
             "node_key": tag,
             "source_sheet": "Sheet2",
             "source_row": r_idx,
-            "display_name": f"Char | {tag} | {cname} [{state_stage}]",
+            "display_name": f"CharCard({layout_label}) | {tag} | {cname} [{state_stage}]",
             "node_type": "image",
             "zone": "zone_c_characters",
             "state_stage": state_stage,
-            "parent_tags": parents,
+            "character_card_layout": layout_key,
+            "aspect_ratio": aspect_ratio,
+            "framing_template": framing_tpl,
+            "panel_node_keys": panel_keys,
+            "parent_tags": combined_card_parents,
             "prompt": t2i_prompt,
             "input_node_keys": [],
             "prompt_tag_refs": {},
@@ -235,7 +334,7 @@ def build_canvas_plan(
         }
         _register_node(nd)
         asset_tags_order.append(tag)
-        parent_lookup[tag] = parents
+        parent_lookup[tag] = combined_card_parents
         zone_c_nodes.append(nd)
 
     # Sheet 4: Props/Vehicles & Sheet 5: Brand/Visual Elements
@@ -405,6 +504,8 @@ def build_canvas_plan(
                 edge_kind = "floorplan_to_route"
             elif ptag.startswith("@MAP_"):
                 edge_kind = "floorplan_to_location"
+            elif "__P0" in ptag and not ("__P0" in tag):
+                edge_kind = "panel_to_character_card"
             else:
                 edge_kind = "i2i_state_variant"
             edges.append({"source": ptag, "target": tag, "kind": edge_kind, "binding": "left / {{Node <id>}}"})
@@ -536,8 +637,10 @@ def build_canvas_plan(
                 }
             )
 
+    char_cards_count = len(zone_c_nodes) - panel_count
     return {
-        "schema_version": "3.1",
+        "schema_version": "3.2",
+        "character_mode": character_mode,
         "provider": provider,
         "project_name": proj,
         "source_xlsx": str(xlsx_path),
@@ -545,7 +648,8 @@ def build_canvas_plan(
             "floorplans": sum(1 for n in zone_a_nodes if n["node_key"].startswith("@MAP_")),
             "route_maps": sum(1 for n in zone_a_nodes if n["node_key"].startswith("@ROUTE_")),
             "locations": len(zone_b_nodes),
-            "characters": len(zone_c_nodes),
+            "characters": char_cards_count,
+            "character_panels": panel_count,
             "props_and_visuals": len(zone_d_nodes),
             "audio": len(zone_e_nodes),
             "videos": len(zone_f_nodes),
@@ -565,16 +669,28 @@ def main() -> int:
     parser.add_argument("--output", required=True, help="Output canvas_plan.json path (store in /tmp/)")
     parser.add_argument("--provider", default="libtv", help="Target infinite canvas provider (default: libtv)")
     parser.add_argument("--project-name", default=None, help="Optional project name override")
+    parser.add_argument(
+        "--character-mode",
+        choices=["card", "atomic"],
+        default="card",
+        help="Character asset node mode: card=1 master card node per row (default); atomic=per-panel nodes wired into card",
+    )
     args = parser.parse_args()
 
-    plan = build_canvas_plan(Path(args.xlsx), provider=args.provider, project_name=args.project_name)
+    plan = build_canvas_plan(
+        Path(args.xlsx),
+        provider=args.provider,
+        project_name=args.project_name,
+        character_mode=args.character_mode,
+    )
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
     p = plan["parity_summary"]
     print(
-        f"[OK] Compiled canvas plan ({plan['provider']}): "
-        f"floorplans={p['floorplans']}, route_maps={p['route_maps']}, locations={p['locations']}, characters={p['characters']}, "
+        f"[OK] Compiled canvas plan ({plan['provider']}, char_mode={plan['character_mode']}): "
+        f"floorplans={p['floorplans']}, route_maps={p['route_maps']}, locations={p['locations']}, "
+        f"characters={p['characters']} (panels={p['character_panels']}), "
         f"props_visuals={p['props_and_visuals']}, audio={p['audio']}, videos={p['videos']} | "
         f"total_nodes={p['total_nodes']}, edges={p['total_edges']} -> {out}"
     )
