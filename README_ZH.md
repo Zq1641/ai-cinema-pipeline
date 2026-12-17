@@ -6,33 +6,19 @@
 
 <p align="center">
   <a href="https://zq1641.github.io/ai-cinema-pipeline/"><img src="https://img.shields.io/badge/🎬_交互式教程官网-GitHub_Pages-E5A93C?style=for-the-badge" alt="交互式教程官网" /></a>
+  <a href="https://skills.sh"><img src="https://img.shields.io/badge/⚡_npx_skills_add-Zq1641%2Fai--cinema--pipeline-0EA5E9?style=for-the-badge" alt="npx skills add 一键安装" /></a>
   <a href="examples/rain-courier-45s/README.md"><img src="https://img.shields.io/badge/📦_45秒实测样例-.docx_%2B_.xlsx-3DD68C?style=for-the-badge" alt="45秒实测样例" /></a>
   <a href="README.md"><img src="https://img.shields.io/badge/🇺🇸_English_Homepage-README.md-blue?style=for-the-badge" alt="English Homepage" /></a>
   <a href="zh/README.md"><img src="https://img.shields.io/badge/🇨🇳_中文工作区-zh%2FREADME.md-red?style=for-the-badge" alt="中文工作区" /></a>
-  <a href="en/README.md"><img src="https://img.shields.io/badge/🇺🇸_English_Workspace-en%2FREADME.md-green?style=for-the-badge" alt="English Workspace" /></a>
 </p>
 
-> **这不是又一套 AI 提示词模板，而是一条拥有“前厅总导演 + 10 门满血执行工种 + 17 道 Python 确定性脚本”的工程化 AI 电影制片流水线（支持 AIGC 全流程及写小说/改剧本/改分镜/做资产/写提示词/配乐/3D预演/无限画布/自动剪辑任意单环节宽泛触发）。**
+> **把 Claude Code / Cursor / Codex / Antigravity 变成确定性门禁控制的好莱坞 AI 电影制片厂。**
 >
-> 从一句话灵感或任意单环节需求出发，到好莱坞工业格式 **`{项目名}_剧本.docx`**、8-Sheet 全合一 **`{项目名}_AI制片总表.xlsx`**（含 **v3.2 全新 16:9 六宫格 / 9:16 四宫格人物资产卡**、强制 **`@MAP_*` 垂直俯视图 + `@ROUTE_*` 分场主角动线图** 与多状态资产血缘）、按需 **`BLENDER_EEVEE` 彩码白模预演**、按需 **`09` 无限画布 1:1 自动建点连线**，再到成片后按需 **Editroom 43 工具自动精剪与 `-14/-16/-23 LUFS` 导出**——提供完全对等的 **全中文（[`zh/`](zh/README.md)）** 与 **全英文（[`en/`](en/README.md)）** 双语生产全栈。
+> 从一句话灵感出发，直接交付好莱坞工业格式 **`剧本.docx`**、防穿帮 **`8-Sheet 35列制片总表.xlsx`**（含 **`16:9六宫格 / 9:16四宫格` 人物卡** 与 **`@MAP_*` / `@ROUTE_*` 动线图**）、**`BLENDER_EEVEE` 3D 预演**与**纯净视频提示词**——仓库内置 **5 部实拍短片全套交付件**，提供完全对等的 **中文（[`zh/`](zh/README.md)）** 与 **英文（[`en/`](en/README.md)）** 双语生产全栈。
 
 ---
 
-## ⚡ 30 秒一行命令安装（支持 Claude Code / Antigravity / Cursor / Codex）
-
-```bash
-# 一键安装中文全栈到全部主流 Agent（自动装 python-docx / openpyxl / pillow 校验依赖）
-curl -fsSL https://raw.githubusercontent.com/Zq1641/ai-cinema-pipeline/main/install.sh | bash -s -- --lang zh --target all --with-deps
-
-# 若仅安装到 Claude Code 或 Cursor：将 --target 改为 claude 或 cursor 即可
-```
-
-安装后打开你的 AI 编程工具，直接发这句开拍：
-> *“呼叫 `chief-director`：我想拍一条 45 秒的赛博雨夜短片，讲快递员在暴雨地铁站守护一枚发光琥珀药剂。请先对齐 G0 并出剧本。”*
-
----
-
-## 🎬 真实成片演示与全套交付样例
+## 🎬 真实成片演示与 Blender 3D 预演对照
 
 ### 1. 实拍成片混剪（4 部用本管线从 0 到 1 导演的完整短片）
 
@@ -45,6 +31,28 @@ curl -fsSL https://raw.githubusercontent.com/Zq1641/ai-cinema-pipeline/main/inst
 <p align="center">
   <img src="assets/showcase/blender-previs-vs-live.gif" alt="Blender EEVEE 3D预演与实拍V2V同屏对照" width="100%" />
 </p>
+
+---
+
+## ⚡ 30 秒一行命令安装（支持 Claude Code / Cursor / Codex / Antigravity）
+
+### 方式一：通用 Agent Skills CLI（`skills.sh` 生态推荐）
+
+```bash
+npx skills add Zq1641/ai-cinema-pipeline
+```
+
+### 方式二：中文全栈 + Python 校验依赖一键装（`python-docx` / `openpyxl` / `pillow`）
+
+```bash
+# 一键安装中文全栈到全部主流 Agent（若仅装 Claude Code / Cursor 可改 --target claude 或 cursor）
+curl -fsSL https://raw.githubusercontent.com/Zq1641/ai-cinema-pipeline/main/install.sh | bash -s -- --lang zh --target all --with-deps
+```
+
+安装后打开你的 AI 编程工具，直接发这句开拍：
+> *“呼叫 `chief-director`：我想拍一条 45 秒的赛博雨夜短片，讲快递员在暴雨地铁站守护一枚发光琥珀药剂。请先对齐 G0 并出剧本。”*
+
+---
 
 ### 3. 下载真实项目剧本与 8-Sheet 总表（[`examples/folk-horror-anthology/`](examples/folk-horror-anthology/README.md)）
 

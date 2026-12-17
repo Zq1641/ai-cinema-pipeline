@@ -358,8 +358,11 @@
       </div>
 
       <div class="install-bar">
-        <code id="heroInstallCmd">curl -fsSL https://raw.githubusercontent.com/Zq1641/ai-cinema-pipeline/main/install.sh | bash</code>
+        <code id="heroInstallCmd">npx skills add Zq1641/ai-cinema-pipeline</code>
         <button class="copy-btn" data-copy="heroInstallCmd" data-i18n="copy_btn">Copy</button>
+      </div>
+      <div style="margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--muted);" data-i18n="hero_alt_install">
+        Full EN/ZH + Python validators: <code>curl -fsSL https://raw.githubusercontent.com/Zq1641/ai-cinema-pipeline/main/install.sh | bash -s -- --lang en --target all --with-deps</code>
       </div>
 
       <div class="stat-strip">
@@ -586,6 +589,13 @@
           </div>
           <div class="code-block" id="agentCmd">curl -fsSL https://raw.githubusercontent.com/Zq1641/ai-cinema-pipeline/main/install.sh | bash -s -- --lang en --target claude --with-deps</div>
           <p style="font-size:13px;color:var(--muted);margin-top:12px;" id="agentNote">Installs all 11 skills into ~/.claude/skills and installs python-docx, openpyxl, and pillow for deterministic validation.</p>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span style="font-size:13px;color:var(--text-soft);" data-i18n="skills_cli_label">Universal Skills CLI (<code>skills.sh</code>):</span>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <code id="universalSkillsCmd" style="font-family:var(--mono);font-size:12.5px;color:#3DD68C;">npx skills add Zq1641/ai-cinema-pipeline</code>
+              <button class="copy-btn" data-copy="universalSkillsCmd" data-i18n="copy_btn">Copy</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -699,6 +709,8 @@
         cta_start: "Start in 30 Seconds",
         cta_samples: "Inspect Sample Outputs (.docx + .xlsx)",
         cta_discuss: "Join Discussions",
+        hero_alt_install: "Full EN/ZH + Python validators: <code>curl -fsSL https://raw.githubusercontent.com/Zq1641/ai-cinema-pipeline/main/install.sh | bash -s -- --lang en --target all --with-deps</code>",
+        skills_cli_label: "Universal Skills CLI (<code>skills.sh</code>):",
         copy_btn: "Copy",
         stat_1: "1 Chief Director + 10 Single-File Crafts",
         stat_2: "Deterministic Python Gates & Exporters",
@@ -794,6 +806,8 @@
         cta_start: "30 秒一键开拍",
         cta_samples: "查看全套实战样例 (.docx + .xlsx)",
         cta_discuss: "加入 Discussions 交流",
+        hero_alt_install: "中文全栈 + Python 校验依赖一键装：<code>curl -fsSL https://raw.githubusercontent.com/Zq1641/ai-cinema-pipeline/main/install.sh | bash -s -- --lang zh --target all --with-deps</code>",
+        skills_cli_label: "通用 Skills CLI (<code>skills.sh</code> 生态推荐):",
         copy_btn: "复制",
         stat_1: "1 位总导演 + 10 门单文件工种",
         stat_2: "确定性 Python 校验与导出脚本",
